@@ -55,7 +55,9 @@
     function saveStats(){
       document.getElementById('progress-completed').textContent = practiceStats.answered;
       document.getElementById('progress-accuracy').textContent = practiceStats.answered ? Math.round(practiceStats.correct/practiceStats.answered*100)+'%' : '0%';
-      document.getElementById('dashboard-answered').textContent = practiceStats.answered;\n      document.getElementById('dashboard-accuracy').textContent = practiceStats.answered ? Math.round(practiceStats.correct/practiceStats.answered*100)+'%' : '0%';\n      try { localStorage.setItem('patouPracticeStats',JSON.stringify(practiceStats)); } catch(error) {}
+      document.getElementById('dashboard-answered').textContent = practiceStats.answered;
+      document.getElementById('dashboard-accuracy').textContent = practiceStats.answered ? Math.round(practiceStats.correct/practiceStats.answered*100)+'%' : '0%';
+      try { localStorage.setItem('patouPracticeStats',JSON.stringify(practiceStats)); } catch(error) {}
     }
     function recordAnswer(isCorrect){practiceStats.answered++;if(isCorrect)practiceStats.correct++;saveStats();}
     saveStats();
@@ -95,7 +97,8 @@
     renderVocab();
     levelSelect.addEventListener('change',()=>{
       currentLevel=levelSelect.value;vocabIndex=0;vocabScore=0;
-      document.getElementById('level-description').textContent=levelDescriptions[currentLevel];\n      document.getElementById('dashboard-level').textContent=levelSelect.options[levelSelect.selectedIndex].text;
+      document.getElementById('level-description').textContent=levelDescriptions[currentLevel];
+      document.getElementById('dashboard-level').textContent=levelSelect.options[levelSelect.selectedIndex].text;
       document.getElementById('vocab-score').textContent='Score: 0';renderVocab();
     });
 
