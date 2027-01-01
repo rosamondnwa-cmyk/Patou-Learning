@@ -14,6 +14,9 @@ const nameInput = document.getElementById('auth-name');
 const emailInput = document.getElementById('auth-email');
 const passwordInput = document.getElementById('auth-password');
 const openButton = document.getElementById('login-button');
+const signupButton = document.getElementById('signup-button');
+const authDescription = document.getElementById('auth-description');
+let pendingBooking = false;
 const closeButton = document.getElementById('auth-close');
 const switchButton = document.getElementById('auth-switch');
 const resetButton = document.getElementById('auth-reset');
@@ -27,6 +30,7 @@ function setMode(next) {
   mode = next;
   const signup = mode === 'signup';
   title.textContent = signup ? 'Create your learner account' : 'Welcome back';
+  if (authDescription) authDescription.textContent = signup ? 'Create an account to save your progress and book a lesson.' : 'Sign in to continue learning and view your saved progress.';
   submit.textContent = signup ? 'Create account' : 'Log in';
   nameField.hidden = !signup;
   nameInput.required = signup;
@@ -45,6 +49,14 @@ function closeAuth() {
   document.body.classList.remove('auth-open');
 }
 openButton?.addEventListener('click', () => openAuth('login'));
+signupButton?.addEventListener('click', () => openAuth('signup'));
+document.querySelectorAll('a[href="#book"]').forEach(link => link.addEventListener('click', event => {
+  if (openButton?.dataset.loggedIn !== 'true') {
+    event.preventDefault();
+    pendingBooking = true;
+    openAuth('signup');
+  }
+}));
 closeButton?.addEventListener('click', closeAuth);
 modal?.addEventListener('click', e => { if (e.target === modal) closeAuth(); });
 switchButton?.addEventListener('click', () => setMode(mode === 'login' ? 'signup' : 'login'));
@@ -64,7 +76,7 @@ form?.addEventListener('submit', async e => {
       if (error) throw error;
       if (data.session) {
         showMessage('Your account is ready. Welcome to Patou Learning!');
-        setTimeout(closeAuth, 900);
+        setTimeout(() => { closeAuth(); if (pendingBooking) { pendingBooking = false; document.getElementById('book')?.scrollIntoView({behavior:'smooth'}); } }, 900);
       } else {
         showMessage('Account created. Please check your email to confirm your address, then log in.');
       }
@@ -72,7 +84,7 @@ form?.addEventListener('submit', async e => {
       const { error } = await supabase.auth.signInWithPassword({ email, password });
       if (error) throw error;
       showMessage('You are logged in.');
-      setTimeout(closeAuth, 700);
+      setTimeout(() => { closeAuth(); if (pendingBooking) { pendingBooking = false; document.getElementById('book')?.scrollIntoView({behavior:'smooth'}); } }, 700);
     }
   } catch (error) {
     showMessage(error.message || 'Something went wrong. Please try again.', true);
