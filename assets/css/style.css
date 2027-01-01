@@ -128,3 +128,8 @@ section{scroll-margin-top:76px}
 .practice-tutor-mini p{margin:0;color:#65718a;font-size:.86rem;line-height:1.45}
 @media(max-width:760px){.practice-tutor-invite{padding:34px 0}.practice-tutor-inner{grid-template-columns:1fr;gap:24px}.practice-tutor-preview{gap:10px}.practice-tutor-mini img{height:160px}.practice-tutor-mini>div{padding:12px}}
 @media(max-width:420px){.practice-tutor-preview{grid-template-columns:1fr 1fr}.practice-tutor-mini img{height:130px}.practice-tutor-mini p{font-size:.78rem}.practice-tutor-book{display:block;margin:14px 0 0}}
+
+/* Text-only tutor preview until the correct approved portraits are selected. */
+.practice-tutor-mini{padding-top:8px}
+.practice-tutor-mini>div{padding:18px}
+#auth-name-field[hidden]{display:none!important}
