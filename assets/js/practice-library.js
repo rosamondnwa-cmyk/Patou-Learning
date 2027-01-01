@@ -47,8 +47,8 @@
       {word:'TEACHER',clue:'A person who helps students learn.'},
       {word:'WATER',clue:'A clear drink that people need every day.'},
       {word:'FRIEND',clue:'A person you know and like.'},
-      {word:'SCHOOL',clue:'A place where children and adults study.'},
-      {word:'TRAVEL',clue:'To go from one place to another.'}
+      {word:'TRAVEL',clue:'To go from one place to another.'},
+      {word:'CLASS',clue:'A group of students taught together.'}
     ]},
 
     // B1-B2
@@ -135,6 +135,35 @@
     advanced:'Refine precision, nuance, critical reading and persuasive communication.'
   };
   const categoryIcons = {Vocabulary:'📚',Grammar:'✍️',Reading:'📖',Listening:'🎧',Speaking:'🎤',Writing:'📝','Word games':'🧩'};
+  const lessonNotes = {
+    'a1-vocabulary':'Learn a word with its meaning and a short example. Grouping words by daily situations makes them easier to remember.',
+    'a1-grammar':'In the present simple, add -s or -es with he, she and it. Use am, is or are to describe people and things.',
+    'a1-reading':'Read once for the general idea. Read again to find exact details such as places, times and reasons.',
+    'a1-listening':'Listen first for the situation. On the next listen, focus on key details such as names, times, prices and destinations.',
+    'a1-order':'A common English sentence order is subject + verb + object. Frequency words such as usually often come before the main verb.',
+    'a1-match':'Many everyday expressions use natural word partnerships, such as catch a bus and do homework. Learn the whole phrase.',
+    'a1-speaking':'A useful introduction includes your name, where you live, what you do and one detail about your interests.',
+    'a1-writing':'A friendly message usually has a greeting, a clear purpose, a few supporting details and a friendly closing.',
+    'a1-crossword':'Use the definition to predict a word. Check each crossing letter; a correct crossing can help you solve another clue.',
+    'b1-vocabulary':'Notice how a word behaves in context. For example, clarify a point, meet a deadline and provide feedback are common professional combinations.',
+    'b1-grammar':'Conditional forms express real or imagined situations. Verb patterns also matter: suggest is commonly followed by an -ing form.',
+    'b1-reading':'Identify why the message was written, what has already happened and what action the reader is expected to take.',
+    'b1-listening':'In meetings, listen for signposting language such as the problem is, I suggest and the next step. These phrases reveal structure.',
+    'b1-order':'Concession linkers such as although introduce an idea that contrasts with the main clause. Keep the clause order and punctuation clear.',
+    'b1-match':'Professional English often uses fixed collocations. Learning the verb and noun together makes your speech sound more natural.',
+    'b1-speaking':'A developed opinion has a clear position, reasons, an example and a short conclusion. Use linking phrases to guide the listener.',
+    'b1-writing':'A professional email should make its purpose clear, ask specific questions politely and organize information into readable paragraphs.',
+    'b1-crossword':'Use the clue and the crossing letters together. Think about the part of speech and the professional context.',
+    'c1-vocabulary':'Advanced vocabulary is about precision. Check the exact meaning and strength of a word before using it in an argument.',
+    'c1-grammar':'Inversion can add emphasis after negative or restrictive expressions. Hedging language helps distinguish evidence from certainty.',
+    'c1-reading':'Separate the writer’s central claim from examples and qualifications. Pay attention to contrast words and the final implication.',
+    'c1-listening':'For complex arguments, listen for concessions, contrasts and qualifications. The speaker’s final position may be more nuanced than the opening claim.',
+    'c1-order':'When a negative or restrictive expression begins a sentence, English may require subject–auxiliary inversion.',
+    'c1-match':'Academic collocations are precise combinations. Choose verbs that accurately describe the relationship between an idea and the evidence.',
+    'c1-speaking':'A nuanced argument states a position, acknowledges a credible counterargument and explains the conditions or limits of the claim.',
+    'c1-writing':'A balanced analytical response develops a thesis, supports claims with examples, addresses an opposing view and reaches a reasoned conclusion.',
+    'c1-crossword':'Advanced clues may describe a concept rather than give a direct synonym. Use crossing letters to confirm the precise term.'
+  };
   let currentLevel = levelSelect ? levelSelect.value : 'intermediate';
   let activeFilter = 'All';
   let activeActivity = null;
@@ -272,6 +301,9 @@
     head.appendChild(el('span','library-category',categoryIcons[activity.category] + ' ' + activity.category + ' · ' + levelNames[activity.level]));
     workspace.appendChild(head);
     workspace.append(el('h3','library-workspace-title',activity.title),el('p','library-workspace-summary',activity.summary));
+    const lesson = el('div','library-lesson-note');
+    lesson.append(el('strong','','Mini lesson'),el('p','',lessonNotes[activity.id] || 'Review the instructions, try the activity and use the feedback to guide your next attempt.'));
+    workspace.appendChild(lesson);
     const body = el('div','library-activity-body');
     workspace.appendChild(body);
     const note = el('p','library-complete-note','');
@@ -368,8 +400,6 @@
     function drawBank() {
       bank.replaceChildren();
       tokens.forEach((word,index) => {
-        const used = selected.filter((_,i) => false);
-        const countSelected = selected.filter(item => item === word).length;
         const countUsed = tokens.slice(0,index+1).filter(item => item === word).length;
         const totalSelectedBefore = selected.filter(item => item === word).length;
         if (countUsed <= totalSelectedBefore) return;
@@ -622,7 +652,9 @@
           input.addEventListener('input',()=>{
             input.value=input.value.replace(/[^a-z]/ig,'').slice(-1).toUpperCase();
             if(input.value){
-              const next=Array.from(crossword.querySelectorAll('.crossword-letter')).find((candidate)=>candidate!==input&&candidate.value===''&&candidate.compareDocumentPosition(input)&Node.DOCUMENT_POSITION_PRECEDING);
+              const squares=Array.from(crossword.querySelectorAll('.crossword-letter'));
+              const currentIndex=squares.indexOf(input);
+              const next=squares.slice(currentIndex+1).find(candidate=>candidate.value==='');
               if(next)next.focus();
             }
           });
