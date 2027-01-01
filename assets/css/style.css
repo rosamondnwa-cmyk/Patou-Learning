@@ -151,3 +151,13 @@ section{scroll-margin-top:76px}
 @media(max-width:1050px){.dashboard-tutor-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){.dashboard-tutors{padding:20px 15px;margin-top:24px}.dashboard-section-heading{align-items:flex-start;flex-direction:column;gap:10px}.dashboard-tutor-grid{grid-template-columns:1fr 1fr}.dashboard-tutor-card>img{height:180px}.dashboard-tutor-copy{padding:12px}.dashboard-tutor-copy p{font-size:.82rem}}
 @media(max-width:420px){.dashboard-tutor-grid{grid-template-columns:1fr}.dashboard-tutor-card{display:grid;grid-template-columns:38% 1fr}.dashboard-tutor-card>img{height:100%;min-height:190px}.dashboard-tutor-copy .button{font-size:.8rem}}
+
+
+/* Free introductory demo and separate platform contact form */
+.demo-offer{display:flex;flex-direction:column;gap:5px;max-width:520px;margin:18px 0;padding:16px 18px;border-left:4px solid #c58a12;border-radius:10px;background:#fff}
+.demo-offer strong{color:#102b63}.demo-offer span{color:#596780;line-height:1.55;font-size:.94rem}
+.contact-section{padding:62px 0;background:#f8faff;border-top:1px solid #e9edf5}
+.contact-form{max-width:700px;margin:0 auto}
+.contact-form button{justify-self:start}
+.contact-form #contact-note{color:#65718a;font-size:.9rem}
+@media(max-width:650px){.demo-offer{padding:14px}.contact-section{padding:42px 0}}
