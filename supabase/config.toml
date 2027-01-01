@@ -1,0 +1,2 @@
+[functions.ask-patou]
+verify_jwt = false
