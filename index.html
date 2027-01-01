@@ -224,12 +224,27 @@
       <div class="container">
         <div class="section-head"><span class="eyebrow">YOUR FIRST STEP</span><h2>Request your free demo lesson</h2><p>Start with a free 25-minute introductory session. After the demo, you'll receive 50% off your first paid individual lesson. You can then decide whether to book individual lessons or a package.</p></div>
         <form class="booking-form" id="booking-form">
-          <label>Your name<input name="name" autocomplete="name" required></label>
-          <label>Lesson<select name="lesson"><option>Free 25-minute demo lesson</option><option>Individual lesson</option><option>3-lesson package</option><option>5-lesson package</option><option>10-lesson package</option><option>Group conversation class</option></select></label>
-          <label>Tutor<select name="tutor"><option>Any English tutor</option><option>Natalie C (English)</option><option>Nora Asah (English)</option><option>Rosamond Nwa (French)</option><option>Keria F. (French)</option></select></label>
-          <label>Days and times that suit you, with your country<textarea name="times" rows="3" required></textarea></label>
+          <label>Your full name<input name="name" autocomplete="name" required></label>
+          <label>Email address<input name="email" type="email" autocomplete="email" required></label>
+          <label>What would you like to learn?<select name="language" required><option value="">Choose a language</option><option>English</option><option>French</option></select></label>
+          <label>Your current level<select name="level" required><option value="">Choose your level</option><option>Complete beginner</option><option>Beginner (A1–A2)</option><option>Intermediate (B1–B2)</option><option>Advanced (C1–C2)</option><option>Not sure yet</option></select></label>
+          <label>Lesson or package<select name="lesson"><option>Free 25-minute demo lesson</option><option>Individual lesson</option><option>3-lesson package</option><option>5-lesson package</option><option>10-lesson package</option><option>Group conversation class</option></select></label>
+          <label>Preferred tutor<select name="tutor"><option>Help me choose a tutor</option><option>Nora Asah (English)</option><option>Natalie C. (English)</option><option>Rosamond Nwa (French)</option><option>Keria F. (French)</option></select></label>
+          <fieldset class="booking-goals"><legend>What would you like to improve? (Choose all that apply)</legend>
+            <label><input type="checkbox" name="goals" value="Speaking fluency"> Speaking fluency</label>
+            <label><input type="checkbox" name="goals" value="Confidence"> Confidence</label>
+            <label><input type="checkbox" name="goals" value="Grammar"> Grammar</label>
+            <label><input type="checkbox" name="goals" value="Vocabulary"> Vocabulary</label>
+            <label><input type="checkbox" name="goals" value="Listening"> Listening</label>
+            <label><input type="checkbox" name="goals" value="Pronunciation"> Pronunciation</label>
+            <label><input type="checkbox" name="goals" value="Exam preparation"> Exam preparation</label>
+            <label><input type="checkbox" name="goals" value="Work or business communication"> Work or business communication</label>
+          </fieldset>
+          <label>Tell us about your goals<textarea name="goals_detail" rows="4" placeholder="What would you like to achieve? For example, speak confidently at work, prepare for an exam, or communicate while travelling." required></textarea></label>
+          <label>Preferred days and times, including your country and time zone<textarea name="times" rows="3" placeholder="For example: weekday evenings, Germany (CET)." required></textarea></label>
+          <label>Anything else the tutor should know? (Optional)<textarea name="notes" rows="2"></textarea></label>
           <div class="hero-actions"><button class="button" type="submit" value="whatsapp" disabled>Send on WhatsApp</button><button class="button secondary" type="submit" value="email" disabled>Send by email</button></div>
-          <p id="booking-note" aria-live="polite">Online booking opens soon.</p>
+          <p id="booking-note" aria-live="polite">Your lesson request will be sent to Patou Learning for follow-up. A request is not a confirmed booking.</p>
         </form>
       </div>
     </section>
