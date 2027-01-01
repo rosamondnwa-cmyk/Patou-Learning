@@ -61,6 +61,7 @@
       window.dispatchEvent(new CustomEvent('patou-progress-updated',{detail:{...practiceStats}}));
     }
     function recordAnswer(isCorrect){practiceStats.answered++;if(isCorrect)practiceStats.correct++;saveStats();}
+    window.patouRecordLibraryAnswer = recordAnswer;
     saveStats();
     document.getElementById('reset-progress').addEventListener('click',()=>{
       if(!confirm('Reset your practice progress on this device?')) return;
