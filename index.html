@@ -37,6 +37,7 @@
       <div class="strip-title"><strong>Practise for free</strong><span>Quick English activities. French is coming soon.</span></div>
       <a href="#practice" data-open="vocab-panel"><span aria-hidden="true">💬</span>Vocabulary</a>
       <a href="#practice" data-open="grammar-panel"><span aria-hidden="true">✍️</span>Grammar</a>
+      <a href="#practice" data-open="listening-panel"><span aria-hidden="true">🎧</span>Listening</a>
       <a href="#practice" data-open="reading-panel"><span aria-hidden="true">📖</span>Reading</a>
     </div></div>
     <section id="practice">
@@ -60,6 +61,7 @@
           <button class="practice-tab active" type="button" data-panel="vocab-panel" role="tab" aria-selected="true">📚 Vocabulary</button>
           <button class="practice-tab" type="button" data-panel="grammar-panel" role="tab" aria-selected="false">✍️ Grammar</button>
           <button class="practice-tab" type="button" data-panel="reading-panel" role="tab" aria-selected="false">📖 Reading</button>
+          <button class="practice-tab" type="button" data-panel="listening-panel" role="tab" aria-selected="false">🎧 Listening</button>
         </div>
         <div class="practice-panel" id="vocab-panel" role="tabpanel">
           <div class="activity-top"><div><span class="activity-kicker">Quick vocabulary challenge</span><h3>Choose the correct meaning</h3></div><span class="question-count" id="vocab-count">Question 1 of 5</span></div>
@@ -86,6 +88,10 @@
             <button class="answer-option reading-answer" type="button" data-correct="false">She is moving to another country.</button><button class="answer-option reading-answer" type="button" data-correct="true">She is starting a new job.</button><button class="answer-option reading-answer" type="button" data-correct="false">She wants to teach English.</button>
           </div>
           <p class="activity-feedback" id="reading-feedback" aria-live="polite">Choose the answer supported by the text.</p>
+        </div>
+        <div class="practice-panel" id="listening-panel" role="tabpanel" hidden>
+          <div class="activity-top"><div><span class="activity-kicker">Listening practice</span><h3>Watch and answer</h3></div></div>
+          <div id="listening-list"></div>
         </div>
         <p class="practice-note">These are starter activities. We'll keep expanding the free practice library with more levels, topics and skills.</p>
       </div>
@@ -180,5 +186,7 @@
   </main>
   <footer><div class="container footer-inner"><div><span class="footer-brand">Patou Learning</span><br>Practise freely. Speak with a tutor when you're ready.</div><div>© <span id="year">2027</span> Patou Learning. All rights reserved.</div></div></footer>
   <script src="assets/js/script.js" defer></script>
+  <script src="assets/js/videos.js" defer></script>
+  <script src="assets/js/listening.js" defer></script>
 </body>
 </html>

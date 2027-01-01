@@ -73,3 +73,8 @@ section{scroll-margin-top:76px}
 @media(max-width:800px){.hero-grid{grid-template-columns:1fr;gap:0}.hero-text{padding:36px 0 20px}.visual-photo{-webkit-mask-image:none;mask-image:none;border-radius:18px 18px 0 0}.strip-inner{grid-template-columns:repeat(3,1fr)}.strip-title{grid-column:1/-1;text-align:center}.strip a:nth-child(2){border-left:0}}
 @media(max-width:560px){.pricing-grid{grid-template-columns:1fr}.logo-mark{width:30px;height:26px}.logo .logo-text small{display:none}}
 @media(max-width:350px){.logo-mark{display:none}}
+
+/* Listening practice */
+.strip-inner{grid-template-columns:1.6fr repeat(4,1fr)}
+.listening-video{margin-top:24px}.listening-video h4{margin:0 0 10px;font-size:1.1rem}.listening-video iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:14px;display:block}
+@media(max-width:800px){.strip-inner{grid-template-columns:1fr 1fr}.strip a:nth-child(2),.strip a:nth-child(4){border-left:0}}
