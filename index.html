@@ -62,6 +62,7 @@
           <button class="practice-tab" type="button" data-panel="grammar-panel" role="tab" aria-selected="false">✍️ Grammar</button>
           <button class="practice-tab" type="button" data-panel="reading-panel" role="tab" aria-selected="false">📖 Reading</button>
           <button class="practice-tab" type="button" data-panel="listening-panel" role="tab" aria-selected="false">🎧 Listening</button>
+          <button class="practice-tab" type="button" data-panel="speaking-panel" role="tab" aria-selected="false">🎤 Speaking</button>
         </div>
         <div class="practice-panel" id="vocab-panel" role="tabpanel">
           <div class="activity-top"><div><span class="activity-kicker">Quick vocabulary challenge</span><h3>Choose the correct meaning</h3></div><span class="question-count" id="vocab-count">Question 1 of 5</span></div>
@@ -88,6 +89,15 @@
         <div class="practice-panel" id="listening-panel" role="tabpanel" hidden>
           <div class="activity-top"><div><span class="activity-kicker">Listening practice</span><h3>Watch and answer</h3></div></div>
           <div id="listening-list"></div>
+        </div>
+        <div class="practice-panel" id="speaking-panel" role="tabpanel" hidden>
+          <div class="activity-top"><div><span class="activity-kicker">Speak with confidence</span><h3>Your speaking studio</h3></div><span class="question-count" id="speaking-level-label">B1–B2 practice</span></div>
+          <p class="activity-question" id="speaking-prompt">Describe a skill you would like to improve and explain why.</p>
+          <div class="speaking-actions"><button class="button" type="button" id="speaking-new">New speaking prompt</button><button class="button secondary" type="button" id="speaking-record">🎙 Start speaking</button><button class="button secondary" type="button" id="speaking-stop" disabled>Stop</button></div>
+          <p class="activity-feedback" id="speaking-status" aria-live="polite">Speak naturally for 30–60 seconds. You can also type your answer below.</p>
+          <label class="speaking-label" for="speaking-response">Your response or speech transcript</label>
+          <textarea id="speaking-response" rows="5" placeholder="Start speaking with the microphone, or type your answer here..."></textarea>
+          <div class="speaking-review"><button class="button" type="button" id="speaking-review-button">Review my response</button><p id="speaking-feedback" class="activity-feedback" aria-live="polite">Try to give a clear answer with a reason and an example.</p></div>
         </div>
         <p class="practice-note">These are starter activities. We'll keep expanding the free practice library with more levels, topics and skills.</p>
       </div>
