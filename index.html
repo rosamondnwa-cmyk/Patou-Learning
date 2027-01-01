@@ -15,6 +15,8 @@
     .how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.step{padding:10px 8px}.step-num{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--brand);font-weight:850}.step h3{margin:14px 0 5px}.step p{color:var(--muted);margin:0;font-size:.94rem}.cta{padding:65px 0}.cta-panel{background:linear-gradient(120deg,#2444b5,#4269e5);border-radius:30px;padding:48px;color:#fff;text-align:center}.cta-panel h2{font-size:clamp(1.9rem,3vw,2.6rem);line-height:1.15;margin:0 0 10px}.cta-panel p{color:#e0e8ff;margin:0 auto 23px;max-width:570px}.cta-panel .button{background:#fff;color:var(--brand-dark)}footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:.88rem}.footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.footer-brand{font-weight:800;color:var(--ink)}
     @media(max-width:800px){.hero-grid{grid-template-columns:1fr;gap:35px}.visual{min-height:310px}.features,.pricing-grid,.how-grid{grid-template-columns:1fr 1fr}.navlinks{display:none;position:absolute;top:76px;left:0;right:0;background:#fff;padding:18px 22px 24px;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:17px}.navlinks.open{display:flex}.menu-toggle{display:block}.nav-cta{display:none}}
     @media(max-width:560px){.container{width:min(100% - 30px,1120px)}.hero{padding:62px 0}.hero h1{letter-spacing:-1.7px}.features,.pricing-grid,.how-grid{grid-template-columns:1fr}section{padding:60px 0}.group-strip{align-items:flex-start;flex-direction:column}.cta-panel{padding:35px 22px}.visual{min-height:290px;padding:18px}.pill-one{right:10px;top:20px}.pill-two{left:10px;bottom:18px}}
+
+    .practice-tabs{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:0 auto 18px}.practice-tab{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:11px 18px;font:inherit;font-weight:750;cursor:pointer}.practice-tab.active{background:var(--brand);border-color:var(--brand);color:#fff}.practice-panel{max-width:780px;margin:auto;border:1px solid var(--line);border-radius:24px;padding:28px;background:linear-gradient(145deg,#fff,#f8faff);box-shadow:var(--shadow)}.activity-top,.activity-footer{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}.activity-kicker{font-size:.76rem;text-transform:uppercase;letter-spacing:1px;font-weight:850;color:var(--brand)}.activity-top h3{margin:4px 0 0;font-size:1.3rem}.question-count{font-size:.82rem;color:var(--muted);background:var(--soft);padding:6px 10px;border-radius:999px}.activity-question{font-size:1.22rem;font-weight:750;margin:25px 0 16px}.answer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.answer-option{border:1px solid var(--line);background:#fff;border-radius:14px;padding:15px;text-align:left;font:inherit;font-weight:650;color:var(--ink);cursor:pointer;transition:.18s}.answer-option:hover:not(:disabled){border-color:var(--brand);background:var(--soft)}.answer-option:disabled{cursor:default;opacity:1}.answer-option.correct{border-color:#23956b;background:#e9f8f2;color:#176b4c}.answer-option.incorrect{border-color:#d97757;background:#fff1eb;color:#9b3f25}.activity-feedback{min-height:28px;color:var(--muted);font-weight:650;margin:16px 0}.activity-feedback.good{color:#18764f}.activity-feedback.try-again{color:#a34a2d}.activity-footer{border-top:1px solid var(--line);padding-top:16px;font-weight:750}.small-button{padding:9px 15px;font-size:.9rem}.small-button:disabled{opacity:.45;cursor:not-allowed}.reading-passage{background:#eef3ff;border-left:4px solid var(--brand);padding:17px 19px;border-radius:10px;margin-top:22px;color:#35435d}.practice-note{text-align:center;color:var(--muted);font-size:.85rem;margin:18px auto 0}@media(max-width:600px){.practice-panel{padding:20px}.answer-grid{grid-template-columns:1fr}.activity-question{font-size:1.08rem}}
   </style>
 </head>
 <body>
@@ -47,12 +49,39 @@
     </section>
     <section id="practice">
       <div class="container">
-        <div class="section-head"><span class="eyebrow">Learn your way</span><h2>Start free. Grow with every practice.</h2><p>Explore useful activities whenever you have time. You can begin learning without creating an account.</p></div>
-        <div class="features">
-          <article class="feature"><div class="feature-icon">📚</div><h3>Vocabulary</h3><p>Discover useful words and expressions for everyday conversations, work and study.</p></article>
-          <article class="feature"><div class="feature-icon">✍️</div><h3>Grammar</h3><p>Understand how English works through clear explanations and practice activities.</p></article>
-          <article class="feature"><div class="feature-icon">🎧</div><h3>Reading &amp; listening</h3><p>Build comprehension and become more comfortable with real-world English.</p></article>
+        <div class="section-head"><span class="eyebrow">Learn your way</span><h2>Start free. Grow with every practice.</h2><p>Try a quick activity below. No account is needed, and you can practise as often as you like.</p></div>
+        <div class="practice-tabs" role="tablist" aria-label="Free practice activities">
+          <button class="practice-tab active" type="button" data-panel="vocab-panel" role="tab" aria-selected="true">📚 Vocabulary</button>
+          <button class="practice-tab" type="button" data-panel="grammar-panel" role="tab" aria-selected="false">✍️ Grammar</button>
+          <button class="practice-tab" type="button" data-panel="reading-panel" role="tab" aria-selected="false">📖 Reading</button>
         </div>
+        <div class="practice-panel" id="vocab-panel" role="tabpanel">
+          <div class="activity-top"><div><span class="activity-kicker">Quick vocabulary challenge</span><h3>Choose the correct meaning</h3></div><span class="question-count" id="vocab-count">Question 1 of 5</span></div>
+          <p class="activity-question" id="vocab-question">What does “reliable” mean?</p>
+          <div class="answer-grid" id="vocab-answers">
+            <button class="answer-option" type="button" data-answer="0">Easy to forget</button><button class="answer-option" type="button" data-answer="1">Someone you can trust</button><button class="answer-option" type="button" data-answer="2">Very expensive</button>
+          </div>
+          <p class="activity-feedback" id="vocab-feedback" aria-live="polite">Choose an answer to see your feedback.</p>
+          <div class="activity-footer"><span id="vocab-score">Score: 0</span><button class="button secondary small-button" id="vocab-next" type="button" disabled>Next question</button></div>
+        </div>
+        <div class="practice-panel" id="grammar-panel" role="tabpanel" hidden>
+          <div class="activity-top"><div><span class="activity-kicker">Grammar in context</span><h3>Complete the sentence</h3></div><span class="question-count">One question</span></div>
+          <p class="activity-question">If I _____ more time, I would learn another language.</p>
+          <div class="answer-grid">
+            <button class="answer-option grammar-answer" type="button" data-correct="false">have</button><button class="answer-option grammar-answer" type="button" data-correct="true">had</button><button class="answer-option grammar-answer" type="button" data-correct="false">will have</button>
+          </div>
+          <p class="activity-feedback" id="grammar-feedback" aria-live="polite">Choose the best answer.</p>
+        </div>
+        <div class="practice-panel reading-panel" id="reading-panel" role="tabpanel" hidden>
+          <div class="activity-top"><div><span class="activity-kicker">Short reading practice</span><h3>Read and check your understanding</h3></div><span class="question-count">A2–B1 practice</span></div>
+          <div class="reading-passage">Maya wants to improve her English because she is starting a new job next month. She practises for fifteen minutes every morning. On Fridays, she joins an online conversation group to become more confident when speaking with colleagues.</div>
+          <p class="activity-question">Why does Maya practise English?</p>
+          <div class="answer-grid">
+            <button class="answer-option reading-answer" type="button" data-correct="false">She is moving to another country.</button><button class="answer-option reading-answer" type="button" data-correct="true">She is starting a new job.</button><button class="answer-option reading-answer" type="button" data-correct="false">She wants to teach English.</button>
+          </div>
+          <p class="activity-feedback" id="reading-feedback" aria-live="polite">Choose the answer supported by the text.</p>
+        </div>
+        <p class="practice-note">These are starter activities. We'll keep expanding the free practice library with more levels, topics and skills.</p>
       </div>
     </section>
     <section class="audiences" id="who-its-for">
@@ -107,6 +136,61 @@
       menuToggle.textContent = '☰';
     }));
     document.getElementById('year').textContent = new Date().getFullYear();
+
+    const practiceTabs = document.querySelectorAll('.practice-tab');
+    practiceTabs.forEach(tab => tab.addEventListener('click', () => {
+      practiceTabs.forEach(item => { item.classList.remove('active'); item.setAttribute('aria-selected','false'); });
+      document.querySelectorAll('.practice-panel').forEach(panel => panel.hidden = true);
+      tab.classList.add('active'); tab.setAttribute('aria-selected','true');
+      document.getElementById(tab.dataset.panel).hidden = false;
+    }));
+
+    const vocabQuestions = [
+      {q:'What does “reliable” mean?',a:['Easy to forget','Someone you can trust','Very expensive'],correct:1,why:'Reliable describes someone or something you can depend on.'},
+      {q:'Choose the closest meaning of “improve”.',a:['To make better','To make smaller','To stop doing something'],correct:0,why:'To improve means to make progress or become better.'},
+      {q:'If a task is “urgent”, it is…',a:['Not important','Needed very soon','Difficult to understand'],correct:1,why:'Urgent means it needs attention quickly.'},
+      {q:'What does “confident” mean?',a:['Feeling sure of yourself','Feeling very sleepy','Being in a hurry'],correct:0,why:'A confident person believes in their ability.'},
+      {q:'A “colleague” is someone…',a:['You work with','You buy food from','You study history about'],correct:0,why:'A colleague is a person you work with.'}
+    ];
+    let vocabIndex = 0, vocabScore = 0, vocabAnswered = false;
+    const vocabQuestion = document.getElementById('vocab-question');
+    const vocabAnswers = document.getElementById('vocab-answers');
+    const vocabFeedback = document.getElementById('vocab-feedback');
+    const vocabNext = document.getElementById('vocab-next');
+    function renderVocab(){
+      const item = vocabQuestions[vocabIndex]; vocabAnswered = false;
+      document.getElementById('vocab-count').textContent = 'Question '+(vocabIndex+1)+' of '+vocabQuestions.length;
+      vocabQuestion.textContent = item.q;
+      vocabAnswers.innerHTML = item.a.map((answer,i) => '<button class="answer-option" type="button" data-answer="'+i+'">'+answer+'</button>').join('');
+      vocabFeedback.textContent = 'Choose an answer to see your feedback.';
+      vocabFeedback.className = 'activity-feedback'; vocabNext.disabled = true;
+      vocabAnswers.querySelectorAll('button').forEach(button => button.addEventListener('click', () => {
+        if(vocabAnswered) return; vocabAnswered = true;
+        const chosen = Number(button.dataset.answer);
+        if(chosen === item.correct){vocabScore++;vocabFeedback.textContent = 'Correct! '+item.why;vocabFeedback.className = 'activity-feedback good';}
+        else {vocabFeedback.textContent = 'Not quite. '+item.why;vocabFeedback.className = 'activity-feedback try-again';}
+        vocabAnswers.querySelectorAll('button').forEach((option,i) => {option.disabled = true;if(i===item.correct) option.classList.add('correct');else if(i===chosen) option.classList.add('incorrect');});
+        document.getElementById('vocab-score').textContent = 'Score: '+vocabScore;
+        vocabNext.disabled = false; vocabNext.textContent = vocabIndex===vocabQuestions.length-1?'Try again':'Next question';
+      }));
+    }
+    vocabNext.addEventListener('click', () => {
+      if(vocabIndex === vocabQuestions.length-1){vocabIndex=0;vocabScore=0;}else{vocabIndex++;}
+      document.getElementById('vocab-score').textContent = 'Score: '+vocabScore;renderVocab();
+    });
+    renderVocab();
+
+    document.querySelectorAll('.grammar-answer').forEach(button => button.addEventListener('click', () => {
+      const correct = button.dataset.correct === 'true';
+      document.querySelectorAll('.grammar-answer').forEach(option => {option.disabled=true;if(option.dataset.correct==='true')option.classList.add('correct');else if(option===button)option.classList.add('incorrect');});
+      const feedback=document.getElementById('grammar-feedback');feedback.textContent=correct?'Correct! This is the second conditional: “If I had more time, I would…”':'Not quite. The correct answer is “had”. This is the second conditional.';feedback.className='activity-feedback '+(correct?'good':'try-again');
+    }));
+    document.querySelectorAll('.reading-answer').forEach(button => button.addEventListener('click', () => {
+      const correct = button.dataset.correct === 'true';
+      document.querySelectorAll('.reading-answer').forEach(option => {option.disabled=true;if(option.dataset.correct==='true')option.classList.add('correct');else if(option===button)option.classList.add('incorrect');});
+      const feedback=document.getElementById('reading-feedback');feedback.textContent=correct?'That’s right! The first sentence tells us she is starting a new job.':'Look at the first sentence again. It explains why Maya is practising.';feedback.className='activity-feedback '+(correct?'good':'try-again');
+    }));
+
   </script>
 </body>
 </html>
