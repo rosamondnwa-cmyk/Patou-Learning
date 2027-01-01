@@ -3,41 +3,46 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Practise English freely and build confidence with personalised lessons and friendly group conversation classes at Patou Learning.">
-  <title>Patou Learning | Practice freely. Speak with a tutor.</title>
+  <meta name="description" content="Practise freely and learn English or French with a tutor at Patou Learning.">
+  <title>Patou Learning | English and French tutors online</title>
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
   <header class="topbar">
     <nav class="container nav" aria-label="Main navigation">
-      <a class="logo" href="#home">💬 Patou <span>Learning</span></a>
+      <a class="logo" href="#home"><svg class="logo-mark" viewBox="0 0 48 40" aria-hidden="true"><path d="M24 9C18 3 10 3 3 5v28c7-2 15-2 21 3 6-5 14-5 21-3V5c-7-2-15-2-21 4z" fill="none" stroke="#102b63" stroke-width="4" stroke-linejoin="round"/><path d="M24 9v27" stroke="#c58a12" stroke-width="4"/></svg><span class="logo-text">Patou Learning<small>Learn • Practise • Speak</small></span></a>
       <div class="navlinks" id="navlinks">
-        <a href="#how">How it works</a><a href="#practice">Free practice</a><a href="#dashboard">My learning</a><a href="#classroom">Online classroom</a><a href="#who-its-for">Who it's for</a><a href="#sessions">Sessions &amp; packages</a>
+        <a href="#home">Home</a><a href="#practice">Free practice</a><a href="#demo">Our tutors</a><a href="#sessions">Sessions &amp; packages</a><a href="#who-its-for">Who it's for</a><a href="#how">How it works</a>
       </div>
-      <a class="nav-cta" href="#tutors">Book a Lesson</a>
+      <a class="nav-cta" href="#demo">Book a Demo</a>
       <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
     </nav>
   </header>
   <main>
     <section class="hero" id="home">
       <div class="container hero-grid">
-        <div>
-          <span class="eyebrow">Your English journey starts here</span>
-          <h1>Practice freely. <em>Speak with a tutor</em> when you are ready.</h1>
-          <p>Practise English at your own pace with free learning activities, then meet a tutor when you're ready to speak with more confidence.</p>
-          <div class="hero-actions"><a class="button" href="#practice">Start Free Practice</a><a class="button secondary" href="#sessions">Explore lessons</a></div>
-          <div class="hero-note">Flexible learning for real-life goals, exams, studies and work.</div>
+        <div class="hero-text">
+          <span class="eyebrow">Online English &amp; French learning platform</span>
+          <h1>Practise freely. <em>Speak with a tutor</em> when you're ready.</h1>
+          <p>Build your language skills at your own pace, then learn English or French with a tutor in lessons made for you.</p>
+          <div class="hero-actions"><a class="button" href="#practice">▶ Start Free Practice</a><a class="button secondary" href="#demo">Book a Demo Lesson</a></div>
+          <ul class="hero-checks"><li>Learn at your pace</li><li>Practical, real-life language</li><li>Support from our tutors</li></ul>
         </div>
         <div class="visual">
-          <img class="visual-photo" src="assets/images/real%20photo.png" alt="Patou Learning founder and English tutor">
-          <div class="visual-card"><div class="mini-label">Your learning journey</div><h3>Small steps. Real progress.</h3><p>Build your vocabulary, strengthen your grammar and grow your confidence one activity at a time.</p><div class="progress"><span></span></div><strong>Keep learning at your pace</strong></div>
-          <div class="visual-pill pill-one">✦ Learn every day</div><div class="visual-pill pill-two">💬 Speak with confidence</div>
+          <img class="visual-photo" src="assets/images/hero.jpg" width="1216" height="1293" alt="Patou Learning founder and tutor">
         </div>
       </div>
     </section>
+    <div class="strip"><div class="container strip-inner">
+      <div class="strip-title"><strong>Practise for free</strong><span>Quick English activities. French is coming soon.</span></div>
+      <a href="#practice" data-open="vocab-panel"><span aria-hidden="true">💬</span>Vocabulary</a>
+      <a href="#practice" data-open="grammar-panel"><span aria-hidden="true">✍️</span>Grammar</a>
+      <a href="#practice" data-open="listening-panel"><span aria-hidden="true">🎧</span>Listening</a>
+      <a href="#practice" data-open="reading-panel"><span aria-hidden="true">📖</span>Reading</a>
+    </div></div>
     <section id="practice">
       <div class="container">
-        <div class="section-head"><span class="eyebrow">Learn your way</span><h2>Start free. Grow with every practice.</h2><p>Try a quick activity below. No account is needed, and you can practise as often as you like.</p></div>
+        <div class="section-head"><span class="eyebrow">Learn your way</span><h2>Start free. Grow with every practice.</h2><p>Try a quick English activity below. No account is needed, and you can practise as often as you like.</p></div>
         <div class="level-picker">
           <label for="practice-level">Choose your level</label>
           <select id="practice-level">
@@ -56,6 +61,7 @@
           <button class="practice-tab active" type="button" data-panel="vocab-panel" role="tab" aria-selected="true">📚 Vocabulary</button>
           <button class="practice-tab" type="button" data-panel="grammar-panel" role="tab" aria-selected="false">✍️ Grammar</button>
           <button class="practice-tab" type="button" data-panel="reading-panel" role="tab" aria-selected="false">📖 Reading</button>
+          <button class="practice-tab" type="button" data-panel="listening-panel" role="tab" aria-selected="false">🎧 Listening</button>
         </div>
         <div class="practice-panel" id="vocab-panel" role="tabpanel">
           <div class="activity-top"><div><span class="activity-kicker">Quick vocabulary challenge</span><h3>Choose the correct meaning</h3></div><span class="question-count" id="vocab-count">Question 1 of 5</span></div>
@@ -82,6 +88,10 @@
             <button class="answer-option reading-answer" type="button" data-correct="false">She is moving to another country.</button><button class="answer-option reading-answer" type="button" data-correct="true">She is starting a new job.</button><button class="answer-option reading-answer" type="button" data-correct="false">She wants to teach English.</button>
           </div>
           <p class="activity-feedback" id="reading-feedback" aria-live="polite">Choose the answer supported by the text.</p>
+        </div>
+        <div class="practice-panel" id="listening-panel" role="tabpanel" hidden>
+          <div class="activity-top"><div><span class="activity-kicker">Listening practice</span><h3>Watch and answer</h3></div></div>
+          <div id="listening-list"></div>
         </div>
         <p class="practice-note">These are starter activities. We'll keep expanding the free practice library with more levels, topics and skills.</p>
       </div>
@@ -113,33 +123,38 @@
     </section>
     <section class="audiences" id="who-its-for">
       <div class="container">
-        <div class="section-head"><span class="eyebrow">English for your next step</span><h2>Whatever your goal, you can grow here.</h2><p>Patou Learning brings practical English support together in one welcoming place.</p></div>
+        <div class="section-head"><h2>Who is Patou Learning for?</h2></div>
         <div class="features">
-          <article class="feature"><div class="feature-icon">💼</div><h3>Work and career</h3><p>Prepare for interviews, meetings, presentations and confident communication at work.</p></article>
-          <article class="feature"><div class="feature-icon">🎓</div><h3>Study and exams</h3><p>Get support with academic English and exams such as IELTS, TOEFL and Cambridge English.</p></article>
-          <article class="feature"><div class="feature-icon">🌍</div><h3>Everyday communication</h3><p>Improve your fluency, express your ideas and feel more comfortable in daily conversations.</p></article>
+          <article class="feature who who-blue"><div><h3>Professionals</h3><p>Prepare for interviews, meetings and presentations.</p></div><img src="assets/images/audience-professional.jpg" alt="" loading="lazy"></article>
+          <article class="feature who who-gold"><div><h3>Exam &amp; university students</h3><p>Get ready for IELTS, TOEFL, Cambridge or DELF and DALF.</p></div><img src="assets/images/audience-student.jpg" alt="" loading="lazy"></article>
+          <article class="feature who who-green"><div><h3>Everyday learners</h3><p>Build confidence for work, travel and daily life.</p></div><img src="assets/images/audience-everyday.jpg" alt="" loading="lazy"></article>
         </div>
       </div>
     </section>
-    <section id="tutors" class="tutors-section">
+    <section id="demo" class="tutors-section">
       <div class="container">
-        <div class="section-head"><span class="eyebrow">Personalised support</span><h2>Meet Your English Tutors</h2><p>Find the right support for your English goals.</p></div>
+        <div class="section-head"><span class="eyebrow">Start with a demo lesson</span><h2>Which language would you like to learn?</h2><p>Choose a language to meet your tutor.</p></div>
+        <div class="language-choice"><a href="#english">English tutors</a><a href="#french">French tutor</a></div>
+        <h3 class="language-title" id="english">English tutors</h3>
         <div class="tutor-grid">
-          <article class="tutor-card"><img src="assets/images/natalie-c.jpg" alt="Natalie C, English tutor for children and general English" loading="lazy"><div class="tutor-copy"><span class="activity-kicker">English tutor</span><h3>Natalie C</h3><p>English for Kids · General English</p></div></article>
-          <article class="tutor-card"><img src="assets/images/nora-asah.jpg" alt="Nora Asah, Business English and general English tutor" loading="lazy"><div class="tutor-copy"><span class="activity-kicker">English tutor</span><h3>Nora Asah</h3><p>Business English · General English</p></div></article>
-          <article class="tutor-card"><img src="assets/images/rosamond-nwa.jpg" alt="Rosamond Nwa, English tutor" loading="lazy"><div class="tutor-copy"><span class="activity-kicker">Founder &amp; English tutor</span><h3>Rosamond Nwa</h3><p>General English · Business English · Exam Preparation</p></div></article>
+          <article class="tutor-card"><div class="photo-soon">Photo coming soon</div><div class="tutor-copy"><span class="activity-kicker">English tutor</span><h3>Natalie C</h3><p>English for Kids · General English</p></div></article>
+          <article class="tutor-card"><div class="photo-soon">Photo coming soon</div><div class="tutor-copy"><span class="activity-kicker">English tutor</span><h3>Nora Asah</h3><p>Business English · General English</p></div></article>
         </div>
-        <p class="dashboard-disclaimer">Booking and payment are not connected yet. Lesson requests can be arranged directly until those features are integrated.</p>
+        <h3 class="language-title" id="french">French tutor</h3>
+        <div class="tutor-grid">
+          <article class="tutor-card"><img src="assets/images/hero.jpg" alt="Rosamond Nwa, French tutor" loading="lazy"><div class="tutor-copy"><span class="activity-kicker">Founder &amp; French tutor</span><h3>Rosamond Nwa</h3><p>French</p></div></article>
+        </div>
+        <p class="dashboard-disclaimer">Online demo booking is coming soon.</p>
       </div>
     </section>
     <section class="pricing" id="sessions">
       <div class="container">
         <div class="section-head"><span class="eyebrow">Flexible and affordable</span><h2>Sessions &amp; Packages</h2><p>Choose the support that fits your goals and your schedule. Book one lesson or save with a package.</p></div>
         <div class="pricing-grid">
-          <article class="price-card"><h3>Individual lesson</h3><p class="desc">Personalised, one-to-one support focused on your goals.</p><div class="price">$12 <small>/ lesson</small></div><div class="duration">50 minutes</div><ul><li>Individual tutor attention</li><li>Lessons tailored to your needs</li><li>Great for specific goals</li></ul><a class="button secondary" href="#get-started">Choose a lesson</a></article>
-          <article class="price-card featured"><span class="popular">Great value</span><h3>3-lesson package</h3><p class="desc">A practical way to build momentum and practise regularly.</p><div class="price">$33 <small>/ 3 lessons</small></div><div class="duration">50 minutes each · $11 per lesson</div><ul><li>Three individual lessons</li><li>Save $3 compared with single lessons</li><li>Work towards a clear goal</li></ul><a class="button" href="#get-started">Choose this package</a></article>
-          <article class="price-card"><h3>5-lesson package</h3><p class="desc">More time to develop your skills and confidence.</p><div class="price">$50 <small>/ 5 lessons</small></div><div class="duration">50 minutes each · $10 per lesson</div><ul><li>Five individual lessons</li><li>Save $10 compared with single lessons</li><li>Build consistent progress</li></ul><a class="button secondary" href="#get-started">Choose this package</a></article>
-          <article class="price-card"><h3>10-lesson package</h3><p class="desc">Best value for learners ready for a longer learning plan.</p><div class="price">$90 <small>/ 10 lessons</small></div><div class="duration">50 minutes each · $9 per lesson</div><ul><li>Ten individual lessons</li><li>Save $30 compared with single lessons</li><li>More room to reach your goals</li></ul><a class="button secondary" href="#get-started">Choose this package</a></article>
+          <article class="price-card"><h3>Individual lesson</h3><p class="desc">Personalised, one-to-one support focused on your goals.</p><div class="price">$12 <small>/ lesson</small></div><div class="duration">50 minutes</div><ul><li>Individual tutor attention</li><li>Lessons tailored to your needs</li><li>Great for specific goals</li></ul><a class="button secondary" href="#demo">Choose a lesson</a></article>
+          <article class="price-card featured"><span class="popular">Great value</span><h3>3-lesson package</h3><p class="desc">A practical way to build momentum and practise regularly.</p><div class="price">$33 <small>/ 3 lessons</small></div><div class="duration">50 minutes each · $11 per lesson</div><ul><li>Three individual lessons</li><li>Save $3 compared with single lessons</li><li>Work towards a clear goal</li></ul><a class="button" href="#demo">Choose this package</a></article>
+          <article class="price-card"><h3>5-lesson package</h3><p class="desc">More time to develop your skills and confidence.</p><div class="price">$50 <small>/ 5 lessons</small></div><div class="duration">50 minutes each · $10 per lesson</div><ul><li>Five individual lessons</li><li>Save $10 compared with single lessons</li><li>Build consistent progress</li></ul><a class="button secondary" href="#demo">Choose this package</a></article>
+          <article class="price-card"><h3>10-lesson package</h3><p class="desc">Best value for learners ready for a longer learning plan.</p><div class="price">$90 <small>/ 10 lessons</small></div><div class="duration">50 minutes each · $9 per lesson</div><ul><li>Ten individual lessons</li><li>Save $30 compared with single lessons</li><li>More room to reach your goals</li></ul><a class="button secondary" href="#demo">Choose this package</a></article>
         </div>
         <div class="group-strip"><div><h3>Group conversation classes</h3><p>Meet other learners, share ideas and get more time to speak in a friendly group.</p><p>60 minutes · per person</p></div><div class="group-price">$5 <small>/ person</small></div></div>
         <p class="pricing-note">All prices are displayed in US dollars. Package lessons are individual 50-minute sessions.</p>
@@ -152,7 +167,7 @@
           <article class="classroom-card"><div class="classroom-icon" aria-hidden="true">📹</div><span class="activity-kicker">Online classroom</span><h3>Connect on Zoom</h3><p>Join your lesson on Zoom.</p></article>
           <article class="classroom-card"><div class="classroom-icon" aria-hidden="true">💻</div><span class="activity-kicker">Online classroom</span><h3>Connect on Google Meet</h3><p>Join your lesson on Google Meet.</p></article>
         </div>
-        <div class="classroom-note">Your lesson link will appear in your dashboard after booking.</div>
+        <div class="classroom-note">Your tutor will send you the lesson link after booking.</div>
       </div>
     </section>
     <section id="how">
@@ -169,7 +184,9 @@
       <div class="container"><div class="cta-panel"><h2>Ready to take the next step?</h2><p>Start with free practice or explore flexible lessons designed around your goals.</p><a class="button" href="#practice">Start learning</a></div></div>
     </section>
   </main>
-  <footer><div class="container footer-inner"><div><span class="footer-brand">Patou Learning</span><br>Practice freely. Speak with a tutor when you're ready.</div><div>© <span id="year">2027</span> Patou Learning. All rights reserved.</div></div></footer>
+  <footer><div class="container footer-inner"><div><span class="footer-brand">Patou Learning</span><br>Practise freely. Speak with a tutor when you're ready.</div><div>© <span id="year">2027</span> Patou Learning. All rights reserved.</div></div></footer>
   <script src="assets/js/script.js" defer></script>
+  <script src="assets/js/videos.js" defer></script>
+  <script src="assets/js/listening.js" defer></script>
 </body>
 </html>

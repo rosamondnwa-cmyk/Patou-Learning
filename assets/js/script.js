@@ -115,3 +115,7 @@
       const feedback=document.getElementById('reading-feedback');feedback.textContent=correct?'That’s right! The first sentence tells us she is starting a new job.':'Look at the first sentence again. It explains why Maya is practising.';feedback.className='activity-feedback '+(correct?'good':'try-again');
     }));
 
+
+    document.querySelectorAll('[data-open]').forEach(link => link.addEventListener('click', () => {
+      document.querySelector('.practice-tab[data-panel="'+link.dataset.open+'"]').click();
+    }));
