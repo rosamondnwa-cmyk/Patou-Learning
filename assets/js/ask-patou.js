@@ -1,4 +1,4 @@
-// Ask Patou frontend. The Gemini key stays in Supabase Edge Function secrets.
+// Ask Patou frontend. The Gemini key stays in Vercel Environment Variables.
 (() => {
   const launcher = document.getElementById("ask-patou-launcher");
   const panel = document.getElementById("ask-patou-panel");
