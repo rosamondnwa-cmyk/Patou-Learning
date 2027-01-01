@@ -13,6 +13,8 @@ const nameField = document.getElementById('auth-name-field');
 const nameInput = document.getElementById('auth-name');
 const emailInput = document.getElementById('auth-email');
 const passwordInput = document.getElementById('auth-password');
+const passwordToggle = document.getElementById('auth-password-toggle');
+const passwordGuidance = document.getElementById('password-guidance');
 const openButton = document.getElementById('login-button');
 const signupButton = document.getElementById('signup-button');
 const authDescription = document.getElementById('auth-description');
@@ -26,6 +28,33 @@ function showMessage(text, error = false) {
   message.textContent = text;
   message.className = error ? 'auth-message error' : 'auth-message';
 }
+function updatePasswordGuidance() {
+  const password = passwordInput.value;
+  const checks = {
+    length: password.length >= 8,
+    mixed: /[a-z]/.test(password) && /[A-Z]/.test(password),
+    number: /\\d/.test(password),
+    symbol: /[^A-Za-z0-9]/.test(password)
+  };
+  Object.entries(checks).forEach(([rule, passed]) => {
+    const item = document.querySelector('[data-password-rule="' + rule + '"]');
+    if (item) item.classList.toggle('met', passed);
+  });
+
+  const strength = document.getElementById('password-strength');
+  if (!strength) return;
+  if (!password) {
+    strength.textContent = 'Password strength: not checked';
+    strength.dataset.strength = 'not-checked';
+    return;
+  }
+  const score = (password.length >= 12 ? 2 : password.length >= 8 ? 1 : 0)
+    + Number(checks.mixed) + Number(checks.number) + Number(checks.symbol);
+  const level = password.length < 8 || score <= 1 ? 'weak' : score <= 3 ? 'good' : 'strong';
+  strength.textContent = 'Password strength: ' + level.charAt(0).toUpperCase() + level.slice(1);
+  strength.dataset.strength = level;
+}
+
 function setMode(next) {
   mode = next;
   const signup = mode === 'signup';
@@ -34,6 +63,14 @@ function setMode(next) {
   submit.textContent = signup ? 'Create account' : 'Log in';
   nameField.hidden = !signup;
   nameInput.required = signup;
+  passwordInput.type = 'password';
+  passwordInput.autocomplete = signup ? 'new-password' : 'current-password';
+  const toggleLabel = passwordToggle?.querySelector('[data-toggle-label]');
+  if (toggleLabel) toggleLabel.textContent = 'Show';
+  passwordToggle?.setAttribute('aria-label', 'Show password');
+  passwordToggle?.setAttribute('aria-pressed', 'false');
+  passwordGuidance.hidden = !signup;
+  updatePasswordGuidance();
   switchButton.textContent = signup ? 'Already have an account? Log in' : 'New to Patou Learning? Create an account';
   resetButton.hidden = signup;
   showMessage('');
@@ -61,6 +98,17 @@ closeButton?.addEventListener('click', closeAuth);
 modal?.addEventListener('click', e => { if (e.target === modal) closeAuth(); });
 switchButton?.addEventListener('click', () => setMode(mode === 'login' ? 'signup' : 'login'));
 
+passwordToggle?.addEventListener('click', () => {
+  const showPassword = passwordInput.type === 'password';
+  passwordInput.type = showPassword ? 'text' : 'password';
+  passwordToggle.setAttribute('aria-label', showPassword ? 'Hide password' : 'Show password');
+  passwordToggle.setAttribute('aria-pressed', String(showPassword));
+  const toggleLabel = passwordToggle.querySelector('[data-toggle-label]');
+  if (toggleLabel) toggleLabel.textContent = showPassword ? 'Hide' : 'Show';
+  passwordInput.focus();
+});
+passwordInput.addEventListener('input', updatePasswordGuidance);
+
 form?.addEventListener('submit', async e => {
   e.preventDefault();
   submit.disabled = true;
@@ -68,6 +116,11 @@ form?.addEventListener('submit', async e => {
   try {
     const email = emailInput.value.trim();
     const password = passwordInput.value;
+    if (mode === 'signup' && password.length < 8) {
+      showMessage('Please use at least 8 characters for your password.', true);
+      passwordInput.focus();
+      return;
+    }
     if (mode === 'signup') {
       const { data, error } = await supabase.auth.signUp({
         email, password,
