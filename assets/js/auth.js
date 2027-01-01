@@ -76,7 +76,7 @@ form?.addEventListener('submit', async e => {
       if (error) throw error;
       if (data.session) {
         showMessage('Your account is ready. Welcome to Patou Learning!');
-        setTimeout(() => { closeAuth(); if (pendingBooking) { pendingBooking = false; document.getElementById('book')?.scrollIntoView({behavior:'smooth'}); } }, 900);
+        setTimeout(() => { closeAuth(); if (pendingBooking) { pendingBooking = false; document.getElementById('book')?.scrollIntoView({behavior:'smooth'}); } else { document.getElementById('dashboard')?.scrollIntoView({behavior:'smooth'}); } }, 900);
       } else {
         showMessage('Account created. Please check your email to confirm your address, then log in.');
       }
@@ -84,7 +84,7 @@ form?.addEventListener('submit', async e => {
       const { error } = await supabase.auth.signInWithPassword({ email, password });
       if (error) throw error;
       showMessage('You are logged in.');
-      setTimeout(() => { closeAuth(); if (pendingBooking) { pendingBooking = false; document.getElementById('book')?.scrollIntoView({behavior:'smooth'}); } }, 700);
+      setTimeout(() => { closeAuth(); if (pendingBooking) { pendingBooking = false; document.getElementById('book')?.scrollIntoView({behavior:'smooth'}); } else { document.getElementById('dashboard')?.scrollIntoView({behavior:'smooth'}); } }, 700);
     }
   } catch (error) {
     showMessage(error.message || 'Something went wrong. Please try again.', true);
@@ -104,26 +104,36 @@ resetButton?.addEventListener('click', async () => {
 
 function renderUser(user) {
   const button = document.getElementById('login-button');
-  const dashboardTitle = document.querySelector('#dashboard .section-head h2');
-  const note = document.querySelector('#dashboard .section-head p');
+  const dashboard = document.getElementById('dashboard');
+  const greeting = document.getElementById('dashboard-greeting');
+  const welcomeNote = document.getElementById('dashboard-welcome-note');
+  const accountGreeting = document.getElementById('account-greeting');
+  const avatar = document.getElementById('dashboard-avatar');
   if (user) {
     if (signupButton) signupButton.hidden = true;
     button.textContent = 'Log out';
     button.dataset.loggedIn = 'true';
-    dashboardTitle.textContent = 'Your learning dashboard';
-    note.textContent = 'Your practice activity is linked to your learner account.';
-    document.getElementById('account-greeting').textContent = 'Signed in as ' + (user.user_metadata?.full_name || user.email);
-    document.getElementById('account-panel').hidden = false;
+    dashboard.hidden = false;
+    const fullName = user.user_metadata?.full_name?.trim() || user.email?.split('@')[0] || 'Learner';
+    const firstName = fullName.split(/\\s+/)[0];
+    const hour = new Date().getHours();
+    const timeGreeting = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
+    greeting.textContent = timeGreeting + ', ' + firstName + '!';
+    welcomeNote.textContent = 'Welcome to your learning space. Ready to make progress today?';
+    accountGreeting.textContent = fullName + ' · ' + user.email;
+    avatar.textContent = fullName.split(/\\s+/).slice(0,2).map(part => part[0]).join('').toUpperCase();
     loadProgress(user);
   } else {
     if (signupButton) signupButton.hidden = false;
     button.textContent = 'Log in';
     button.dataset.loggedIn = 'false';
-    dashboardTitle.textContent = 'My learning dashboard';
-    note.textContent = 'Sign in to save and view your learning progress across devices.';
-    document.getElementById('account-panel').hidden = true;
+    dashboard.hidden = true;
   }
 }
+document.getElementById('dashboard-logout')?.addEventListener('click', async () => {
+  const { error } = await supabase.auth.signOut();
+  if (error) showMessage(error.message, true);
+});
 openButton?.addEventListener('click', async e => {
   if (openButton.dataset.loggedIn === 'true') {
     e.stopImmediatePropagation();
