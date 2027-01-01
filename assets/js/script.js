@@ -58,6 +58,7 @@
       document.getElementById('dashboard-answered').textContent = practiceStats.answered;
       document.getElementById('dashboard-accuracy').textContent = practiceStats.answered ? Math.round(practiceStats.correct/practiceStats.answered*100)+'%' : '0%';
       try { localStorage.setItem('patouPracticeStats',JSON.stringify(practiceStats)); } catch(error) {}
+      window.dispatchEvent(new CustomEvent('patou-progress-updated',{detail:{...practiceStats}}));
     }
     function recordAnswer(isCorrect){practiceStats.answered++;if(isCorrect)practiceStats.correct++;saveStats();}
     saveStats();
@@ -144,3 +145,14 @@
     document.querySelectorAll('[data-open]').forEach(link => link.addEventListener('click', () => {
       document.querySelector('.practice-tab[data-panel="'+link.dataset.open+'"]').click();
     }));
+
+
+    window.patouApplyRemoteProgress = function(stats){
+      if(!stats || typeof stats.answered !== 'number' || typeof stats.correct !== 'number') return;
+      practiceStats = {answered:stats.answered,correct:stats.correct};
+      document.getElementById('progress-completed').textContent = practiceStats.answered;
+      document.getElementById('progress-accuracy').textContent = practiceStats.answered ? Math.round(practiceStats.correct/practiceStats.answered*100)+'%' : '0%';
+      document.getElementById('dashboard-answered').textContent = practiceStats.answered;
+      document.getElementById('dashboard-accuracy').textContent = practiceStats.answered ? Math.round(practiceStats.correct/practiceStats.answered*100)+'%' : '0%';
+      try { localStorage.setItem('patouPracticeStats',JSON.stringify(practiceStats)); } catch(error) {}
+    };
