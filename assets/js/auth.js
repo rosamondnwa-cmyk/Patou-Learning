@@ -107,6 +107,7 @@ function renderUser(user) {
   const dashboardTitle = document.querySelector('#dashboard .section-head h2');
   const note = document.querySelector('#dashboard .section-head p');
   if (user) {
+    if (signupButton) signupButton.hidden = true;
     button.textContent = 'Log out';
     button.dataset.loggedIn = 'true';
     dashboardTitle.textContent = 'Your learning dashboard';
@@ -115,6 +116,7 @@ function renderUser(user) {
     document.getElementById('account-panel').hidden = false;
     loadProgress(user);
   } else {
+    if (signupButton) signupButton.hidden = false;
     button.textContent = 'Log in';
     button.dataset.loggedIn = 'false';
     dashboardTitle.textContent = 'My learning dashboard';
