@@ -91,3 +91,19 @@ section{scroll-margin-top:76px}
 /* Keep learner login available on phones. */
 @media(max-width:800px){.nav-actions{display:flex;align-items:center;gap:6px;margin-left:auto}.nav-actions #login-button{display:inline-flex;padding:9px 14px;font-size:.9rem;white-space:nowrap}.nav-actions a{display:none}.menu-toggle{margin-left:4px}}
 @media(max-width:480px){.auth-modal{padding:12px}.auth-card{padding:26px 20px;border-radius:18px}.auth-card h2{font-size:1.55rem}}
+
+
+/* Personalized learner dashboard */
+#dashboard[hidden]{display:none!important}
+#dashboard.learner-dashboard{padding:54px 0 70px;background:linear-gradient(135deg,#f2f5fc 0%,#fff 58%,#fff8ed 100%);min-height:65vh}
+.learner-welcome{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:30px 34px;margin-bottom:24px;border-radius:22px;background:#102b63;color:#fff;box-shadow:0 14px 35px rgba(16,43,99,.12)}
+.learner-welcome .eyebrow{color:#f5d58a}.learner-welcome h2{margin:8px 0;font-size:clamp(1.8rem,4vw,2.7rem);color:#fff}.learner-welcome p{margin:0;color:#e2e9f8}
+.learner-avatar{width:64px;height:64px;flex:0 0 64px;border-radius:50%;display:grid;place-items:center;background:#f2c66d;color:#102b63;font-weight:850;font-size:1.2rem}
+.learner-dashboard-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.learner-card{padding:25px;border:1px solid #e3e8f2;border-radius:18px;background:#fff;box-shadow:0 8px 24px rgba(16,43,99,.045)}
+.learner-card h3{margin:9px 0 10px;color:#10264f;font-size:1.25rem}.learner-card p{color:#65718a;line-height:1.6}
+.learner-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}
+.learner-stats>div{padding:16px;border-radius:14px;background:#f1f4fb}
+.learner-stats strong{display:block;font-size:2rem;color:#102b63}.learner-stats span{font-size:.86rem;color:#65718a}
+.learner-card-note{font-size:.9rem}.learner-card .button{margin-top:8px}
+@media(max-width:650px){#dashboard.learner-dashboard{padding:30px 0 48px}.learner-welcome{padding:23px 20px;border-radius:17px}.learner-avatar{width:50px;height:50px;flex-basis:50px}.learner-dashboard-grid{grid-template-columns:1fr}.learner-card{padding:21px}.learner-stats strong{font-size:1.7rem}}
