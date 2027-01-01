@@ -115,6 +115,48 @@
           </div>
           <div class="learner-avatar" id="dashboard-avatar" aria-hidden="true">PL</div>
         </div>
+        <nav class="dashboard-nav" aria-label="Learner dashboard shortcuts">
+          <a href="#dashboard-overview">Overview</a>
+          <a href="#dashboard-learning">My learning</a>
+          <a href="#dashboard-tutors">Find a tutor</a>
+          <a href="#dashboard-account">My account</a>
+        </nav>
+        <section class="dashboard-feature-panel" id="dashboard-overview">
+          <div><span class="activity-kicker">YOUR LEARNING JOURNEY</span><h3>Your learning space, all in one place</h3><p>Track your free practice, choose what to work on next, and find a tutor when you're ready.</p></div>
+          <div class="dashboard-quick-actions">
+            <a class="button" href="#practice">Continue free practice</a>
+            <a class="button secondary" href="#book" data-lesson="Free 25-minute demo lesson">Request a free demo</a>
+          </div>
+        </section>
+        <section class="dashboard-detail-grid" id="dashboard-learning">
+          <article class="learner-card">
+            <span class="activity-kicker">YOUR LEARNING PLAN</span>
+            <h3>Choose your current level</h3>
+            <p>Your level selection is used to tailor the free practice activities.</p>
+            <label class="dashboard-field" for="dashboard-level-select">Practice level</label>
+            <select id="dashboard-level-select" class="dashboard-select">
+              <option value="beginner">Beginner · A1–A2</option>
+              <option value="intermediate">Intermediate · B1–B2</option>
+              <option value="advanced">Advanced · C1–C2</option>
+            </select>
+            <p class="dashboard-save-note" id="dashboard-level-status" aria-live="polite">Choose a level to update your practice activities.</p>
+          </article>
+          <article class="learner-card">
+            <span class="activity-kicker">LESSONS &amp; BOOKINGS</span>
+            <h3>Your lesson requests</h3>
+            <p>Lesson requests are currently sent to the Patou Learning team for follow-up. They are not automatically confirmed or stored as bookings in this dashboard.</p>
+            <a class="button secondary" href="#book">View booking request form</a>
+          </article>
+        </section>
+        <section class="dashboard-tutors" id="dashboard-tutors">
+          <div class="dashboard-section-heading"><div><span class="activity-kicker">LEARN WITH SUPPORT</span><h2>Find your tutor</h2><p>Explore the tutor profiles and request a lesson with the person who suits your goals.</p></div><a class="dashboard-view-all" href="#demo">View tutor directory →</a></div>
+          <div class="dashboard-tutor-grid">
+            <article class="dashboard-tutor-card"><img src="assets/images/nora-asah.jpg" alt="Nora Asah" loading="lazy"><div class="dashboard-tutor-copy"><h3>Nora Asah</h3><p>English lessons, exam preparation and support for children.</p><a class="button" href="#book" data-tutor="Nora Asah">Request Nora</a></div></article>
+            <article class="dashboard-tutor-card"><img src="assets/images/natalie-c.jpg" alt="Natalie C." loading="lazy"><div class="dashboard-tutor-copy"><h3>Natalie C.</h3><p>Children's English, IELTS, TOEFL and business communication.</p><a class="button" href="#book" data-tutor="Natalie C.">Request Natalie</a></div></article>
+            <article class="dashboard-tutor-card"><img src="assets/images/rosamond-nwa.jpg" alt="Rosamond Nwa" loading="lazy"><div class="dashboard-tutor-copy"><h3>Rosamond Nwa</h3><p>General, business, travel and exam-focused English lessons.</p><a class="button" href="#book" data-tutor="Rosamond Nwa">Request Rosamond</a></div></article>
+            <article class="dashboard-tutor-card"><img src="assets/images/keria-f.jpg" alt="Keria F." loading="lazy"><div class="dashboard-tutor-copy"><h3>Keria F.</h3><p>Explore lesson support and request a session.</p><a class="button" href="#book" data-tutor="Keria F.">Request Keria</a></div></article>
+          </div>
+        </section>
         <div class="learner-dashboard-grid">
           <article class="learner-card learner-progress-card">
             <span class="activity-kicker">YOUR PROGRESS</span>
