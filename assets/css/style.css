@@ -38,3 +38,11 @@
 .tutor-copy h3{font-size:1.2rem}
 @media(max-width:900px){.tutor-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.tutor-grid{grid-template-columns:1fr}.tutor-card>img{height:340px;min-height:340px}}
+
+/* Menu fix: one line on computers, menu button on tablets and small laptops */
+.logo,.nav-cta{white-space:nowrap;flex-shrink:0}
+@media(max-width:1200px){.navlinks{display:none;position:absolute;top:76px;left:0;right:0;background:#fff;padding:18px 22px 24px;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:17px;max-height:calc(100vh - 76px);overflow-y:auto}.navlinks.open{display:flex}.menu-toggle{display:block}.nav-cta{margin-left:auto}}
+/* Keep "Book a Lesson" visible on phones */
+@media(max-width:800px){.nav-cta{display:inline-flex}}
+@media(max-width:560px){.nav{gap:10px}.navlinks{top:68px}.logo{font-size:1.05rem}.nav-cta{padding:9px 12px;font-size:.85rem}}
+@media(max-width:350px){.logo{font-size:.9rem}.nav-cta{padding:8px 9px;font-size:.78rem}}
