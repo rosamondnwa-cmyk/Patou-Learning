@@ -310,7 +310,25 @@
       <form id="auth-form">
         <label id="auth-name-field" hidden>Full name<input id="auth-name" autocomplete="name"></label>
         <label>Email address<input id="auth-email" type="email" autocomplete="email" required></label>
-        <label>Password<input id="auth-password" type="password" autocomplete="current-password" minlength="8" required></label>
+        <label>Password
+          <div class="password-field">
+            <input id="auth-password" type="password" autocomplete="current-password" minlength="8" aria-describedby="password-help password-strength" required>
+            <button class="password-toggle" id="auth-password-toggle" type="button" aria-label="Show password" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+              <span data-toggle-label>Show</span>
+            </button>
+          </div>
+        </label>
+        <div class="password-guidance" id="password-guidance" hidden>
+          <p class="password-help" id="password-help">Use at least 8 characters. Aim for 12 or more and mix letters, numbers and symbols. Your browser may suggest a secure password.</p>
+          <p class="password-strength" id="password-strength" data-strength="not-checked" aria-live="polite">Password strength: not checked</p>
+          <ul class="password-rules">
+            <li data-password-rule="length">At least 8 characters</li>
+            <li data-password-rule="mixed">Uppercase and lowercase letters</li>
+            <li data-password-rule="number">At least one number</li>
+            <li data-password-rule="symbol">At least one symbol</li>
+          </ul>
+        </div>
         <button class="button" id="auth-submit" type="submit">Log in</button>
       </form>
       <p class="auth-message" id="auth-message" aria-live="polite"></p>
