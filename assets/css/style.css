@@ -240,3 +240,23 @@ html{scroll-behavior:smooth;scroll-padding-top:88px}
 .speaking-review .activity-feedback{margin-bottom:0}
 .speaking-actions button:disabled{opacity:.5;cursor:not-allowed}
 @media(max-width:560px){.speaking-actions{display:grid;grid-template-columns:1fr}.speaking-actions .button{width:100%}}
+
+
+/* Password visibility and signup password guidance */
+.password-field{position:relative;display:flex;align-items:center}
+#auth-form .password-field input{padding-right:82px}
+.password-toggle{position:absolute;right:8px;top:50%;transform:translateY(-50%);display:inline-flex;align-items:center;gap:5px;border:0;background:transparent;color:var(--brand);font:inherit;font-size:.82rem;font-weight:700;cursor:pointer;padding:6px;border-radius:7px}
+.password-toggle svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.password-toggle:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.password-guidance{display:grid;gap:7px;margin-top:-6px}
+.password-guidance[hidden]{display:none}
+.password-help{margin:0;color:var(--muted);font-size:.8rem;line-height:1.45}
+.password-strength{margin:0;font-size:.82rem;font-weight:700}
+.password-strength[data-strength="weak"]{color:#b42318}
+.password-strength[data-strength="good"]{color:#946200}
+.password-strength[data-strength="strong"]{color:#277451}
+.password-rules{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:5px 12px;padding:0;margin:0;color:var(--muted);font-size:.76rem}
+.password-rules li:before{content:"○";display:inline-block;width:16px}
+.password-rules li.met{color:#277451}
+.password-rules li.met:before{content:"✓";font-weight:800}
+@media(max-width:420px){.password-rules{grid-template-columns:1fr}}
