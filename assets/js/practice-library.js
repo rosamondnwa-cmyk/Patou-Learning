@@ -625,11 +625,13 @@
       if(!clueNumbers.has(k))clueNumbers.set(k,number++);
       entry.number=clueNumbers.get(k);
     });
+    let activeEntry=null;
     const clueBox=el('div','crossword-clues');
     const across=el('div','crossword-clue-column');const down=el('div','crossword-clue-column');
     across.appendChild(el('h4','','Across'));down.appendChild(el('h4','','Down'));
     puzzle.entries.forEach((entry,index)=>{
       const line=button(entry.number+'. '+entry.clue,'crossword-clue',()=>{
+        activeEntry=entry;
         const firstCell=cellInputs.get(entry.row+','+entry.col);
         if(firstCell)firstCell.focus();
       });
@@ -651,11 +653,15 @@
           input.setAttribute('aria-label','Row '+(r+1)+', column '+(c+1));
           input.addEventListener('input',()=>{
             input.value=input.value.replace(/[^a-z]/ig,'').slice(-1).toUpperCase();
-            if(input.value){
-              const squares=Array.from(crossword.querySelectorAll('.crossword-letter'));
-              const currentIndex=squares.indexOf(input);
-              const next=squares.slice(currentIndex+1).find(candidate=>candidate.value==='');
-              if(next)next.focus();
+            if(input.value&&activeEntry){
+              const position=activeEntry.dir==='down'?r-activeEntry.row:c-activeEntry.col;
+              const nextPosition=position+1;
+              if(nextPosition<activeEntry.word.length){
+                const nextRow=activeEntry.row+(activeEntry.dir==='down'?nextPosition:0);
+                const nextCol=activeEntry.col+(activeEntry.dir==='across'?nextPosition:0);
+                const next=cellInputs.get(nextRow+','+nextCol);
+                if(next)next.focus();
+              }
             }
           });
           if(clueNumbers.has(k))square.appendChild(el('span','crossword-number',String(clueNumbers.get(k))));
