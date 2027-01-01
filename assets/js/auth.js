@@ -1,0 +1,150 @@
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+
+const SUPABASE_URL = 'https://mcsybdxscrneoqwiabas.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_Qit_F6PsFHIDrPhjp_8BJQ_1m6V77O8';
+const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+const modal = document.getElementById('auth-modal');
+const form = document.getElementById('auth-form');
+const title = document.getElementById('auth-title');
+const submit = document.getElementById('auth-submit');
+const message = document.getElementById('auth-message');
+const nameField = document.getElementById('auth-name-field');
+const nameInput = document.getElementById('auth-name');
+const emailInput = document.getElementById('auth-email');
+const passwordInput = document.getElementById('auth-password');
+const openButton = document.getElementById('login-button');
+const closeButton = document.getElementById('auth-close');
+const switchButton = document.getElementById('auth-switch');
+const resetButton = document.getElementById('auth-reset');
+let mode = 'login';
+
+function showMessage(text, error = false) {
+  message.textContent = text;
+  message.className = error ? 'auth-message error' : 'auth-message';
+}
+function setMode(next) {
+  mode = next;
+  const signup = mode === 'signup';
+  title.textContent = signup ? 'Create your learner account' : 'Welcome back';
+  submit.textContent = signup ? 'Create account' : 'Log in';
+  nameField.hidden = !signup;
+  nameInput.required = signup;
+  switchButton.textContent = signup ? 'Already have an account? Log in' : 'New to Patou Learning? Create an account';
+  resetButton.hidden = signup;
+  showMessage('');
+}
+function openAuth(next = 'login') {
+  setMode(next);
+  modal.hidden = false;
+  document.body.classList.add('auth-open');
+  (next === 'signup' ? nameInput : emailInput).focus();
+}
+function closeAuth() {
+  modal.hidden = true;
+  document.body.classList.remove('auth-open');
+}
+openButton?.addEventListener('click', () => openAuth('login'));
+closeButton?.addEventListener('click', closeAuth);
+modal?.addEventListener('click', e => { if (e.target === modal) closeAuth(); });
+switchButton?.addEventListener('click', () => setMode(mode === 'login' ? 'signup' : 'login'));
+
+form?.addEventListener('submit', async e => {
+  e.preventDefault();
+  submit.disabled = true;
+  showMessage(mode === 'signup' ? 'Creating your account…' : 'Signing you in…');
+  try {
+    const email = emailInput.value.trim();
+    const password = passwordInput.value;
+    if (mode === 'signup') {
+      const { data, error } = await supabase.auth.signUp({
+        email, password,
+        options: { data: { full_name: nameInput.value.trim() } }
+      });
+      if (error) throw error;
+      if (data.session) {
+        showMessage('Your account is ready. Welcome to Patou Learning!');
+        setTimeout(closeAuth, 900);
+      } else {
+        showMessage('Account created. Please check your email to confirm your address, then log in.');
+      }
+    } else {
+      const { error } = await supabase.auth.signInWithPassword({ email, password });
+      if (error) throw error;
+      showMessage('You are logged in.');
+      setTimeout(closeAuth, 700);
+    }
+  } catch (error) {
+    showMessage(error.message || 'Something went wrong. Please try again.', true);
+  } finally {
+    submit.disabled = false;
+  }
+});
+
+resetButton?.addEventListener('click', async () => {
+  const email = emailInput.value.trim();
+  if (!email) return showMessage('Enter your email address first, then choose password reset.', true);
+  const { error } = await supabase.auth.resetPasswordForEmail(email, {
+    redirectTo: window.location.origin + window.location.pathname
+  });
+  showMessage(error ? error.message : 'Password reset instructions have been sent to your email.', !!error);
+});
+
+function renderUser(user) {
+  const button = document.getElementById('login-button');
+  const dashboardTitle = document.querySelector('#dashboard .section-head h2');
+  const note = document.querySelector('#dashboard .section-head p');
+  if (user) {
+    button.textContent = 'Log out';
+    button.dataset.loggedIn = 'true';
+    dashboardTitle.textContent = 'Your learning dashboard';
+    note.textContent = 'Your practice activity is linked to your learner account.';
+    document.getElementById('account-greeting').textContent = 'Signed in as ' + (user.user_metadata?.full_name || user.email);
+    document.getElementById('account-panel').hidden = false;
+    loadProgress(user);
+  } else {
+    button.textContent = 'Log in';
+    button.dataset.loggedIn = 'false';
+    dashboardTitle.textContent = 'My learning dashboard';
+    note.textContent = 'Sign in to save and view your learning progress across devices.';
+    document.getElementById('account-panel').hidden = true;
+  }
+}
+openButton?.addEventListener('click', async e => {
+  if (openButton.dataset.loggedIn === 'true') {
+    e.stopImmediatePropagation();
+    const { error } = await supabase.auth.signOut();
+    if (error) showMessage(error.message, true);
+  }
+}, true);
+
+async function loadProgress(user) {
+  const { data, error } = await supabase.from('learner_progress')
+    .select('answered, correct')
+    .eq('user_id', user.id)
+    .maybeSingle();
+  if (error) {
+    document.getElementById('account-greeting').textContent += ' · Progress sync setup is still needed.';
+    return;
+  }
+  if (data) {
+    window.patouApplyRemoteProgress?.({ answered: data.answered, correct: data.correct });
+  }
+}
+let saveTimer;
+window.addEventListener('patou-progress-updated', event => {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(async () => {
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) return;
+    const stats = event.detail;
+    const { error } = await supabase.from('learner_progress').upsert({
+      user_id: user.id, answered: stats.answered, correct: stats.correct,
+      updated_at: new Date().toISOString()
+    }, { onConflict: 'user_id' });
+    if (error) showMessage('Progress could not sync yet. Please check the Supabase setup.', true);
+  }, 500);
+});
+supabase.auth.onAuthStateChange((_event, session) => renderUser(session?.user || null));
+const { data: { session } } = await supabase.auth.getSession();
+renderUser(session?.user || null);
