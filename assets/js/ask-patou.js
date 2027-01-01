@@ -8,8 +8,6 @@
   const messagesBox = document.getElementById("ask-patou-messages");
   if (!launcher || !panel || !form) return;
 
-  const SUPABASE_URL = "https://mcsybdxscrneoqwiabas.supabase.co";
-  const SUPABASE_ANON_KEY = "sb_publishable_Qit_F6PsFHIDrPhjp_8BJQ_1m6V77O8";
   const history = [];
 
   function toggle(open) {
@@ -42,12 +40,10 @@
     const pending = addMessage("Patou is thinking…", "assistant", "pending");
 
     try {
-      const response = await fetch(SUPABASE_URL + "/functions/v1/ask-patou", {
+      const response = await fetch("/api/ask-patou", {
         method: "POST",
         headers: {
-          "Content-Type": "application/json",
-          "apikey": SUPABASE_ANON_KEY,
-          "Authorization": "Bearer " + SUPABASE_ANON_KEY
+          "Content-Type": "application/json"
         },
         body: JSON.stringify({ messages: history.slice(-12) })
       });
