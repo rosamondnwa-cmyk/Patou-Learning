@@ -97,12 +97,34 @@ form?.addEventListener('submit', async e => {
 });
 
 resetButton?.addEventListener('click', async () => {
-  const email = emailInput.value.trim();
-  if (!email) return showMessage('Enter your email address first, then choose password reset.', true);
-  const { error } = await supabase.auth.resetPasswordForEmail(email, {
-    redirectTo: window.location.origin + window.location.pathname
-  });
-  showMessage(error ? error.message : 'Password reset instructions have been sent to your email.', !!error);
+  let email = emailInput.value.trim();
+  if (!email) {
+    email = window.prompt('Enter the email address linked to your Patou Learning account:')?.trim() || '';
+    if (email) emailInput.value = email;
+  }
+  if (!email) {
+    showMessage('Please enter your account email address first, then click Forgot password again.', true);
+    emailInput.focus();
+    return;
+  }
+  if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) {
+    showMessage('Please enter a valid email address.', true);
+    emailInput.focus();
+    return;
+  }
+  resetButton.disabled = true;
+  showMessage('Sending your password reset email…');
+  try {
+    const { error } = await supabase.auth.resetPasswordForEmail(email, {
+      redirectTo: window.location.origin + '/index.html?password_reset=true'
+    });
+    if (error) throw error;
+    showMessage('If an account exists for this email, password reset instructions have been sent. Please check your inbox and spam folder.');
+  } catch (error) {
+    showMessage(error.message || 'We could not send the reset email. Please try again.', true);
+  } finally {
+    resetButton.disabled = false;
+  }
 });
 
 function renderUser(user) {
