@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Practise English freely and build confidence with personalised lessons and friendly group conversation classes at Patou Learning.">
+  <title>Patou Learning | Practice freely. Speak with a tutor.</title>
+  <style>
+    :root{--ink:#17243b;--muted:#66738a;--brand:#3157d5;--brand-dark:#2444b5;--soft:#f3f6ff;--mint:#e9f8f2;--line:#e5e9f2;--white:#fff;--radius:22px;--shadow:0 16px 45px rgba(30,49,91,.09)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);line-height:1.6;background:#fff}a{color:inherit;text-decoration:none}.container{width:min(1120px,calc(100% - 40px));margin:auto}
+    .topbar{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}.logo{font-size:1.25rem;font-weight:850;letter-spacing:-.6px}.logo span{color:var(--brand)}.navlinks{display:flex;align-items:center;gap:28px;color:#4f5c73;font-size:.94rem}.navlinks a:hover{color:var(--brand)}.nav-cta,.button{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:999px;background:var(--brand);color:#fff;padding:12px 20px;font:inherit;font-weight:700;cursor:pointer;transition:.2s}.nav-cta:hover,.button:hover{background:var(--brand-dark);transform:translateY(-1px)}.menu-toggle{display:none;background:none;border:0;font-size:1.5rem;color:var(--ink);cursor:pointer}
+    .hero{padding:88px 0 82px;background:radial-gradient(circle at 85% 18%,#e6edff 0,transparent 28%),linear-gradient(135deg,#f8faff 0%,#fff 60%)}.hero-grid{display:grid;grid-template-columns:1.12fr .88fr;align-items:center;gap:54px}.eyebrow{display:inline-flex;gap:8px;align-items:center;background:#eaf0ff;color:var(--brand-dark);padding:7px 13px;border-radius:999px;font-size:.82rem;font-weight:750}.hero h1{font-size:clamp(2.65rem,5.4vw,4.6rem);line-height:1.06;letter-spacing:-2.8px;margin:20px 0}.hero h1 em{font-style:normal;color:var(--brand)}.hero p{font-size:1.12rem;color:var(--muted);max-width:570px;margin:0 0 28px}.hero-actions{display:flex;gap:13px;flex-wrap:wrap}.button.secondary{background:#fff;color:var(--ink);border:1px solid var(--line)}.button.secondary:hover{background:var(--soft)}.hero-note{font-size:.86rem;color:var(--muted);margin-top:18px}.visual{background:linear-gradient(145deg,#dce6ff,#eef8ff 55%,#e5f7ef);border-radius:32px;min-height:390px;padding:30px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}.visual-card{background:#fff;border:1px solid rgba(255,255,255,.8);border-radius:24px;padding:26px;width:min(100%,340px);box-shadow:var(--shadow);transform:rotate(-3deg)}.visual-card .mini-label{font-size:.78rem;color:var(--brand);font-weight:800;text-transform:uppercase;letter-spacing:1px}.visual-card h3{font-size:1.65rem;line-height:1.2;margin:10px 0}.visual-card p{font-size:.94rem;margin:0;color:var(--muted)}.progress{height:9px;background:#edf0f6;border-radius:20px;margin:22px 0 10px;overflow:hidden}.progress span{display:block;width:72%;height:100%;background:linear-gradient(90deg,#3157d5,#7b9aff);border-radius:20px}.visual-pill{position:absolute;background:#fff;border-radius:16px;padding:12px 16px;box-shadow:var(--shadow);font-weight:750;font-size:.88rem}.pill-one{top:35px;right:22px}.pill-two{bottom:32px;left:18px}
+    section{padding:78px 0}.section-head{text-align:center;max-width:680px;margin:0 auto 40px}.section-head .eyebrow{margin-bottom:12px}.section-head h2{font-size:clamp(2rem,3.5vw,2.8rem);line-height:1.15;letter-spacing:-1.2px;margin:8px 0 12px}.section-head p{color:var(--muted);margin:0}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.feature{border:1px solid var(--line);border-radius:var(--radius);padding:25px;background:#fff}.feature-icon{width:46px;height:46px;border-radius:14px;background:var(--soft);display:grid;place-items:center;font-size:1.3rem}.feature h3{margin:17px 0 7px;font-size:1.12rem}.feature p{margin:0;color:var(--muted);font-size:.95rem}
+    .pricing{background:#f8faff}.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}.price-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:25px;display:flex;flex-direction:column;position:relative}.price-card.featured{border:2px solid var(--brand);box-shadow:var(--shadow)}.popular{position:absolute;right:16px;top:16px;background:#eaf0ff;color:var(--brand-dark);font-size:.72rem;font-weight:800;padding:5px 9px;border-radius:999px}.price-card h3{margin:0 0 4px;font-size:1.12rem}.price-card .desc{color:var(--muted);font-size:.9rem;min-height:48px;margin:0}.price{font-size:2.35rem;font-weight:850;letter-spacing:-1.5px;margin:15px 0 0}.price small{font-size:.85rem;letter-spacing:0;color:var(--muted);font-weight:600}.duration{font-size:.86rem;color:var(--muted);margin-bottom:17px}.price-card ul{padding:0;margin:0 0 22px;list-style:none;color:#4f5c73;font-size:.9rem}.price-card li{padding:6px 0}.price-card li:before{content:"✓";color:#23956b;font-weight:900;margin-right:9px}.price-card .button{margin-top:auto;width:100%}.price-card .button.secondary{color:var(--brand);border-color:#d9e1ff}.pricing-note{text-align:center;color:var(--muted);font-size:.85rem;margin:22px 0 0}.group-strip{margin-top:22px;border-radius:var(--radius);background:var(--mint);padding:24px 28px;display:flex;align-items:center;justify-content:space-between;gap:20px}.group-strip h3{margin:0 0 4px}.group-strip p{margin:0;color:#526d64;font-size:.93rem}.group-price{font-size:1.8rem;font-weight:850;white-space:nowrap}.group-price small{font-size:.8rem;font-weight:650;color:#526d64}
+    .how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.step{padding:10px 8px}.step-num{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--brand);font-weight:850}.step h3{margin:14px 0 5px}.step p{color:var(--muted);margin:0;font-size:.94rem}.cta{padding:65px 0}.cta-panel{background:linear-gradient(120deg,#2444b5,#4269e5);border-radius:30px;padding:48px;color:#fff;text-align:center}.cta-panel h2{font-size:clamp(1.9rem,3vw,2.6rem);line-height:1.15;margin:0 0 10px}.cta-panel p{color:#e0e8ff;margin:0 auto 23px;max-width:570px}.cta-panel .button{background:#fff;color:var(--brand-dark)}footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:.88rem}.footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.footer-brand{font-weight:800;color:var(--ink)}
+    @media(max-width:800px){.hero-grid{grid-template-columns:1fr;gap:35px}.visual{min-height:310px}.features,.pricing-grid,.how-grid{grid-template-columns:1fr 1fr}.navlinks{display:none;position:absolute;top:76px;left:0;right:0;background:#fff;padding:18px 22px 24px;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:17px}.navlinks.open{display:flex}.menu-toggle{display:block}.nav-cta{display:none}}
+    @media(max-width:560px){.container{width:min(100% - 30px,1120px)}.hero{padding:62px 0}.hero h1{letter-spacing:-1.7px}.features,.pricing-grid,.how-grid{grid-template-columns:1fr}section{padding:60px 0}.group-strip{align-items:flex-start;flex-direction:column}.cta-panel{padding:35px 22px}.visual{min-height:290px;padding:18px}.pill-one{right:10px;top:20px}.pill-two{left:10px;bottom:18px}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="container nav" aria-label="Main navigation">
+      <a class="logo" href="#home">Patou <span>Learning</span></a>
+      <div class="navlinks" id="navlinks">
+        <a href="#how">How it works</a><a href="#practice">Free practice</a><a href="#sessions">Sessions &amp; packages</a>
+      </div>
+      <a class="nav-cta" href="#sessions">Explore lessons</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    </nav>
+  </header>
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Your English journey starts here</span>
+          <h1>Build your English. <em>Find your voice.</em></h1>
+          <p>Practise English at your own pace with free learning activities, then meet a tutor when you're ready to speak with more confidence.</p>
+          <div class="hero-actions"><a class="button" href="#practice">Start practising for free</a><a class="button secondary" href="#sessions">Explore lessons</a></div>
+          <div class="hero-note">Flexible learning for real-life goals, exams, studies and work.</div>
+        </div>
+        <div class="visual" aria-label="Illustration of a learner's progress">
+          <div class="visual-card"><div class="mini-label">Your learning journey</div><h3>Small steps. Real progress.</h3><p>Build your vocabulary, strengthen your grammar and grow your confidence one activity at a time.</p><div class="progress"><span></span></div><strong>Keep learning at your pace</strong></div>
+          <div class="visual-pill pill-one">✦ Learn every day</div><div class="visual-pill pill-two">💬 Speak with confidence</div>
+        </div>
+      </div>
+    </section>
+    <section id="practice">
+      <div class="container">
+        <div class="section-head"><span class="eyebrow">Learn your way</span><h2>Start free. Grow with every practice.</h2><p>Explore useful activities whenever you have time. You can begin learning without creating an account.</p></div>
+        <div class="features">
+          <article class="feature"><div class="feature-icon">📚</div><h3>Vocabulary</h3><p>Discover useful words and expressions for everyday conversations, work and study.</p></article>
+          <article class="feature"><div class="feature-icon">✍️</div><h3>Grammar</h3><p>Understand how English works through clear explanations and practice activities.</p></article>
+          <article class="feature"><div class="feature-icon">🎧</div><h3>Reading &amp; listening</h3><p>Build comprehension and become more comfortable with real-world English.</p></article>
+        </div>
+      </div>
+    </section>
+    <section class="pricing" id="sessions">
+      <div class="container">
+        <div class="section-head"><span class="eyebrow">Flexible and affordable</span><h2>Sessions &amp; Packages</h2><p>Choose the support that fits your goals and your schedule. Book one lesson or save with a package.</p></div>
+        <div class="pricing-grid">
+          <article class="price-card"><h3>Individual lesson</h3><p class="desc">Personalised, one-to-one support focused on your goals.</p><div class="price">$12 <small>/ lesson</small></div><div class="duration">50 minutes</div><ul><li>Individual tutor attention</li><li>Lessons tailored to your needs</li><li>Great for specific goals</li></ul><a class="button secondary" href="#get-started">Choose a lesson</a></article>
+          <article class="price-card featured"><span class="popular">Great value</span><h3>3-lesson package</h3><p class="desc">A practical way to build momentum and practise regularly.</p><div class="price">$33 <small>/ 3 lessons</small></div><div class="duration">50 minutes each · $11 per lesson</div><ul><li>Three individual lessons</li><li>Save $3 compared with single lessons</li><li>Work towards a clear goal</li></ul><a class="button" href="#get-started">Choose this package</a></article>
+          <article class="price-card"><h3>5-lesson package</h3><p class="desc">More time to develop your skills and confidence.</p><div class="price">$50 <small>/ 5 lessons</small></div><div class="duration">50 minutes each · $10 per lesson</div><ul><li>Five individual lessons</li><li>Save $10 compared with single lessons</li><li>Build consistent progress</li></ul><a class="button secondary" href="#get-started">Choose this package</a></article>
+          <article class="price-card"><h3>10-lesson package</h3><p class="desc">Best value for learners ready for a longer learning plan.</p><div class="price">$90 <small>/ 10 lessons</small></div><div class="duration">50 minutes each · $9 per lesson</div><ul><li>Ten individual lessons</li><li>Save $30 compared with single lessons</li><li>More room to reach your goals</li></ul><a class="button secondary" href="#get-started">Choose this package</a></article>
+        </div>
+        <div class="group-strip"><div><h3>Group conversation classes</h3><p>Meet other learners, share ideas and get more time to speak in a friendly group.</p><p>60 minutes · per person</p></div><div class="group-price">$5 <small>/ person</small></div></div>
+        <p class="pricing-note">All prices are displayed in US dollars. Package lessons are individual 50-minute sessions.</p>
+      </div>
+    </section>
+    <section id="how">
+      <div class="container">
+        <div class="section-head"><span class="eyebrow">A simple way to begin</span><h2>How Patou Learning works</h2><p>Take the first step today, then choose the kind of support that helps you move forward.</p></div>
+        <div class="how-grid">
+          <article class="step"><div class="step-num">1</div><h3>Explore and practise</h3><p>Use free vocabulary, grammar, reading and listening activities at your own pace.</p></article>
+          <article class="step"><div class="step-num">2</div><h3>Choose your learning support</h3><p>Select an individual lesson, a package or a group conversation class.</p></article>
+          <article class="step"><div class="step-num">3</div><h3>Work towards your goals</h3><p>Practise with a tutor and focus on the English you need for everyday life, study or work.</p></article>
+        </div>
+      </div>
+    </section>
+    <section class="cta" id="get-started">
+      <div class="container"><div class="cta-panel"><h2>Ready to take the next step?</h2><p>Start with free practice or explore flexible lessons designed around your goals.</p><a class="button" href="#practice">Start learning</a></div></div>
+    </section>
+  </main>
+  <footer><div class="container footer-inner"><div><span class="footer-brand">Patou Learning</span><br>Practice freely. Speak with a tutor when you're ready.</div><div>© <span id="year">2027</span> Patou Learning. All rights reserved.</div></div></footer>
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const navlinks = document.getElementById('navlinks');
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navlinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.textContent = isOpen ? '×' : '☰';
+    });
+    navlinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navlinks.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.textContent = '☰';
+    }));
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
