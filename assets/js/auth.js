@@ -185,6 +185,11 @@ const dashboardLevelSelect = document.getElementById('dashboard-level-select');
 if (dashboardLevelSelect) {
   const savedLevel = localStorage.getItem('patouPracticeLevel');
   if (savedLevel && ['beginner','intermediate','advanced'].includes(savedLevel)) dashboardLevelSelect.value = savedLevel;
+  const initialPracticeLevel = document.getElementById('practice-level');
+  if (initialPracticeLevel) {
+    initialPracticeLevel.value = dashboardLevelSelect.value;
+    initialPracticeLevel.dispatchEvent(new Event('change'));
+  }
   dashboardLevelSelect.addEventListener('change', () => {
     localStorage.setItem('patouPracticeLevel', dashboardLevelSelect.value);
     const practiceLevel = document.getElementById('practice-level');
