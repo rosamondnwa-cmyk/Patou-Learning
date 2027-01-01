@@ -226,3 +226,17 @@ html{scroll-behavior:smooth;scroll-padding-top:88px}
 .dashboard-save-note{font-size:.84rem;margin:8px 0 0}
 #dashboard-tutors{scroll-margin-top:90px}
 @media(max-width:700px){.dashboard-feature-panel{align-items:flex-start;flex-direction:column;padding:21px}.dashboard-detail-grid{grid-template-columns:1fr}.dashboard-quick-actions{width:100%}.dashboard-quick-actions .button{flex:1}}
+
+
+/* Interactive listening and speaking studio */
+#listening-list .listening-instruction{color:var(--muted);margin:18px 0}
+#listening-list>.button{margin:0 8px 14px 0}
+#listening-list .activity-question{margin-top:14px}
+.speaking-actions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.speaking-label{display:block;font-weight:750;margin:18px 0 8px}
+#speaking-response{display:block;width:100%;resize:vertical;border:1px solid #d8dfef;border-radius:13px;padding:14px;font:inherit;color:var(--ink);background:#fff;min-height:130px}
+#speaking-response:focus{outline:3px solid #dce5ff;border-color:var(--brand)}
+.speaking-review{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.speaking-review .activity-feedback{margin-bottom:0}
+.speaking-actions button:disabled{opacity:.5;cursor:not-allowed}
+@media(max-width:560px){.speaking-actions{display:grid;grid-template-columns:1fr}.speaking-actions .button{width:100%}}
