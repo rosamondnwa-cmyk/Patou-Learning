@@ -200,3 +200,9 @@ html{scroll-behavior:smooth;scroll-padding-top:88px}
 .tutor-copy .button{display:inline-flex;margin-top:10px;align-self:flex-start}
 @media(max-width:560px){.booking-goals{grid-template-columns:1fr 1fr;padding:13px 11px}.booking-goals label{font-size:.84rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+
+/* Verified tutor directory placeholder */
+.tutor-directory-note{max-width:760px;margin:0 auto;padding:30px;border:1px solid var(--line);border-radius:20px;background:#fff;text-align:center;box-shadow:var(--shadow)}
+.tutor-directory-note h3{margin:0 0 10px;color:var(--ink);font-size:1.35rem}
+.tutor-directory-note p{max-width:620px;margin:0 auto 20px;color:var(--muted);line-height:1.65}
