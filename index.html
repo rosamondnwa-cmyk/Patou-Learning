@@ -154,6 +154,18 @@
             <button class="button secondary" id="dashboard-logout" type="button">Log out</button>
           </article>
         </div>
+        <section class="dashboard-tutors" aria-labelledby="dashboard-tutors-title">
+          <div class="dashboard-section-heading">
+            <div><span class="activity-kicker">FIND YOUR LEARNING PARTNER</span><h2 id="dashboard-tutors-title">Meet your tutors</h2><p>Explore our English and French tutors and choose the support that matches your goals.</p></div>
+            <a class="dashboard-view-all" href="#demo">View tutor listings</a>
+          </div>
+          <div class="dashboard-tutor-grid">
+            <article class="dashboard-tutor-card"><img src="assets/images/nora-asah.jpg" alt="Nora Asah, English tutor" loading="lazy"><div class="dashboard-tutor-copy"><span class="activity-kicker">ENGLISH TUTOR</span><h3>Nora Asah</h3><p>English for Kids · Business English · Interview Preparation · Exam Practice</p><a class="button" href="#book" data-tutor="Nora Asah (English)">Book with Nora</a></div></article>
+            <article class="dashboard-tutor-card"><img src="assets/images/natalie-c.jpg" alt="Natalie C., English tutor" loading="lazy"><div class="dashboard-tutor-copy"><span class="activity-kicker">ENGLISH TUTOR</span><h3>Natalie C.</h3><p>Business English · English for Kids · Travel English · Interview Preparation</p><a class="button" href="#book" data-tutor="Natalie C. (English)">Book with Natalie</a></div></article>
+            <article class="dashboard-tutor-card"><img src="assets/images/rosamond-nwa.jpg" alt="Rosamond Nwa, French tutor" loading="lazy"><div class="dashboard-tutor-copy"><span class="activity-kicker">FRENCH TUTOR</span><h3>Rosamond Nwa</h3><p>French for Beginners · French for Kids · Business French</p><a class="button" href="#book" data-tutor="Rosamond Nwa (French)">Book with Rosamond</a></div></article>
+            <article class="dashboard-tutor-card"><img src="assets/images/keria-f.jpg" alt="Keria F., French tutor" loading="lazy"><div class="dashboard-tutor-copy"><span class="activity-kicker">FRENCH TUTOR</span><h3>Keria F.</h3><p>Business French · French for Kids · French for Travel · Conversational French</p><a class="button" href="#book" data-tutor="Keria F. (French)">Book with Keria</a></div></article>
+          </div>
+        </section>
       </div>
     </section>
     <section class="audiences" id="who-its-for">
@@ -213,7 +225,7 @@
         <form class="booking-form" id="booking-form">
           <label>Your name<input name="name" autocomplete="name" required></label>
           <label>Lesson<select name="lesson"><option>Demo lesson</option><option>Individual lesson</option><option>3-lesson package</option><option>5-lesson package</option><option>10-lesson package</option><option>Group conversation class</option></select></label>
-          <label>Tutor<select name="tutor"><option>Any English tutor</option><option>Natalie C (English)</option><option>Nora Asah (English)</option><option>Rosamond Nwa (French)</option></select></label>
+          <label>Tutor<select name="tutor"><option>Any English tutor</option><option>Natalie C (English)</option><option>Nora Asah (English)</option><option>Rosamond Nwa (French)</option><option>Keria F. (French)</option></select></label>
           <label>Days and times that suit you, with your country<textarea name="times" rows="3" required></textarea></label>
           <div class="hero-actions"><button class="button" type="submit" value="whatsapp" disabled>Send on WhatsApp</button><button class="button secondary" type="submit" value="email" disabled>Send by email</button></div>
           <p id="booking-note" aria-live="polite">Online booking opens soon.</p>
