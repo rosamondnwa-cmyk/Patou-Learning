@@ -156,3 +156,11 @@
       document.getElementById('dashboard-accuracy').textContent = practiceStats.answered ? Math.round(practiceStats.correct/practiceStats.answered*100)+'%' : '0%';
       try { localStorage.setItem('patouPracticeStats',JSON.stringify(practiceStats)); } catch(error) {}
     };
+
+
+    
+    // Let learners choose a tutor from their dashboard and carry that choice into the booking form.
+    document.querySelectorAll('[data-tutor]').forEach(link => link.addEventListener('click', () => {
+      const tutorSelect = document.querySelector('#booking-form select[name="tutor"]');
+      if (tutorSelect) tutorSelect.value = link.dataset.tutor;
+    }));
