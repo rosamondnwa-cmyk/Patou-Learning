@@ -18,6 +18,7 @@
 
 
     .level-picker{max-width:780px;margin:0 auto 16px;padding:17px 20px;background:#f8faff;border:1px solid var(--line);border-radius:16px;display:flex;align-items:center;gap:13px;flex-wrap:wrap}.level-picker label{font-weight:800}.level-picker select{border:1px solid #d8dfef;border-radius:10px;background:#fff;padding:10px 12px;color:var(--ink);font:inherit}.level-picker p{margin:0;color:var(--muted);font-size:.88rem;flex-basis:100%}.learning-progress{max-width:780px;margin:0 auto 20px;padding:18px 20px;border:1px solid var(--line);border-radius:16px;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;background:#fff}.learning-progress>div{display:grid;gap:2px}.progress-label{font-size:.78rem;color:var(--muted);font-weight:700}.learning-progress strong{font-size:1.45rem;line-height:1.2}.learning-progress small{color:var(--muted);font-size:.76rem}.reset-progress{border:0;background:none;color:var(--brand);font:inherit;font-size:.85rem;font-weight:750;cursor:pointer;padding:8px}.reset-progress:hover{text-decoration:underline}
+    .dashboard-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;max-width:900px;margin:auto}.dashboard-card{border:1px solid var(--line);border-radius:20px;padding:24px;background:#fff;box-shadow:0 10px 30px rgba(30,49,91,.05)}.dashboard-card h3{margin:0 0 8px}.dashboard-card p{color:var(--muted);margin:0}.dashboard-stat{font-size:2rem;font-weight:850;letter-spacing:-1px;margin:10px 0 0}.dashboard-meta{font-size:.83rem;color:var(--muted)}.dashboard-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.booking-empty{margin-top:15px;padding:15px;border-radius:13px;background:var(--soft);color:#45536d;font-size:.92rem}.dashboard-disclaimer{max-width:900px;margin:18px auto 0;color:var(--muted);font-size:.83rem;text-align:center}@media(max-width:600px){.dashboard-grid{grid-template-columns:1fr}}
     .practice-tabs{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:0 auto 18px}.practice-tab{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:11px 18px;font:inherit;font-weight:750;cursor:pointer}.practice-tab.active{background:var(--brand);border-color:var(--brand);color:#fff}.practice-panel{max-width:780px;margin:auto;border:1px solid var(--line);border-radius:24px;padding:28px;background:linear-gradient(145deg,#fff,#f8faff);box-shadow:var(--shadow)}.activity-top,.activity-footer{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}.activity-kicker{font-size:.76rem;text-transform:uppercase;letter-spacing:1px;font-weight:850;color:var(--brand)}.activity-top h3{margin:4px 0 0;font-size:1.3rem}.question-count{font-size:.82rem;color:var(--muted);background:var(--soft);padding:6px 10px;border-radius:999px}.activity-question{font-size:1.22rem;font-weight:750;margin:25px 0 16px}.answer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.answer-option{border:1px solid var(--line);background:#fff;border-radius:14px;padding:15px;text-align:left;font:inherit;font-weight:650;color:var(--ink);cursor:pointer;transition:.18s}.answer-option:hover:not(:disabled){border-color:var(--brand);background:var(--soft)}.answer-option:disabled{cursor:default;opacity:1}.answer-option.correct{border-color:#23956b;background:#e9f8f2;color:#176b4c}.answer-option.incorrect{border-color:#d97757;background:#fff1eb;color:#9b3f25}.activity-feedback{min-height:28px;color:var(--muted);font-weight:650;margin:16px 0}.activity-feedback.good{color:#18764f}.activity-feedback.try-again{color:#a34a2d}.activity-footer{border-top:1px solid var(--line);padding-top:16px;font-weight:750}.small-button{padding:9px 15px;font-size:.9rem}.small-button:disabled{opacity:.45;cursor:not-allowed}.reading-passage{background:#eef3ff;border-left:4px solid var(--brand);padding:17px 19px;border-radius:10px;margin-top:22px;color:#35435d}.practice-note{text-align:center;color:var(--muted);font-size:.85rem;margin:18px auto 0}@media(max-width:600px){.practice-panel{padding:20px}.answer-grid{grid-template-columns:1fr}.activity-question{font-size:1.08rem}}
   </style>
 </head>
@@ -26,7 +27,7 @@
     <nav class="container nav" aria-label="Main navigation">
       <a class="logo" href="#home">Patou <span>Learning</span></a>
       <div class="navlinks" id="navlinks">
-        <a href="#how">How it works</a><a href="#practice">Free practice</a><a href="#who-its-for">Who it's for</a><a href="#sessions">Sessions &amp; packages</a>
+        <a href="#how">How it works</a><a href="#practice">Free practice</a><a href="#dashboard">My learning</a><a href="#who-its-for">Who it's for</a><a href="#sessions">Sessions &amp; packages</a>
       </div>
       <a class="nav-cta" href="#sessions">Explore lessons</a>
       <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
@@ -98,6 +99,31 @@
           <p class="activity-feedback" id="reading-feedback" aria-live="polite">Choose the answer supported by the text.</p>
         </div>
         <p class="practice-note">These are starter activities. We'll keep expanding the free practice library with more levels, topics and skills.</p>
+      </div>
+    </section>
+    <section id="dashboard">
+      <div class="container">
+        <div class="section-head"><span class="eyebrow">Your learning space</span><h2>My learning dashboard</h2><p>A quick overview of your practice activity and your next step with Patou Learning.</p></div>
+        <div class="dashboard-grid">
+          <article class="dashboard-card">
+            <span class="activity-kicker">Your practice overview</span>
+            <h3>Keep building your confidence</h3>
+            <p>Your activity summary is saved on this browser.</p>
+            <div class="dashboard-stat" id="dashboard-answered">0</div>
+            <div class="dashboard-meta">Questions answered</div>
+            <div class="dashboard-stat" id="dashboard-accuracy">0%</div>
+            <div class="dashboard-meta">Overall accuracy</div>
+            <div class="dashboard-actions"><a class="button" href="#practice">Continue practising</a></div>
+          </article>
+          <article class="dashboard-card">
+            <span class="activity-kicker">Your learning plan</span>
+            <h3 id="dashboard-level">Intermediate · B1–B2</h3>
+            <p id="dashboard-level-note">Your currently selected practice level.</p>
+            <div class="booking-empty"><strong>Lesson bookings</strong><br>No lesson booking is connected yet. When booking is added, this area can show your upcoming sessions and package details.</div>
+            <div class="dashboard-actions"><a class="button secondary" href="#sessions">Explore lesson options</a></div>
+          </article>
+        </div>
+        <p class="dashboard-disclaimer">This is an early dashboard preview. It does not use a learner account or store bookings online. Your practice figures are only available on this browser and device.</p>
       </div>
     </section>
     <section class="audiences" id="who-its-for">
@@ -196,7 +222,7 @@
     function saveStats(){
       document.getElementById('progress-completed').textContent = practiceStats.answered;
       document.getElementById('progress-accuracy').textContent = practiceStats.answered ? Math.round(practiceStats.correct/practiceStats.answered*100)+'%' : '0%';
-      try { localStorage.setItem('patouPracticeStats',JSON.stringify(practiceStats)); } catch(error) {}
+      document.getElementById('dashboard-answered').textContent = practiceStats.answered;\n      document.getElementById('dashboard-accuracy').textContent = practiceStats.answered ? Math.round(practiceStats.correct/practiceStats.answered*100)+'%' : '0%';\n      try { localStorage.setItem('patouPracticeStats',JSON.stringify(practiceStats)); } catch(error) {}
     }
     function recordAnswer(isCorrect){practiceStats.answered++;if(isCorrect)practiceStats.correct++;saveStats();}
     saveStats();
@@ -236,7 +262,7 @@
     renderVocab();
     levelSelect.addEventListener('change',()=>{
       currentLevel=levelSelect.value;vocabIndex=0;vocabScore=0;
-      document.getElementById('level-description').textContent=levelDescriptions[currentLevel];
+      document.getElementById('level-description').textContent=levelDescriptions[currentLevel];\n      document.getElementById('dashboard-level').textContent=levelSelect.options[levelSelect.selectedIndex].text;
       document.getElementById('vocab-score').textContent='Score: 0';renderVocab();
     });
 
