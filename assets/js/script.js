@@ -102,19 +102,44 @@
       document.getElementById('vocab-score').textContent='Score: 0';renderVocab();
     });
 
-    document.querySelectorAll('.grammar-answer').forEach(button => button.addEventListener('click', () => {
-      if(button.disabled) return;
-      const correct = button.dataset.correct === 'true';recordAnswer(correct);
-      document.querySelectorAll('.grammar-answer').forEach(option => {option.disabled=true;if(option.dataset.correct==='true')option.classList.add('correct');else if(option===button)option.classList.add('incorrect');});
-      const feedback=document.getElementById('grammar-feedback');feedback.textContent=correct?'Correct! This is the second conditional: “If I had more time, I would…”':'Not quite. The correct answer is “had”. This is the second conditional.';feedback.className='activity-feedback '+(correct?'good':'try-again');
-    }));
-    document.querySelectorAll('.reading-answer').forEach(button => button.addEventListener('click', () => {
-      if(button.disabled) return;
-      const correct = button.dataset.correct === 'true';recordAnswer(correct);
-      document.querySelectorAll('.reading-answer').forEach(option => {option.disabled=true;if(option.dataset.correct==='true')option.classList.add('correct');else if(option===button)option.classList.add('incorrect');});
-      const feedback=document.getElementById('reading-feedback');feedback.textContent=correct?'That’s right! The first sentence tells us she is starting a new job.':'Look at the first sentence again. It explains why Maya is practising.';feedback.className='activity-feedback '+(correct?'good':'try-again');
-    }));
-
+    // One grammar and one reading question per level. The first answer is the correct one.
+    const grammarBank = {
+      beginner: {q:'She _____ to school every day.',a:['goes','go','is go'],why:'With he, she or it, the present simple verb takes -s or -es.'},
+      intermediate: {q:'If I _____ more time, I would learn another language.',a:['had','have','will have'],why:'This is the second conditional: if + past simple, would + verb.'},
+      advanced: {q:'Had I known about the meeting, I _____ earlier.',a:['would have arrived','would arrive','had arrived'],why:'This is the third conditional with inversion: had I known = if I had known.'}
+    };
+    const readingBank = {
+      beginner: {text:'Tom has a small dog. Every morning he walks with his dog in the park. Then he eats breakfast and goes to work.',q:'What does Tom do first in the morning?',a:['He walks with his dog.','He eats breakfast.','He goes to work.'],why:'He walks the dog, then eats breakfast.'},
+      intermediate: {text:'Maya wants to improve her English because she is starting a new job next month. She practises for fifteen minutes every morning. On Fridays, she joins an online conversation group to become more confident when speaking with colleagues.',q:'Why does Maya practise English?',a:['She is starting a new job.','She is moving to another country.','She wants to teach English.'],why:'The first sentence says she is starting a new job.'},
+      advanced: {text:'Although the team welcomed remote working at first, several members later admitted that they missed the informal conversations which had often solved problems before any meeting was needed. The company has not abandoned the policy, but it now sets aside two days a month for working together.',q:'What did some team members miss?',a:['Casual talk that helped solve problems','Longer and more frequent formal meetings','The rules that existed before the policy'],why:'They missed informal conversations that often solved problems.'}
+    };
+    function renderSingle(kind, item) {
+      const box = document.getElementById(kind + '-answers');
+      const feedback = document.getElementById(kind + '-feedback');
+      document.getElementById(kind + '-question').textContent = item.q;
+      feedback.textContent = 'Choose the best answer.';
+      feedback.className = 'activity-feedback';
+      const options = item.a.map((text, i) => ({text, right: i === 0})).sort(() => Math.random() - 0.5);
+      box.replaceChildren(...options.map(option => {
+        const button = document.createElement('button');
+        button.type = 'button'; button.className = 'answer-option'; button.textContent = option.text;
+        button.addEventListener('click', () => {
+          [...box.children].forEach((other, i) => { other.disabled = true; if (options[i].right) other.classList.add('correct'); });
+          if (!option.right) button.classList.add('incorrect');
+          feedback.textContent = (option.right ? 'Correct! ' : 'Not quite. ') + item.why;
+          feedback.className = 'activity-feedback ' + (option.right ? 'good' : 'try-again');
+          recordAnswer(option.right);
+        });
+        return button;
+      }));
+    }
+    function renderLevel() {
+      renderSingle('grammar', grammarBank[currentLevel]);
+      document.getElementById('reading-passage').textContent = readingBank[currentLevel].text;
+      renderSingle('reading', readingBank[currentLevel]);
+    }
+    renderLevel();
+    levelSelect.addEventListener('change', renderLevel);
 
     document.querySelectorAll('[data-open]').forEach(link => link.addEventListener('click', () => {
       document.querySelector('.practice-tab[data-panel="'+link.dataset.open+'"]').click();
