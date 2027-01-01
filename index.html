@@ -100,6 +100,23 @@
           <textarea id="speaking-response" rows="5" placeholder="Start speaking with the microphone, or type your answer here..."></textarea>
           <div class="speaking-review"><button class="button" type="button" id="speaking-review-button">Review my response</button><p id="speaking-feedback" class="activity-feedback" aria-live="polite">Try to give a clear answer with a reason and an example.</p></div>
         </div>
+        <div class="practice-library" id="practice-library" aria-labelledby="practice-library-title">
+          <div class="library-heading">
+            <span class="eyebrow">Guided learning library</span>
+            <h3 id="practice-library-title">Lessons and interactive exercises</h3>
+            <p>Follow a clear learning path at your level. Each activity starts with a short mini lesson and gives you feedback as you practise.</p>
+          </div>
+          <div class="library-toolbar">
+            <div id="library-filters" class="library-filters" role="group" aria-label="Filter activities by skill"></div>
+            <label class="library-search-wrap" for="library-search">
+              <span>Find an activity</span>
+              <input id="library-search" type="search" placeholder="Search vocabulary, grammar, workplace…" autocomplete="off">
+            </label>
+          </div>
+          <div id="library-summary" class="library-summary" aria-live="polite"></div>
+          <div id="library-grid" class="library-grid" aria-live="polite"></div>
+          <div id="library-workspace" class="library-workspace" hidden></div>
+        </div>
         <p class="practice-note">These are starter activities. We'll keep expanding the free practice library with more levels, topics and skills.</p>
       </div>
     </section>
