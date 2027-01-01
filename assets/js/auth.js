@@ -173,5 +173,27 @@ window.addEventListener('patou-progress-updated', event => {
   }, 500);
 });
 supabase.auth.onAuthStateChange((_event, session) => renderUser(session?.user || null));
+const confirmedFromEmail = new URLSearchParams(window.location.search).get('email_confirmed') === 'true';
+if (confirmedFromEmail) {
+  openAuth('login');
+  showMessage('Email confirmed. Please log in to open your learner dashboard.');
+  const cleanUrl = new URL(window.location.href);
+  cleanUrl.searchParams.delete('email_confirmed');
+  window.history.replaceState({}, document.title, cleanUrl.pathname + cleanUrl.hash);
+}
+const dashboardLevelSelect = document.getElementById('dashboard-level-select');
+if (dashboardLevelSelect) {
+  const savedLevel = localStorage.getItem('patouPracticeLevel');
+  if (savedLevel && ['beginner','intermediate','advanced'].includes(savedLevel)) dashboardLevelSelect.value = savedLevel;
+  dashboardLevelSelect.addEventListener('change', () => {
+    localStorage.setItem('patouPracticeLevel', dashboardLevelSelect.value);
+    const practiceLevel = document.getElementById('practice-level');
+    if (practiceLevel) {
+      practiceLevel.value = dashboardLevelSelect.value;
+      practiceLevel.dispatchEvent(new Event('change'));
+    }
+    document.getElementById('dashboard-level-status').textContent = 'Your practice level has been updated.';
+  });
+}
 const { data: { session } } = await supabase.auth.getSession();
 renderUser(session?.user || null);
