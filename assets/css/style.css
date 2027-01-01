@@ -161,3 +161,29 @@ section{scroll-margin-top:76px}
 .contact-form button{justify-self:start}
 .contact-form #contact-note{color:#65718a;font-size:.9rem}
 @media(max-width:650px){.demo-offer{padding:14px}.contact-section{padding:42px 0}}
+
+
+/* Ask Patou - floating Gemini assistant */
+.ask-patou-widget{position:fixed;right:22px;bottom:22px;z-index:1000;font-family:inherit}
+.ask-patou-launcher{display:flex;align-items:center;gap:9px;border:0;border-radius:999px;padding:14px 20px;background:#102b63;color:#fff;font:inherit;font-weight:750;box-shadow:0 10px 28px rgba(16,43,99,.25);cursor:pointer}
+.ask-patou-launcher span{color:#f2c66d;font-size:1.25rem}
+.ask-patou-panel{position:absolute;right:0;bottom:62px;width:min(370px,calc(100vw - 32px));height:min(520px,calc(100vh - 115px));display:flex;flex-direction:column;overflow:hidden;border:1px solid #dfe5ef;border-radius:20px;background:#fff;box-shadow:0 18px 55px rgba(16,43,99,.2)}
+.ask-patou-panel[hidden]{display:none}
+.ask-patou-header{display:flex;align-items:center;gap:11px;padding:16px;background:#102b63;color:#fff}
+.ask-patou-avatar{width:40px;height:40px;display:grid;place-items:center;border-radius:50%;background:#f2c66d;color:#102b63;font-weight:850;font-size:1.2rem}
+.ask-patou-header>div:nth-child(2){display:flex;flex:1;flex-direction:column;gap:3px}
+.ask-patou-header small{color:#dce5f7;font-size:.78rem}
+.ask-patou-header button{border:0;background:transparent;color:#fff;font-size:1.6rem;cursor:pointer}
+.ask-patou-messages{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:12px;background:#f7f9fd}
+.ask-patou-message{max-width:88%;padding:11px 13px;border-radius:14px;font-size:.9rem;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.ask-patou-message.assistant{align-self:flex-start;background:#fff;border:1px solid #e5eaf2;color:#26334b;border-bottom-left-radius:4px}
+.ask-patou-message.user{align-self:flex-end;background:#102b63;color:#fff;border-bottom-right-radius:4px}
+.ask-patou-message.pending{color:#68758b;font-style:italic}
+.ask-patou-form{display:flex;gap:8px;padding:12px;border-top:1px solid #e8edf4;background:#fff}
+.ask-patou-form input{min-width:0;flex:1;border:1px solid #dce3ee;border-radius:999px;padding:11px 14px;font:inherit;font-size:.9rem;outline:none}
+.ask-patou-form input:focus{border-color:#102b63}
+.ask-patou-form button{width:42px;height:42px;border:0;border-radius:50%;background:#102b63;color:#fff;font-size:1.1rem;cursor:pointer}
+.ask-patou-form button:disabled{opacity:.55;cursor:wait}
+.ask-patou-footnote{margin:0;padding:0 14px 10px;text-align:center;color:#78849a;font-size:.7rem;background:#fff}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:480px){.ask-patou-widget{right:12px;bottom:12px}.ask-patou-panel{right:-2px;bottom:60px;height:min(500px,calc(100vh - 95px))}.ask-patou-launcher{padding:12px 16px}}
