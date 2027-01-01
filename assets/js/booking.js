@@ -9,6 +9,10 @@
   whatsappButton.disabled = !number;
   emailButton.disabled = !email;
   if (number || email) note.textContent = 'Your request will be sent to Patou Learning. We will review your goals and preferred tutor, then contact you to discuss availability. Your request is not a confirmed booking.';
+  const requestedTutor = new URLSearchParams(window.location.search).get('tutor');
+  if (requestedTutor && Array.from(form.elements.tutor.options).some(option => option.value === requestedTutor || option.textContent === requestedTutor)) {
+    form.elements.tutor.value = requestedTutor;
+  }
   document.querySelectorAll('[data-lesson]').forEach(link => link.addEventListener('click', () => {
     form.elements.lesson.value = link.dataset.lesson;
   }));
