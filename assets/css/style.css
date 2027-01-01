@@ -206,3 +206,8 @@ html{scroll-behavior:smooth;scroll-padding-top:88px}
 .tutor-directory-note{max-width:760px;margin:0 auto;padding:30px;border:1px solid var(--line);border-radius:20px;background:#fff;text-align:center;box-shadow:var(--shadow)}
 .tutor-directory-note h3{margin:0 0 10px;color:var(--ink);font-size:1.35rem}
 .tutor-directory-note p{max-width:620px;margin:0 auto 20px;color:var(--muted);line-height:1.65}
+
+
+/* Balanced tutor photo sizing */
+.tutor-card>img{height:220px;min-height:220px;max-height:220px;object-fit:cover;object-position:center 25%}
+@media(max-width:560px){.tutor-card>img{height:220px;min-height:220px;max-height:220px}}
