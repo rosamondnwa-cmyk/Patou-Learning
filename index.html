@@ -14,7 +14,7 @@
       <div class="navlinks" id="navlinks">
         <a href="#home">Home</a><a href="#practice">Free practice</a><a href="#demo">Our tutors</a><a href="#sessions">Sessions &amp; packages</a><a href="#who-its-for">Who it's for</a><a href="#how">How it works</a>
       </div>
-      <a class="nav-cta" href="#demo">Book a Demo</a>
+      <a class="nav-cta" href="#book">Book a Demo</a>
       <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
     </nav>
   </header>
@@ -25,7 +25,7 @@
           <span class="eyebrow">Online English &amp; French learning platform</span>
           <h1>Practise freely. <em>Speak with a tutor</em> when you're ready.</h1>
           <p>Build your language skills at your own pace, then learn English or French with a tutor in lessons made for you.</p>
-          <div class="hero-actions"><a class="button" href="#practice">▶ Start Free Practice</a><a class="button secondary" href="#demo">Book a Demo Lesson</a></div>
+          <div class="hero-actions"><a class="button" href="#practice">▶ Start Free Practice</a><a class="button secondary" href="#book">Book a Demo Lesson</a></div>
           <ul class="hero-checks"><li>Learn at your pace</li><li>Practical, real-life language</li><li>Support from our tutors</li></ul>
         </div>
         <div class="visual">
@@ -74,19 +74,15 @@
         </div>
         <div class="practice-panel" id="grammar-panel" role="tabpanel" hidden>
           <div class="activity-top"><div><span class="activity-kicker">Grammar in context</span><h3>Complete the sentence</h3></div><span class="question-count">One question</span></div>
-          <p class="activity-question">If I _____ more time, I would learn another language.</p>
-          <div class="answer-grid">
-            <button class="answer-option grammar-answer" type="button" data-correct="false">have</button><button class="answer-option grammar-answer" type="button" data-correct="true">had</button><button class="answer-option grammar-answer" type="button" data-correct="false">will have</button>
-          </div>
+          <p class="activity-question" id="grammar-question"></p>
+          <div class="answer-grid" id="grammar-answers"></div>
           <p class="activity-feedback" id="grammar-feedback" aria-live="polite">Choose the best answer.</p>
         </div>
         <div class="practice-panel reading-panel" id="reading-panel" role="tabpanel" hidden>
-          <div class="activity-top"><div><span class="activity-kicker">Short reading practice</span><h3>Read and check your understanding</h3></div><span class="question-count">A2–B1 practice</span></div>
-          <div class="reading-passage">Maya wants to improve her English because she is starting a new job next month. She practises for fifteen minutes every morning. On Fridays, she joins an online conversation group to become more confident when speaking with colleagues.</div>
-          <p class="activity-question">Why does Maya practise English?</p>
-          <div class="answer-grid">
-            <button class="answer-option reading-answer" type="button" data-correct="false">She is moving to another country.</button><button class="answer-option reading-answer" type="button" data-correct="true">She is starting a new job.</button><button class="answer-option reading-answer" type="button" data-correct="false">She wants to teach English.</button>
-          </div>
+          <div class="activity-top"><div><span class="activity-kicker">Short reading practice</span><h3>Read and check your understanding</h3></div><span class="question-count">One question</span></div>
+          <div class="reading-passage" id="reading-passage"></div>
+          <p class="activity-question" id="reading-question"></p>
+          <div class="answer-grid" id="reading-answers"></div>
           <p class="activity-feedback" id="reading-feedback" aria-live="polite">Choose the answer supported by the text.</p>
         </div>
         <div class="practice-panel" id="listening-panel" role="tabpanel" hidden>
@@ -144,20 +140,33 @@
         <div class="tutor-grid">
           <article class="tutor-card"><img src="assets/images/hero.jpg" alt="Rosamond Nwa, French tutor" loading="lazy"><div class="tutor-copy"><span class="activity-kicker">Founder &amp; French tutor</span><h3>Rosamond Nwa</h3><p>French</p></div></article>
         </div>
-        <p class="dashboard-disclaimer">Online demo booking is coming soon.</p>
+        <p class="dashboard-disclaimer"><a href="#book">Ask for a demo lesson</a></p>
       </div>
     </section>
     <section class="pricing" id="sessions">
       <div class="container">
         <div class="section-head"><span class="eyebrow">Flexible and affordable</span><h2>Sessions &amp; Packages</h2><p>Choose the support that fits your goals and your schedule. Book one lesson or save with a package.</p></div>
         <div class="pricing-grid">
-          <article class="price-card"><h3>Individual lesson</h3><p class="desc">Personalised, one-to-one support focused on your goals.</p><div class="price">$12 <small>/ lesson</small></div><div class="duration">50 minutes</div><ul><li>Individual tutor attention</li><li>Lessons tailored to your needs</li><li>Great for specific goals</li></ul><a class="button secondary" href="#demo">Choose a lesson</a></article>
-          <article class="price-card featured"><span class="popular">Great value</span><h3>3-lesson package</h3><p class="desc">A practical way to build momentum and practise regularly.</p><div class="price">$33 <small>/ 3 lessons</small></div><div class="duration">50 minutes each · $11 per lesson</div><ul><li>Three individual lessons</li><li>Save $3 compared with single lessons</li><li>Work towards a clear goal</li></ul><a class="button" href="#demo">Choose this package</a></article>
-          <article class="price-card"><h3>5-lesson package</h3><p class="desc">More time to develop your skills and confidence.</p><div class="price">$50 <small>/ 5 lessons</small></div><div class="duration">50 minutes each · $10 per lesson</div><ul><li>Five individual lessons</li><li>Save $10 compared with single lessons</li><li>Build consistent progress</li></ul><a class="button secondary" href="#demo">Choose this package</a></article>
-          <article class="price-card"><h3>10-lesson package</h3><p class="desc">Best value for learners ready for a longer learning plan.</p><div class="price">$90 <small>/ 10 lessons</small></div><div class="duration">50 minutes each · $9 per lesson</div><ul><li>Ten individual lessons</li><li>Save $30 compared with single lessons</li><li>More room to reach your goals</li></ul><a class="button secondary" href="#demo">Choose this package</a></article>
+          <article class="price-card"><h3>Individual lesson</h3><p class="desc">Personalised, one-to-one support focused on your goals.</p><div class="price">$12 <small>/ lesson</small></div><div class="duration">50 minutes</div><ul><li>Individual tutor attention</li><li>Lessons tailored to your needs</li><li>Great for specific goals</li></ul><a class="button secondary" href="#book" data-lesson="Individual lesson">Choose a lesson</a></article>
+          <article class="price-card featured"><span class="popular">Great value</span><h3>3-lesson package</h3><p class="desc">A practical way to build momentum and practise regularly.</p><div class="price">$33 <small>/ 3 lessons</small></div><div class="duration">50 minutes each · $11 per lesson</div><ul><li>Three individual lessons</li><li>Save $3 compared with single lessons</li><li>Work towards a clear goal</li></ul><a class="button" href="#book" data-lesson="3-lesson package">Choose this package</a></article>
+          <article class="price-card"><h3>5-lesson package</h3><p class="desc">More time to develop your skills and confidence.</p><div class="price">$50 <small>/ 5 lessons</small></div><div class="duration">50 minutes each · $10 per lesson</div><ul><li>Five individual lessons</li><li>Save $10 compared with single lessons</li><li>Build consistent progress</li></ul><a class="button secondary" href="#book" data-lesson="5-lesson package">Choose this package</a></article>
+          <article class="price-card"><h3>10-lesson package</h3><p class="desc">Best value for learners ready for a longer learning plan.</p><div class="price">$90 <small>/ 10 lessons</small></div><div class="duration">50 minutes each · $9 per lesson</div><ul><li>Ten individual lessons</li><li>Save $30 compared with single lessons</li><li>More room to reach your goals</li></ul><a class="button secondary" href="#book" data-lesson="10-lesson package">Choose this package</a></article>
         </div>
-        <div class="group-strip"><div><h3>Group conversation classes</h3><p>Meet other learners, share ideas and get more time to speak in a friendly group.</p><p>60 minutes · per person</p></div><div class="group-price">$5 <small>/ person</small></div></div>
+        <div class="group-strip"><div><h3>Group conversation classes</h3><p>Meet other learners, share ideas and get more time to speak in a friendly group.</p><p>60 minutes · per person</p><a class="button secondary" href="#book" data-lesson="Group conversation class">Join a group class</a></div><div class="group-price">$5 <small>/ person</small></div></div>
         <p class="pricing-note">All prices are displayed in US dollars. Package lessons are individual 50-minute sessions.</p>
+      </div>
+    </section>
+    <section id="book">
+      <div class="container">
+        <div class="section-head"><h2>Book a lesson</h2><p>Tell us what you would like. Your tutor will reply to confirm a time.</p></div>
+        <form class="booking-form" id="booking-form">
+          <label>Your name<input name="name" autocomplete="name" required></label>
+          <label>Lesson<select name="lesson"><option>Demo lesson</option><option>Individual lesson</option><option>3-lesson package</option><option>5-lesson package</option><option>10-lesson package</option><option>Group conversation class</option></select></label>
+          <label>Tutor<select name="tutor"><option>Any English tutor</option><option>Natalie C (English)</option><option>Nora Asah (English)</option><option>Rosamond Nwa (French)</option></select></label>
+          <label>Days and times that suit you, with your country<textarea name="times" rows="3" required></textarea></label>
+          <div class="hero-actions"><button class="button" type="submit" value="whatsapp" disabled>Send on WhatsApp</button><button class="button secondary" type="submit" value="email" disabled>Send by email</button></div>
+          <p id="booking-note" aria-live="polite">Online booking opens soon.</p>
+        </form>
       </div>
     </section>
     <section id="classroom">
@@ -188,5 +197,7 @@
   <script src="assets/js/script.js" defer></script>
   <script src="assets/js/videos.js" defer></script>
   <script src="assets/js/listening.js" defer></script>
+  <script src="assets/js/contact.js" defer></script>
+  <script src="assets/js/booking.js" defer></script>
 </body>
 </html>
