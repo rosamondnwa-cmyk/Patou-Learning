@@ -95,11 +95,12 @@
     <section class="practice-tutor-invite" aria-labelledby="practice-tutor-title">
       <div class="container practice-tutor-inner">
         <div class="practice-tutor-intro">
-          <span class="eyebrow">READY FOR THE NEXT STEP?</span>
-          <h2 id="practice-tutor-title">Would you like to practise with a tutor?</h2>
-          <p>Meet some of our friendly tutors and find someone who can help you reach your language goals.</p>
-          <a class="button" href="#demo">Meet all our tutors</a>
-          <a class="practice-tutor-book" href="#book">Book a demo lesson →</a>
+          <span class="eyebrow">WHEN YOU FEEL READY</span>
+          <h2 id="practice-tutor-title">Would you like to take the next step with a tutor?</h2>
+          <p>You've been building your skills through free practice. You can now meet a tutor, talk about your goals and see how guided lessons could help. There's no pressure to continue.</p>
+          <div class="demo-offer"><strong>Your first step is free</strong><span>Enjoy a 25-minute introductory demo lesson. After your demo, get 50% off your first paid individual lesson.</span></div>
+          <a class="button" href="#book" data-lesson="Free 25-minute demo lesson">Try a free demo</a>
+          <a class="practice-tutor-book" href="#demo">Or explore our tutors →</a>
         </div>
         <div class="practice-tutor-preview">
           <article class="practice-tutor-mini">
@@ -142,9 +143,9 @@
           </article>
           <article class="learner-card learner-booking-card">
             <span class="activity-kicker">YOUR NEXT STEP</span>
-            <h3>Ready to learn with a tutor?</h3>
-            <p>Book a demo lesson or explore individual lessons and conversation classes.</p>
-            <a class="button" href="#book">Book a lesson</a>
+            <h3>Try a lesson with a tutor</h3>
+            <p>Your first step is a free 25-minute demo. Afterward, enjoy 50% off your first paid individual lesson before choosing individual lessons or a package.</p>
+            <a class="button" href="#book" data-lesson="Free 25-minute demo lesson">Book your free demo</a>
           </article>
           <article class="learner-card">
             <span class="activity-kicker">YOUR ACCOUNT</span>
@@ -221,14 +222,27 @@
     </section>
     <section id="book">
       <div class="container">
-        <div class="section-head"><h2>Book a lesson</h2><p>Tell us what you would like. Your tutor will reply to confirm a time.</p></div>
+        <div class="section-head"><span class="eyebrow">YOUR FIRST STEP</span><h2>Request your free demo lesson</h2><p>Start with a free 25-minute introductory session. After the demo, you'll receive 50% off your first paid individual lesson. You can then decide whether to book individual lessons or a package.</p></div>
         <form class="booking-form" id="booking-form">
           <label>Your name<input name="name" autocomplete="name" required></label>
-          <label>Lesson<select name="lesson"><option>Demo lesson</option><option>Individual lesson</option><option>3-lesson package</option><option>5-lesson package</option><option>10-lesson package</option><option>Group conversation class</option></select></label>
+          <label>Lesson<select name="lesson"><option>Free 25-minute demo lesson</option><option>Individual lesson</option><option>3-lesson package</option><option>5-lesson package</option><option>10-lesson package</option><option>Group conversation class</option></select></label>
           <label>Tutor<select name="tutor"><option>Any English tutor</option><option>Natalie C (English)</option><option>Nora Asah (English)</option><option>Rosamond Nwa (French)</option><option>Keria F. (French)</option></select></label>
           <label>Days and times that suit you, with your country<textarea name="times" rows="3" required></textarea></label>
           <div class="hero-actions"><button class="button" type="submit" value="whatsapp" disabled>Send on WhatsApp</button><button class="button secondary" type="submit" value="email" disabled>Send by email</button></div>
           <p id="booking-note" aria-live="polite">Online booking opens soon.</p>
+        </form>
+      </div>
+    </section>
+    <section class="contact-section" id="contact">
+      <div class="container">
+        <div class="section-head"><span class="eyebrow">WE'RE HERE TO HELP</span><h2>Contact Patou Learning</h2><p>Have a question about the platform, your account, or how lessons work? Send our team a message. Use the booking section above for lesson requests.</p></div>
+        <form class="booking-form contact-form" id="contact-form">
+          <label>Your name<input name="name" autocomplete="name" required></label>
+          <label>Email address<input name="email" type="email" autocomplete="email" required></label>
+          <label>What is your message about?<select name="topic"><option>General question</option><option>Account or sign-in help</option><option>Free practice support</option><option>Lesson or tutor enquiry</option><option>Technical problem</option><option>Other</option></select></label>
+          <label>Your message<textarea name="message" rows="4" required></textarea></label>
+          <button class="button" type="submit">Send your message</button>
+          <p id="contact-note" aria-live="polite">Your message will open in your email app for you to send.</p>
         </form>
       </div>
     </section>
@@ -256,7 +270,7 @@
       <div class="container"><div class="cta-panel"><h2>Ready to take the next step?</h2><p>Start with free practice or explore flexible lessons designed around your goals.</p><a class="button" href="#practice">Start learning</a></div></div>
     </section>
   </main>
-  <footer><div class="container footer-inner"><div><span class="footer-brand">Patou Learning</span><br>Practise freely. Speak with a tutor when you're ready.</div><div>© <span id="year">2027</span> Patou Learning. All rights reserved.</div></div></footer>
+  <footer><div class="container footer-inner"><div><span class="footer-brand">Patou Learning</span><br>Practise freely. Speak with a tutor when you're ready.</div><div><a href="#contact">Contact us</a> · © <span id="year">2027</span> Patou Learning. All rights reserved.</div></div></footer>
   <div class="auth-modal" id="auth-modal" hidden>
     <section class="auth-card" role="dialog" aria-modal="true" aria-labelledby="auth-title">
       <button class="auth-close" id="auth-close" type="button" aria-label="Close">×</button>
