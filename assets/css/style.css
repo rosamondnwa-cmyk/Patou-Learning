@@ -107,3 +107,5 @@ section{scroll-margin-top:76px}
 .learner-stats strong{display:block;font-size:2rem;color:#102b63}.learner-stats span{font-size:.86rem;color:#65718a}
 .learner-card-note{font-size:.9rem}.learner-card .button{margin-top:8px}
 @media(max-width:650px){#dashboard.learner-dashboard{padding:30px 0 48px}.learner-welcome{padding:23px 20px;border-radius:17px}.learner-avatar{width:50px;height:50px;flex-basis:50px}.learner-dashboard-grid{grid-template-columns:1fr}.learner-card{padding:21px}.learner-stats strong{font-size:1.7rem}}
+
+#signup-button[hidden]{display:none!important}
