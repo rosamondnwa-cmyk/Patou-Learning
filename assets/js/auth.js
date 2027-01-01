@@ -196,13 +196,6 @@ window.addEventListener('patou-progress-updated', event => {
 });
 supabase.auth.onAuthStateChange((_event, session) => renderUser(session?.user || null));
 const confirmedFromEmail = new URLSearchParams(window.location.search).get('email_confirmed') === 'true';
-if (confirmedFromEmail) {
-  openAuth('login');
-  showMessage('Email confirmed. Please log in to open your learner dashboard.');
-  const cleanUrl = new URL(window.location.href);
-  cleanUrl.searchParams.delete('email_confirmed');
-  window.history.replaceState({}, document.title, cleanUrl.pathname + cleanUrl.hash);
-}
 const dashboardLevelSelect = document.getElementById('dashboard-level-select');
 if (dashboardLevelSelect) {
   const savedLevel = localStorage.getItem('patouPracticeLevel');
@@ -224,3 +217,18 @@ if (dashboardLevelSelect) {
 }
 const { data: { session } } = await supabase.auth.getSession();
 renderUser(session?.user || null);
+
+if (confirmedFromEmail) {
+  const cleanUrl = new URL(window.location.href);
+  cleanUrl.searchParams.delete('email_confirmed');
+  window.history.replaceState({}, document.title, cleanUrl.pathname + cleanUrl.hash);
+  if (session?.user) {
+    closeAuth();
+    renderUser(session.user);
+    showMessage('Your email is confirmed. Welcome to Patou Learning!');
+    setTimeout(() => document.getElementById('dashboard')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 250);
+  } else {
+    openAuth('login');
+    showMessage('Your email is confirmed. Please log in to open your learner dashboard.');
+  }
+}
