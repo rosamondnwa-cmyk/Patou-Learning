@@ -50,6 +50,18 @@ Deno.serve(async (request) => {
   const adminClient = createClient(supabaseUrl, serviceRoleKey, {
     auth: { persistSession: false, autoRefreshToken: false },
   });
+  // Remove the learner's synced practice totals before deleting the auth identity.
+  const { error: progressError } = await adminClient
+    .from("learner_progress")
+    .delete()
+    .eq("user_id", user.id);
+  if (progressError) {
+    return new Response(JSON.stringify({ error: "We could not remove your learning data. Please contact support." }), {
+      status: 500,
+      headers: { ...corsHeaders, "Content-Type": "application/json" },
+    });
+  }
+
   const { error: deleteError } = await adminClient.auth.admin.deleteUser(user.id);
   if (deleteError) {
     return new Response(JSON.stringify({ error: "We could not delete your account. Please try again or contact support." }), {
