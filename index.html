@@ -10,9 +10,9 @@
 <body>
   <header class="topbar">
     <nav class="container nav" aria-label="Main navigation">
-      <a class="logo" href="#home"><svg class="logo-mark" viewBox="0 0 48 40" aria-hidden="true"><path d="M5 5.5h25a4.5 4.5 0 0 1 4.5 4.5v13a4.5 4.5 0 0 1-4.5 4.5H17l-8 6v-6.5a4.5 4.5 0 0 1-4-4.5V10a4.5 4.5 0 0 1 4-4.5Z" fill="none" stroke="#102b63" stroke-width="3.2" stroke-linejoin="round"/><path d="M19 12h19a4.5 4.5 0 0 1 4.5 4.5v11a4.5 4.5 0 0 1-4.5 4.5h-2v5l-7-5h-7" fill="#fff" stroke="#c58a12" stroke-width="3.2" stroke-linejoin="round"/></svg><span class="logo-text">Patou Learning<small>Learn • Practise • Speak</small></span></a>
+      <a class="logo" href="/index.html"><svg class="logo-mark" viewBox="0 0 48 40" aria-hidden="true"><path d="M5 5.5h25a4.5 4.5 0 0 1 4.5 4.5v13a4.5 4.5 0 0 1-4.5 4.5H17l-8 6v-6.5a4.5 4.5 0 0 1-4-4.5V10a4.5 4.5 0 0 1 4-4.5Z" fill="none" stroke="#102b63" stroke-width="3.2" stroke-linejoin="round"/><path d="M19 12h19a4.5 4.5 0 0 1 4.5 4.5v11a4.5 4.5 0 0 1-4.5 4.5h-2v5l-7-5h-7" fill="#fff" stroke="#c58a12" stroke-width="3.2" stroke-linejoin="round"/></svg><span class="logo-text">Patou Learning<small>Learn • Practise • Speak</small></span></a>
       <div class="navlinks" id="navlinks">
-        <a href="#home">Home</a><a href="#practice">Free practice</a><a href="#demo">Our tutors</a><a href="#sessions">Sessions &amp; packages</a><a href="#who-its-for">Who it's for</a><a href="#how">How it works</a><a href="become-a-tutor.html">Become a Tutor</a>
+        <a href="/index.html">Home</a><a href="#practice">Free practice</a><a href="#demo">Our tutors</a><a href="#sessions">Sessions &amp; packages</a><a href="#who-its-for">Who it's for</a><a href="#how">How it works</a><a href="become-a-tutor.html">Become a Tutor</a>
         <div class="nav-actions">
           <button class="nav-cta nav-signup" id="signup-button" type="button">Sign up</button>
           <button class="nav-cta" id="login-button" type="button">Log in</button>
@@ -231,6 +231,12 @@
                 <label class="profile-field" for="profile-email">Email address
                   <input id="profile-email" name="email" type="email" readonly aria-readonly="true">
                 </label>
+                <label class="profile-field" for="profile-country">Country
+                  <input id="profile-country" name="country" type="text" maxlength="80" autocomplete="country-name" placeholder="Your country">
+                </label>
+                <label class="profile-field" for="profile-phone">Phone number
+                  <input id="profile-phone" name="phone" type="tel" maxlength="30" autocomplete="tel" placeholder="Include your country code">
+                </label>
               </div>
               <div class="profile-save-row">
                 <button class="button" id="profile-save-button" type="submit">Save profile</button>
@@ -241,7 +247,18 @@
               <span class="activity-kicker">ACCOUNT ACCESS</span>
               <h3 id="account-access-heading">Sign-in and security</h3>
               <p id="account-greeting" class="learner-card-note"></p>
-              <p class="learner-card-note">Keep your password private. You can sign out of this device below.</p>
+              <form id="change-password-form" class="password-change-form">
+                <h4>Change password</h4>
+                <label class="profile-field" for="new-account-password">New password
+                  <input id="new-account-password" name="new_password" type="password" minlength="8" autocomplete="new-password" required>
+                </label>
+                <label class="profile-field" for="confirm-account-password">Confirm new password
+                  <input id="confirm-account-password" name="confirm_password" type="password" minlength="8" autocomplete="new-password" required>
+                </label>
+                <button class="button secondary" id="change-password-button" type="submit">Update password</button>
+                <p id="change-password-status" class="profile-field-status" aria-live="polite"></p>
+              </form>
+              <p class="learner-card-note">You can sign out of this device below.</p>
               <button class="button secondary" id="dashboard-logout" type="button">Log out</button>
             </section>
             <details class="account-danger-zone">
@@ -414,7 +431,7 @@
   <script src="assets/js/ask-patou.js?v=20270102-4" defer></script>
   <script src="assets/js/script.js?v=20270102-progress-sync" defer></script>
   <script src="assets/js/practice-library.js" defer></script>
-  <script type="module" src="assets/js/auth.js?v=20270102-progress-sync"></script>
+  <script type="module" src="assets/js/auth.js?v=20270102-personal-settings"></script>
   <script src="assets/js/videos.js" defer></script>
   <script src="assets/js/listening.js" defer></script>
   <script src="assets/js/contact.js" defer></script>
