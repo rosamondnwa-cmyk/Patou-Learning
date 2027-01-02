@@ -92,7 +92,22 @@ function closeAuth() {
   modal.hidden = true;
   document.body.classList.remove('auth-open');
 }
-openButton?.addEventListener('click', () => openAuth('login'));
+openButton?.addEventListener('click', async () => {
+  if (openButton.dataset.loggedIn === 'true') {
+    openButton.disabled = true;
+    try {
+      const { error } = await supabase.auth.signOut();
+      if (error) throw error;
+      showMessage('You have been logged out.');
+    } catch (error) {
+      showMessage(error.message || 'We could not log you out. Please try again.', true);
+    } finally {
+      openButton.disabled = false;
+    }
+    return;
+  }
+  openAuth('login');
+});
 signupButton?.addEventListener('click', () => openAuth('signup'));
 // Visitors can request a demo or lesson without creating an account.
 closeButton?.addEventListener('click', closeAuth);
@@ -258,7 +273,8 @@ const profileSaveStatus = document.getElementById('profile-save-status');
 const profileSaveButton = document.getElementById('profile-save-button');
   if (user) {
     if (signupButton) signupButton.hidden = true;
-    button.textContent = 'My account';
+    button.textContent = 'Log out';
+    button.setAttribute('aria-label', 'Log out of your Patou Learning account');
     button.dataset.loggedIn = 'true';
     dashboard.hidden = false;
     const fullName = user.user_metadata?.full_name?.trim() || user.email?.split('@')[0] || 'Learner';
@@ -279,6 +295,7 @@ const profileSaveButton = document.getElementById('profile-save-button');
   } else {
     if (signupButton) signupButton.hidden = false;
     button.textContent = 'Log in';
+    button.setAttribute('aria-label', 'Log in to Patou Learning');
     button.dataset.loggedIn = 'false';
     dashboard.hidden = true;
   }
