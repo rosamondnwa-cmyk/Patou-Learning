@@ -19,6 +19,21 @@
     document.addEventListener('keydown', event => {
       if (event.key === 'Escape') closeMobileMenu();
     });
+    const dashboardMenuToggle = document.getElementById('dashboardMenuToggle');
+    const dashboardShortcuts = document.getElementById('dashboard-shortcuts');
+    function closeDashboardMenu() {
+      dashboardShortcuts?.classList.remove('open');
+      dashboardMenuToggle?.setAttribute('aria-expanded', 'false');
+      if (dashboardMenuToggle) dashboardMenuToggle.textContent = '☰ Dashboard menu';
+    }
+    dashboardMenuToggle?.addEventListener('click', () => {
+      const isOpen = dashboardShortcuts.classList.toggle('open');
+      dashboardMenuToggle.setAttribute('aria-expanded', String(isOpen));
+      dashboardMenuToggle.textContent = isOpen ? '× Close dashboard menu' : '☰ Dashboard menu';
+    });
+    dashboardShortcuts?.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', closeDashboardMenu);
+    });
     document.getElementById('year').textContent = new Date().getFullYear();
 
     const practiceTabs = document.querySelectorAll('.practice-tab');
