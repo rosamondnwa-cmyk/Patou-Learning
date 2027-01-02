@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Apply to teach with Patou Learning. Tell us about your teaching experience, qualifications and availability.">
+  <title>Become a Tutor | Patou Learning</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    .application-hero{padding:54px 0 30px;background:linear-gradient(110deg,#f1f5fc,#fff 68%,#fff9ed)}
+    .application-wrap{width:min(780px,calc(100% - 36px));margin:0 auto 64px}
+    .application-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(20px,4vw,38px);box-shadow:0 12px 35px rgba(16,43,99,.07)}
+    .application-card h2{margin-top:0}
+    .application-form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .application-form label{display:grid;gap:7px;color:var(--ink);font-weight:700;font-size:.92rem}
+    .application-form input,.application-form select,.application-form textarea{width:100%;box-sizing:border-box;border:1px solid #d8dfef;border-radius:10px;padding:12px 13px;font:inherit;color:var(--ink);background:#fff}
+    .application-form textarea{min-height:115px;resize:vertical}
+    .application-form .full{grid-column:1/-1}
+    .application-form .form-note{font-size:.86rem;color:var(--muted);font-weight:400;line-height:1.55;margin:0}
+    .application-form button{justify-self:start}
+    @media(max-width:620px){.application-form{grid-template-columns:1fr}.application-form .full{grid-column:auto}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="container nav" aria-label="Main navigation">
+      <a class="logo" href="index.html"><span class="logo-text">Patou Learning<small>Learn • Practise • Speak</small></span></a>
+      <div class="navlinks"><a href="index.html">Home</a><a href="index.html#demo">Our tutors</a><a href="index.html#practice">Free practice</a></div>
+      <div class="nav-actions"><a class="nav-cta" href="index.html#book">Book a Lesson</a></div>
+    </nav>
+  </header>
+  <main>
+    <section class="application-hero">
+      <div class="application-wrap">
+        <span class="eyebrow">Teach with Patou Learning</span>
+        <h1>Become a Tutor</h1>
+        <p>Would you like to help learners build confidence and reach their language goals? Tell us about yourself and your teaching experience.</p>
+      </div>
+    </section>
+    <section class="application-wrap">
+      <div class="application-card">
+        <h2>Tutor application</h2>
+        <p>Complete the form below. Our team will review your application and contact you.</p>
+        <form class="application-form" id="tutor-application-form">
+          <label>Full name<input name="name" autocomplete="name" required></label>
+          <label>Email address<input name="email" type="email" autocomplete="email" required></label>
+          <label>Country / location<input name="location" autocomplete="country-name" required></label>
+          <label>Languages you can teach<input name="languages" placeholder="e.g. English, French" required></label>
+          <label class="full">Subjects you can teach<textarea name="subjects" placeholder="e.g. Conversational English, Business English, IELTS preparation" required></textarea></label>
+          <label>Highest qualification<input name="qualification" placeholder="e.g. BA in English" required></label>
+          <label>Teaching experience<select name="experience" required><option value="">Choose one</option><option>No formal experience yet</option><option>Less than 1 year</option><option>1–3 years</option><option>4–6 years</option><option>7+ years</option></select></label>
+          <label class="full">Tell us about your teaching experience and approach<textarea name="approach" required></textarea></label>
+          <label class="full">Availability and time zone<input name="availability" placeholder="e.g. Weekday evenings, West Africa Time" required></label>
+          <label class="full">CV or professional profile link (optional)<input name="cv" type="url" placeholder="Paste a Google Drive, LinkedIn or portfolio link"></label>
+          <label class="full">Anything else you would like us to know? (optional)<textarea name="extra"></textarea></label>
+          <p class="form-note full">When you submit, your email app will open with your application addressed to info@patoulearning.com. Please review it and press Send. Do not include passwords or sensitive personal documents in the message.</p>
+          <button class="button full" type="submit">Send tutor application</button>
+          <p class="form-note full" id="application-note" aria-live="polite">Your application is not submitted until you send the email.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer><div class="container footer-inner"><div><span class="footer-brand">Patou Learning</span><br>Practise freely. Speak with a tutor when you're ready.</div><div><a href="index.html">Home</a> · <a href="privacy.html">Privacy Policy</a></div></div></footer>
+  <script src="assets/js/tutor-application.js" defer></script>
+</body>
+</html>
