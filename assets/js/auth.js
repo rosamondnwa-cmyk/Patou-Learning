@@ -419,10 +419,20 @@ window.addEventListener('patou-progress-updated', event => {
     if (error) showMessage('Progress could not sync yet. Please check the Supabase setup.', true);
   }, 500);
 });
-supabase.auth.onAuthStateChange((_event, session) => renderUser(session?.user || null));
+let recoveryFormOpened = false;
+function openPasswordRecoveryForm() {
+  if (recoveryFormOpened) return;
+  recoveryFormOpened = true;
+  openAuth('reset');
+  showMessage('Enter your new password below, then select Save new password.');
+}
+supabase.auth.onAuthStateChange((event, session) => {
+  renderUser(session?.user || null);
+  if (event === 'PASSWORD_RECOVERY') openPasswordRecoveryForm();
+});
 const pageParams = new URLSearchParams(window.location.search);
 const confirmedFromEmail = pageParams.get('email_confirmed') === 'true';
-const passwordResetRequested = pageParams.get('password_reset') === 'true';
+const passwordResetRequested = pageParams.get('password_reset') === 'true' || new URLSearchParams(window.location.hash.slice(1)).get('type') === 'recovery';
 const dashboardLevelSelect = document.getElementById('dashboard-level-select');
 if (dashboardLevelSelect) {
   const savedLevel = localStorage.getItem('patouPracticeLevel');
@@ -445,10 +455,7 @@ if (dashboardLevelSelect) {
 const { data: { session } } = await supabase.auth.getSession();
 renderUser(session?.user || null);
 
-if (passwordResetRequested) {
-  openAuth('reset');
-  showMessage('Enter and save your new password below.');
-}
+if (passwordResetRequested) openPasswordRecoveryForm();
 
 if (confirmedFromEmail) {
   const cleanUrl = new URL(window.location.href);
