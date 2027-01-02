@@ -131,7 +131,8 @@ begin
   end if;
 end $$;
 
--- After creating the staff user in Supabase Authentication, register that user's
--- UUID here (replace the example UUID and display name). Do not use a learner UUID.
+-- STAFF SETUP (run after creating the separate staff user in Authentication > Users):
+-- Replace the email below with the staff account's exact email address.
+-- This registers only that account for the private support dashboard.
 -- insert into public.support_staff (user_id, display_name)
--- values ('00000000-0000-0000-0000-000000000000', 'Rose');
+-- select id, 'Rose' from auth.users where lower(email) = lower('YOUR_STAFF_EMAIL');
