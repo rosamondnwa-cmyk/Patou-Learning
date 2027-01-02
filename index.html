@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Practise English for free and request lessons with an English tutor at Patou Learning. French tutor lessons are coming soon.">
   <title>Patou Learning | Online English lessons and free practice</title>
-  <link rel="stylesheet" href="assets/css/style.css?v=20270102-mobile-menu-fix">
+  <link rel="stylesheet" href="assets/css/style.css?v=20270102-fixes">
 </head>
 <body>
   <header class="topbar">
@@ -92,8 +92,9 @@
           <p class="activity-feedback" id="reading-feedback" aria-live="polite">Choose the answer supported by the text.</p>
         </div>
         <div class="practice-panel" id="listening-panel" role="tabpanel" hidden>
-          <div class="activity-top"><div><span class="activity-kicker">Listening practice</span><h3>Watch and answer</h3></div></div>
+          <div class="activity-top"><div><span class="activity-kicker">Listening practice</span><h3>Listen and answer</h3></div></div>
           <div id="listening-list"></div>
+          <div id="listening-videos"></div>
         </div>
         <div class="practice-panel" id="speaking-panel" role="tabpanel" hidden>
           <div class="activity-top"><div><span class="activity-kicker">Speak with confidence</span><h3>Your speaking studio</h3></div><span class="question-count" id="speaking-level-label">B1–B2 practice</span></div>
@@ -261,9 +262,9 @@
       <div class="container">
         <div class="section-head"><h2>Who is Patou Learning for?</h2></div>
         <div class="features">
-          <article class="feature who who-blue"><div><h3>Professionals</h3><p>Prepare for interviews, meetings and presentations.</p></div><img src="assets/images/audience-professional.jpg" alt="" loading="lazy"></article>
-          <article class="feature who who-gold"><div><h3>Exam &amp; university students</h3><p>Get ready for IELTS, TOEFL and Cambridge English exams. French DELF/DALF preparation and tutor lessons are coming soon.</p></div><img src="assets/images/audience-student.jpg" alt="" loading="lazy"></article>
-          <article class="feature who who-green"><div><h3>Everyday learners</h3><p>Build confidence for work, travel and daily life.</p></div><img src="assets/images/audience-everyday.jpg" alt="" loading="lazy"></article>
+          <article class="feature who who-blue"><div><h3>Professionals</h3><p>Prepare for interviews, meetings and presentations.</p></div><img src="assets/images/audience-professional.svg" alt="" loading="lazy"></article>
+          <article class="feature who who-gold"><div><h3>Exam &amp; university students</h3><p>Get ready for IELTS, TOEFL and Cambridge English exams. French DELF/DALF preparation and tutor lessons are coming soon.</p></div><img src="assets/images/audience-student.svg" alt="" loading="lazy"></article>
+          <article class="feature who who-green"><div><h3>Everyday learners</h3><p>Build confidence for work, travel and daily life.</p></div><img src="assets/images/audience-everyday.svg" alt="" loading="lazy"></article>
         </div>
       </div>
     </section>
@@ -283,9 +284,9 @@
         <div class="section-head"><span class="eyebrow">Flexible and affordable</span><h2>Sessions &amp; Packages</h2><p>Choose the support that fits your goals and your schedule. Book one lesson or save with a package.</p></div>
         <div class="pricing-grid">
           <article class="price-card"><h3>Individual lesson</h3><p class="desc">Personalised, one-to-one support focused on your goals.</p><div class="price">$12 <small>/ lesson</small></div><div class="duration">50 minutes</div><ul><li>Individual tutor attention</li><li>Lessons tailored to your needs</li><li>Great for specific goals</li></ul><a class="button secondary" href="#book" data-lesson="Individual lesson">Choose a lesson</a></article>
-          <article class="price-card featured"><span class="popular">Great value</span><h3>3-lesson package</h3><p class="desc">A practical way to build momentum and practise regularly.</p><div class="price">$33 <small>/ 3 lessons</small></div><div class="duration">50 minutes each · $11 per lesson</div><ul><li>Three individual lessons</li><li>Save $3 compared with single lessons</li><li>Work towards a clear goal</li></ul><a class="button" href="#book" data-lesson="3-lesson package">Recommended</a></article>
-          <article class="price-card"><h3>5-lesson package</h3><p class="desc">More time to develop your skills and confidence.</p><div class="price">$50 <small>/ 5 lessons</small></div><div class="duration">50 minutes each · $10 per lesson</div><ul><li>Five individual lessons</li><li>Save $10 compared with single lessons</li><li>Build consistent progress</li></ul><a class="button secondary" href="#book" data-lesson="5-lesson package">Recommended</a></article>
-          <article class="price-card"><h3>10-lesson package</h3><p class="desc">Best value for learners ready for a longer learning plan.</p><div class="price">$90 <small>/ 10 lessons</small></div><div class="duration">50 minutes each · $9 per lesson</div><ul><li>Ten individual lessons</li><li>Save $30 compared with single lessons</li><li>More room to reach your goals</li></ul><a class="button secondary" href="#book" data-lesson="10-lesson package">Recommended</a></article>
+          <article class="price-card featured"><span class="popular">Great value</span><h3>3-lesson package</h3><p class="desc">A practical way to build momentum and practise regularly.</p><div class="price">$33 <small>/ 3 lessons</small></div><div class="duration">50 minutes each · $11 per lesson</div><ul><li>Three individual lessons</li><li>Save $3 compared with single lessons</li><li>Work towards a clear goal</li></ul><a class="button" href="#book" data-lesson="3-lesson package">Choose package</a></article>
+          <article class="price-card"><h3>5-lesson package</h3><p class="desc">More time to develop your skills and confidence.</p><div class="price">$50 <small>/ 5 lessons</small></div><div class="duration">50 minutes each · $10 per lesson</div><ul><li>Five individual lessons</li><li>Save $10 compared with single lessons</li><li>Build consistent progress</li></ul><a class="button secondary" href="#book" data-lesson="5-lesson package">Choose package</a></article>
+          <article class="price-card"><h3>10-lesson package</h3><p class="desc">Best value for learners ready for a longer learning plan.</p><div class="price">$90 <small>/ 10 lessons</small></div><div class="duration">50 minutes each · $9 per lesson</div><ul><li>Ten individual lessons</li><li>Save $30 compared with single lessons</li><li>More room to reach your goals</li></ul><a class="button secondary" href="#book" data-lesson="10-lesson package">Choose package</a></article>
         </div>
         <div class="group-strip"><div><h3>Group conversation classes</h3><p>Meet other learners, share ideas and get more time to speak in a friendly group.</p><p>60 minutes · per person</p><a class="button secondary" href="#book" data-lesson="Group conversation class">Join a group class</a></div><div class="group-price">$5 <small>/ person</small></div></div>
         <p class="pricing-note">All prices are displayed in US dollars. Package lessons are individual 50-minute sessions.</p>
@@ -410,14 +411,14 @@
       <p class="ask-patou-footnote">AI assistant · Don't share passwords or payment details.</p>
     </section>
   </div>
-  <script src="assets/js/ask-patou.js?v=20270102-4" defer></script>
-  <script src="assets/js/script.js" defer></script>
-  <script src="assets/js/practice-library.js" defer></script>
-  <script type="module" src="assets/js/auth.js"></script>
-  <script src="assets/js/videos.js" defer></script>
-  <script src="assets/js/listening.js" defer></script>
-  <script src="assets/js/contact.js" defer></script>
-  <script src="assets/js/booking.js" defer></script>
+  <script src="assets/js/ask-patou.js?v=20270102-fixes" defer></script>
+  <script src="assets/js/script.js?v=20270102-fixes" defer></script>
+  <script src="assets/js/practice-library.js?v=20270102-fixes" defer></script>
+  <script type="module" src="assets/js/auth.js?v=20270102-fixes"></script>
+  <script src="assets/js/videos.js?v=20270102-fixes" defer></script>
+  <script src="assets/js/listening.js?v=20270102-fixes" defer></script>
+  <script src="assets/js/contact.js?v=20270102-fixes" defer></script>
+  <script src="assets/js/booking.js?v=20270102-fixes" defer></script>
 
   <section class="cookie-consent" id="cookie-consent" role="dialog" aria-label="Cookie preferences" aria-live="polite" hidden>
     <div class="cookie-consent-copy">
@@ -429,6 +430,6 @@
       <button type="button" class="secondary" id="cookie-reject">Decline optional</button>
     </div>
   </section>
-  <script src="assets/js/cookie-consent.js" defer></script>
+  <script src="assets/js/cookie-consent.js?v=20270102-fixes" defer></script>
 </body>
 </html>

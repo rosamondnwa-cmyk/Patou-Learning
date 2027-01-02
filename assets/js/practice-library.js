@@ -355,7 +355,9 @@
       block.appendChild(el('h4','',question.prompt));
       const choices = el('div','library-choices');
       const feedback = el('p','library-question-feedback','Choose one answer.');
-      question.choices.forEach((choice,choiceIndex) => {
+      const order = question.choices.map((_,i) => i).sort(() => Math.random() - 0.5);
+      order.forEach(choiceIndex => {
+        const choice = question.choices[choiceIndex];
         const option = button(choice,'library-choice',() => {
           if (option.disabled) return;
           answered += 1;
@@ -363,8 +365,8 @@
           if (correct) score += 1;
           Array.from(choices.children).forEach((candidate,i) => {
             candidate.disabled = true;
-            if (i === question.answer) candidate.classList.add('is-correct');
-            else if (i === choiceIndex) candidate.classList.add('is-wrong');
+            if (order[i] === question.answer) candidate.classList.add('is-correct');
+            else if (order[i] === choiceIndex) candidate.classList.add('is-wrong');
           });
           feedback.textContent = (correct ? 'Correct. ' : 'Not quite. ') + question.why;
           feedback.className = 'library-question-feedback ' + (correct ? 'good' : 'try-again');
