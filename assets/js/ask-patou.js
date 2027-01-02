@@ -43,7 +43,6 @@
     send.textContent = "…";
     const pending = addMessage("Patou is thinking…", "assistant", "pending");
     const controller = new AbortController();
-    let slowNotice;
 
     // Give the server enough time to answer, but never leave the chat locked indefinitely.
     const requestTimeout = window.setTimeout(() => controller.abort(), 50000);
@@ -90,5 +89,5 @@
       input.focus();
       messagesBox.scrollTop = messagesBox.scrollHeight;
     }
-  });;
+  });
 })();
