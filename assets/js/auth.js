@@ -35,7 +35,7 @@ function updatePasswordGuidance() {
   const checks = {
     length: password.length >= 8,
     mixed: /[a-z]/.test(password) && /[A-Z]/.test(password),
-    number: /\\d/.test(password),
+    number: /\d/.test(password),
     symbol: /[^A-Za-z0-9]/.test(password)
   };
   Object.entries(checks).forEach(([rule, passed]) => {
@@ -94,13 +94,7 @@ function closeAuth() {
 }
 openButton?.addEventListener('click', () => openAuth('login'));
 signupButton?.addEventListener('click', () => openAuth('signup'));
-document.querySelectorAll('a[href="#book"]').forEach(link => link.addEventListener('click', event => {
-  if (openButton?.dataset.loggedIn !== 'true') {
-    event.preventDefault();
-    pendingBooking = true;
-    openAuth('signup');
-  }
-}));
+// Visitors can request a demo or lesson without creating an account.
 closeButton?.addEventListener('click', closeAuth);
 modal?.addEventListener('click', e => { if (e.target === modal) closeAuth(); });
 switchButton?.addEventListener('click', () => setMode(mode === 'login' ? 'signup' : 'login'));
@@ -229,13 +223,13 @@ function renderUser(user) {
     button.dataset.loggedIn = 'true';
     dashboard.hidden = false;
     const fullName = user.user_metadata?.full_name?.trim() || user.email?.split('@')[0] || 'Learner';
-    const firstName = fullName.split(/\\s+/)[0];
+    const firstName = fullName.split(/\s+/)[0];
     const hour = new Date().getHours();
     const timeGreeting = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
     greeting.textContent = timeGreeting + ', ' + firstName + '!';
     welcomeNote.textContent = 'Welcome to your learning space. Ready to make progress today?';
     accountGreeting.textContent = fullName + ' · ' + user.email;
-    avatar.textContent = fullName.split(/\\s+/).slice(0,2).map(part => part[0]).join('').toUpperCase();
+    avatar.textContent = fullName.split(/\s+/).slice(0,2).map(part => part[0]).join('').toUpperCase();
     loadProgress(user);
   } else {
     if (signupButton) signupButton.hidden = false;
