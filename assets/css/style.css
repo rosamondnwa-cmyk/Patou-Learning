@@ -385,3 +385,37 @@ html{scroll-behavior:smooth;scroll-padding-top:88px}
 }
 .auth-privacy-note { margin:4px 0 0; color:var(--muted); font-size:.82rem; text-align:center; }
 .auth-privacy-note a { color:var(--brand); font-weight:700; }
+
+
+/* Streamlined learner dashboard: self-study first, tutor support when ready. */
+.dashboard-booking-invite{display:flex;align-items:center;justify-content:space-between;gap:28px;margin:22px 0 26px;padding:26px 30px;border:1px solid #e3e8f2;border-radius:18px;background:#fff}
+.dashboard-booking-invite h2{margin:8px 0;color:#10264f;font-size:clamp(1.35rem,2.4vw,1.8rem)}
+.dashboard-booking-invite p{max-width:700px;margin:0;color:#65718a;line-height:1.6}
+.dashboard-booking-actions{display:flex;flex-wrap:wrap;gap:10px;flex-shrink:0}
+.dashboard-booking-actions .button{white-space:nowrap}
+#dashboard-account{margin-top:12px}
+@media(max-width:760px){.dashboard-booking-invite{align-items:flex-start;flex-direction:column;padding:22px}.dashboard-booking-actions{width:100%}}
+
+/* Compact booking dialog: forms appear only after a learner chooses to book. */
+.booking-dialog{width:min(640px,calc(100% - 28px));max-width:none;max-height:90vh;margin:auto;padding:0;border:0;border-radius:20px;background:#fff;color:#10264f;box-shadow:0 24px 80px rgba(12,28,60,.28);overflow:auto}
+.booking-dialog::backdrop{background:rgba(12,25,50,.64);backdrop-filter:blur(3px)}
+.booking-dialog-inner{position:relative;padding:30px}
+.booking-dialog-close{position:absolute;right:17px;top:12px;width:38px;height:38px;border:0;border-radius:50%;background:#f1f4fa;color:#33415c;font-size:1.65rem;line-height:1;cursor:pointer}
+.booking-dialog h2{margin:8px 42px 8px 0;color:#10264f;font-size:clamp(1.5rem,3vw,2rem)}
+.booking-dialog-intro{margin:0 0 18px;color:#65718a;line-height:1.55}
+.booking-offer-options{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 20px}
+.booking-offer-options>div{display:flex;flex-direction:column;gap:5px;padding:14px;border:1px solid #e3e8f2;border-radius:13px;background:#f8faff}
+.booking-offer-options strong{color:#102b63;font-size:.92rem}
+.booking-offer-options span{color:#65718a;font-size:.84rem;line-height:1.45}
+.booking-dialog .booking-form{max-width:none;margin:0;gap:13px}
+.booking-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.booking-fields label{display:grid;gap:6px;font-size:.9rem;font-weight:650}
+.booking-fields input,.booking-fields select,.booking-fields textarea{width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid #cbd3e1;border-radius:9px;background:#fff;color:#102b63;font:inherit}
+.booking-field-wide{grid-column:1/-1}
+.booking-submit-actions{margin:4px 0 0;gap:10px}
+.booking-submit-actions .button{font:inherit}
+#booking-note{margin:0;color:#65718a;font-size:.85rem;line-height:1.5}
+.contact-details{max-width:700px;margin:0 auto}
+.contact-details summary{display:inline-flex;align-items:center;cursor:pointer;color:#102b63;font-weight:750;padding:12px 16px;border:1px solid #d8dfef;border-radius:10px;background:#fff}
+.contact-details[open] summary{margin-bottom:20px}
+@media(max-width:560px){.booking-dialog-inner{padding:25px 18px}.booking-offer-options,.booking-fields{grid-template-columns:1fr}.booking-field-wide{grid-column:auto}.booking-submit-actions{flex-direction:column}.booking-submit-actions .button{width:100%}}
