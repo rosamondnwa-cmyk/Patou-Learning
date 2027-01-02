@@ -233,6 +233,10 @@
     }));
 
 
+    window.patouGetLocalProgress = function(){
+      return { answered: practiceStats.answered, correct: practiceStats.correct };
+    };
+
     window.patouApplyRemoteProgress = function(stats){
       if(!stats || typeof stats.answered !== 'number' || typeof stats.correct !== 'number') return;
       practiceStats = {answered:stats.answered,correct:stats.correct};
