@@ -68,7 +68,7 @@
     messagesBox.appendChild(wrap);
   }
   function showHome() {
-    addMessage("What would you like help with today? Choose a topic below, and I'll guide you step by step.", "assistant");
+    addMessage("Hello! 👋 Welcome to Patou Learning. I'm Patou, your learning assistant. How can I help you today?", "assistant");
     addChoices([["study","📚 Study and practise"],["tutor","👩‍🏫 Tutors and lessons"],["prices","💳 Prices and packages"],["account","🔐 Account and sign-in"],["technical","🛠️ Technical help"],["becomeTutor","🌟 Become a tutor"],["other","💬 Something else"]]);
   }
   function showTopic(key) {
@@ -82,17 +82,31 @@
     addChoices([["yes","Yes, that helped"],["no","No, I still need help"],["home","← Back to help topics"]], "ask-patou-feedback");
   }
   function showSupport() {
-    addMessage("I'm sorry I couldn't find what you need. Please send our team a message using the contact form. Our team usually replies within an hour.", "assistant");
-    addChoices([["contact","Contact customer service"],["home","Back to help topics"]]);
+    addMessage("I'm sorry I haven't been able to help yet. You can ask me to explain the information in more detail, or you can contact our customer service team. Choose what you'd like to do:", "assistant");
+    addChoices([["more","Please explain in more detail"],["contact","Speak to customer service"],["home","Back to help topics"]]);
   }
   messagesBox.addEventListener("click", event => {
     const choice = event.target.closest("[data-patou-choice]");
     if (choice) {
       const key = choice.dataset.patouChoice;
       if (key === "home") return showHome();
-      if (key === "yes") return addMessage("I'm glad I could help! You can choose another topic whenever you need.", "assistant");
+      if (key === "yes") {
+        addMessage("I'm glad I could help! 😊 You can choose another topic whenever you need.", "assistant");
+        addChoices([["home","Explore another topic"],["other","Ask another question"]]);
+        return;
+      }
       if (key === "no") return showSupport();
+      if (key === "more") {
+        addMessage("Of course. Tell me which part you'd like me to explain, or type your question below. I'll do my best to make it clearer.", "assistant");
+        input.focus();
+        return;
+      }
       if (key === "contact") {
+        addMessage("Our live customer-service chat is being set up. For now, please use the Contact us form and include your email address so our team can reply to you. We'll connect this button to live chat when the support service is ready.", "assistant");
+        addChoices([["openContact","Open the contact form"],["home","Back to help topics"]]);
+        return;
+      }
+      if (key === "openContact") {
         document.getElementById("contact")?.scrollIntoView({behavior:"smooth",block:"start"});
         return;
       }
@@ -109,6 +123,13 @@
     const question = input.value.trim();
     if (!question || input.disabled) return;
     addMessage(question, "user");
+    const greeting = /^(hi|hello|hey|good morning|good afternoon|good evening)[!.\s]*$/i.test(question);
+    if (greeting) {
+      input.value = "";
+      addMessage("Hello! 👋 Lovely to hear from you. What can I help you with today?", "assistant");
+      addChoices([["study","📚 Study and practise"],["tutor","👩‍🏫 Tutors and lessons"],["prices","💳 Prices and packages"],["account","🔐 Account and sign-in"],["technical","🛠️ Technical help"],["other","💬 Something else"]]);
+      return;
+    }
     history.push({role:"user",text:question});
     input.value = "";
     input.disabled = true;
