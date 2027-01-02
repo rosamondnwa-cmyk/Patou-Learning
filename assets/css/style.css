@@ -805,3 +805,6 @@ section[id], main[id] { scroll-margin-top: 18px; }
   .nav .logo-mark { width: 27px; height: 24px; }
   .menu-toggle { width: 42px; height: 42px; flex-basis: 42px; }
 }
+
+/* Keep conditionally hidden actions hidden inside the mobile menu too. */
+.navlinks .nav-actions .nav-cta[hidden] { display: none !important; }
