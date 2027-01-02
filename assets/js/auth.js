@@ -116,6 +116,24 @@ passwordToggle?.addEventListener('click', () => {
 });
 passwordInput.addEventListener('input', updatePasswordGuidance);
 
+const googleSignInButton = document.getElementById('google-signin-button');
+googleSignInButton?.addEventListener('click', async () => {
+  googleSignInButton.disabled = true;
+  showMessage('Connecting to Google…');
+  try {
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: 'google',
+      options: {
+        redirectTo: 'https://patoulearning.com/index.html'
+      }
+    });
+    if (error) throw error;
+  } catch (error) {
+    showMessage(error.message || 'Google sign-in could not be started. Please try again.', true);
+    googleSignInButton.disabled = false;
+  }
+});
+
 form?.addEventListener('submit', async e => {
   e.preventDefault();
   submit.disabled = true;
