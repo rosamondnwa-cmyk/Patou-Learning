@@ -187,7 +187,7 @@ resetButton?.addEventListener('click', async () => {
   showMessage('Sending your password reset email…');
   try {
     const { error } = await supabase.auth.resetPasswordForEmail(email, {
-      redirectTo: window.location.origin + '/index.html?password_reset=true'
+      redirectTo: 'https://patoulearning.com/index.html?password_reset=true'
     });
     if (error) throw error;
     showMessage('If an account exists for this email, password reset instructions have been sent. Please check your inbox and spam folder.');
