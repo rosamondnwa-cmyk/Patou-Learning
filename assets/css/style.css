@@ -524,3 +524,13 @@ section[id], main[id] { scroll-margin-top: 18px; }
 
 /* Preserve intentional hidden state after a learner signs in. */
 .nav-actions .nav-cta[hidden] { display: none !important; }
+
+
+/* Clear visual feedback when Ask Patou cannot complete a request. */
+.ask-patou-message.pending { opacity: .78; }
+.ask-patou-message.error {
+  background: #fff4ed;
+  color: #8a3b20;
+  border: 1px solid #f2d1c2;
+}
+.ask-patou-form button:disabled { opacity: .65; cursor: wait; }
