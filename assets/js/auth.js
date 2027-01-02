@@ -411,6 +411,21 @@ async function loadProgress(user) {
   }
   if (data) {
     window.patouApplyRemoteProgress?.({ answered: data.answered, correct: data.correct });
+    return;
+  }
+
+  // First sign-in: preserve practice completed before the learner created an account.
+  const localStats = window.patouGetLocalProgress?.();
+  if (localStats && (localStats.answered > 0 || localStats.correct > 0)) {
+    const { error: saveError } = await supabase.from('learner_progress').upsert({
+      user_id: user.id,
+      answered: localStats.answered,
+      correct: localStats.correct,
+      updated_at: new Date().toISOString()
+    }, { onConflict: 'user_id' });
+    if (saveError) {
+      document.getElementById('account-greeting').textContent += ' · Your existing practice progress could not sync yet.';
+    }
   }
 }
 let saveTimer;
