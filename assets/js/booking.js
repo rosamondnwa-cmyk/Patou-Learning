@@ -60,6 +60,11 @@
     if (option) form.elements.tutor.value = option.value;
   }
 
+  // Tutor profile pages link back to index.html#book; open the dialog on arrival.
+  if (window.location.hash === '#book') {
+    openBooking();
+  }
+
   closeButton?.addEventListener('click', () => {
     if (typeof dialog.close === 'function') dialog.close();
     else dialog.removeAttribute('open');
