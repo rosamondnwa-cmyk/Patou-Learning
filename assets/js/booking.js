@@ -2,7 +2,7 @@
   const form = document.getElementById('booking-form');
   if (!form) return;
   const note = document.getElementById('booking-note');
-  const number = CONTACT.whatsapp.replace(/\\D/g, '');
+  const number = CONTACT.whatsapp.replace(/\D/g, '');
   const email = CONTACT.email.trim();
   const whatsappButton = form.querySelector('[value="whatsapp"]');
   const emailButton = form.querySelector('[value="email"]');
@@ -38,7 +38,7 @@
       'Additional notes: ' + (f.notes.value || 'None'),
       'Offer: ' + (f.lesson.value === 'Free 25-minute demo lesson' ? 'Free 25-minute introductory demo; 50% off the first paid individual lesson after the demo.' : 'Please confirm the current lesson or package price and any applicable offer.'),
       'Please contact me to confirm availability. I understand this is a request, not a confirmed booking.'
-    ].join('\\n');
+    ].join('\n');
     if (via === 'whatsapp' && number) window.open('https://wa.me/' + number + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
     if (via === 'email' && email) window.location.href = 'mailto:' + email + '?subject=' + encodeURIComponent('Patou Learning lesson request') + '&body=' + encodeURIComponent(text);
   });
