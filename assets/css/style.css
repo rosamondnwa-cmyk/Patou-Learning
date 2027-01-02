@@ -1064,3 +1064,7 @@ body.dashboard-active .account-danger-zone { margin-top: 4px; }
   body.dashboard-active .account-settings-content { padding: 0 12px 15px; }
   body.dashboard-active .account-settings > summary { padding: 17px 15px; }
 }
+
+body.dashboard-active .personal-info-heading { margin: 0 0 18px; }
+body.dashboard-active .personal-info-heading h3 { margin: 5px 0; color: #10264f; font-size: 1.3rem; }
+body.dashboard-active .personal-info-heading p { margin: 0; color: #65718a; font-size: .9rem; }
