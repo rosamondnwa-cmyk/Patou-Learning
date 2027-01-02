@@ -846,3 +846,17 @@ section[id], main[id] { scroll-margin-top: 18px; }
   }
   .topbar .nav > .menu-toggle { display: none !important; }
 }
+
+
+/* Learner dashboard: let the page scroll naturally without a fixed site header. */
+body.dashboard-active .topbar {
+  position: static !important;
+  top: auto !important;
+}
+body.dashboard-active .dashboard-nav {
+  position: static !important;
+  z-index: auto !important;
+}
+#dashboard .learner-welcome {
+  scroll-margin-top: 16px;
+}
