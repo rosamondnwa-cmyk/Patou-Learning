@@ -99,6 +99,7 @@
       return showTopic(key);
     }
     const action = event.target.closest("[data-patou-action]");
+    if (action) event.preventDefault();
     if (action?.dataset.patouAction === "login") document.getElementById("login-button")?.click();
     if (action?.dataset.patouAction === "signup") document.getElementById("signup-button")?.click();
   });
