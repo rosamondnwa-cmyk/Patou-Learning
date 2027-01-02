@@ -150,11 +150,6 @@ form?.addEventListener('submit', async e => {
   try {
     const email = emailInput.value.trim();
     const password = passwordInput.value;
-    if (mode === 'signup' && password.length < 8) {
-      showMessage('Please use at least 8 characters for your password.', true);
-      passwordInput.focus();
-      return;
-    }
     if ((mode === 'signup' || mode === 'reset') && password.length < 8) {
       showMessage('Please use at least 8 characters for your password.', true);
       passwordInput.focus();
@@ -225,6 +220,19 @@ resetButton?.addEventListener('click', async () => {
   }
 });
 
+// Profile elements are shared by several functions, so they live at module level.
+const avatarInitials = document.getElementById('dashboard-avatar-initials');
+const avatarImage = document.getElementById('dashboard-avatar-image');
+const profileAvatarInitials = document.getElementById('profile-avatar-initials');
+const profileAvatarImage = document.getElementById('profile-avatar-image');
+const profileNameInput = document.getElementById('profile-full-name');
+const profileEmailInput = document.getElementById('profile-email');
+const profileForm = document.getElementById('profile-form');
+const profilePhotoInput = document.getElementById('profile-photo-input');
+const profilePhotoStatus = document.getElementById('profile-photo-status');
+const profileSaveStatus = document.getElementById('profile-save-status');
+const profileSaveButton = document.getElementById('profile-save-button');
+
 async function renderProfilePhoto(user) {
   const images = [avatarImage, profileAvatarImage].filter(Boolean);
   const initials = [avatarInitials, profileAvatarInitials].filter(Boolean);
@@ -260,17 +268,6 @@ function renderUser(user) {
   const welcomeNote = document.getElementById('dashboard-welcome-note');
   const accountGreeting = document.getElementById('account-greeting');
   const avatar = document.getElementById('dashboard-avatar');
-const avatarInitials = document.getElementById('dashboard-avatar-initials');
-const avatarImage = document.getElementById('dashboard-avatar-image');
-const profileAvatarInitials = document.getElementById('profile-avatar-initials');
-const profileAvatarImage = document.getElementById('profile-avatar-image');
-const profileNameInput = document.getElementById('profile-full-name');
-const profileEmailInput = document.getElementById('profile-email');
-const profileForm = document.getElementById('profile-form');
-const profilePhotoInput = document.getElementById('profile-photo-input');
-const profilePhotoStatus = document.getElementById('profile-photo-status');
-const profileSaveStatus = document.getElementById('profile-save-status');
-const profileSaveButton = document.getElementById('profile-save-button');
   if (user) {
     if (signupButton) signupButton.hidden = true;
     button.textContent = 'Log out';
@@ -471,6 +468,8 @@ if (dashboardLevelSelect) {
 }
 const { data: { session } } = await supabase.auth.getSession();
 renderUser(session?.user || null);
+
+if (pageParams.get('signup') === 'true' && !session?.user) openAuth('signup');
 
 if (passwordResetRequested) openPasswordRecoveryForm();
 

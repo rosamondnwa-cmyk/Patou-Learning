@@ -1,5 +1,5 @@
 (function () {
-  const list = document.getElementById('listening-list');
+  const list = document.getElementById('listening-videos');
   function el(tag, className, text) {
     const node = document.createElement(tag);
     if (className) node.className = className;
@@ -55,5 +55,4 @@
     });
     list.appendChild(block);
   });
-  if (!list.children.length) list.appendChild(el('p', 'activity-feedback', 'New listening videos will appear here.'));
 })();

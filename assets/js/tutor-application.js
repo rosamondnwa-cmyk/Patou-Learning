@@ -20,7 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
       'Availability and time zone: ' + f.availability.value,
       'CV / profile link: ' + (f.cv.value || 'Not provided'),
       'Additional information: ' + (f.extra.value || 'None')
-    ].join('\\n');
+    ].join('\n');
     window.location.href = 'mailto:info@patoulearning.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
     note.textContent = 'Your email app should open with your application ready. Please press Send to complete your application.';
   });
