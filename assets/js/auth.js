@@ -210,6 +210,29 @@ resetButton?.addEventListener('click', async () => {
   }
 });
 
+async function renderProfilePhoto(user) {
+  if (!avatarImage || !avatarInitials) return;
+  const path = user?.user_metadata?.avatar_path;
+  if (!path) {
+    avatarImage.removeAttribute('src');
+    avatarImage.hidden = true;
+    avatarInitials.hidden = false;
+    return;
+  }
+  try {
+    const { data, error } = await supabase.storage.from('profile-photos').createSignedUrl(path, 3600);
+    if (error || !data?.signedUrl) throw error || new Error('Profile photo is unavailable.');
+    avatarImage.src = data.signedUrl;
+    avatarImage.hidden = false;
+    avatarInitials.hidden = true;
+  } catch (error) {
+    avatarImage.removeAttribute('src');
+    avatarImage.hidden = true;
+    avatarInitials.hidden = false;
+    if (profilePhotoStatus) profilePhotoStatus.textContent = 'Your photo storage needs to be enabled before this photo can be shown.';
+  }
+}
+
 function renderUser(user) {
   const button = document.getElementById('login-button');
   const dashboard = document.getElementById('dashboard');
@@ -217,9 +240,18 @@ function renderUser(user) {
   const welcomeNote = document.getElementById('dashboard-welcome-note');
   const accountGreeting = document.getElementById('account-greeting');
   const avatar = document.getElementById('dashboard-avatar');
+const avatarInitials = document.getElementById('dashboard-avatar-initials');
+const avatarImage = document.getElementById('dashboard-avatar-image');
+const profileNameInput = document.getElementById('profile-full-name');
+const profileEmailInput = document.getElementById('profile-email');
+const profileForm = document.getElementById('profile-form');
+const profilePhotoInput = document.getElementById('profile-photo-input');
+const profilePhotoStatus = document.getElementById('profile-photo-status');
+const profileSaveStatus = document.getElementById('profile-save-status');
+const profileSaveButton = document.getElementById('profile-save-button');
   if (user) {
     if (signupButton) signupButton.hidden = true;
-    button.textContent = 'Log out';
+    button.textContent = 'My account';
     button.dataset.loggedIn = 'true';
     dashboard.hidden = false;
     const fullName = user.user_metadata?.full_name?.trim() || user.email?.split('@')[0] || 'Learner';
@@ -229,7 +261,12 @@ function renderUser(user) {
     greeting.textContent = timeGreeting + ', ' + firstName + '!';
     welcomeNote.textContent = 'Welcome to your learning space. Ready to make progress today?';
     accountGreeting.textContent = fullName + ' · ' + user.email;
-    avatar.textContent = fullName.split(/\s+/).slice(0,2).map(part => part[0]).join('').toUpperCase();
+    const initials = fullName.split(/\s+/).slice(0,2).map(part => part[0]).join('').toUpperCase();
+    if (avatarInitials) avatarInitials.textContent = initials;
+    if (profileNameInput) profileNameInput.value = fullName;
+    if (profileEmailInput) profileEmailInput.value = user.email || '';
+    if (profilePhotoStatus) profilePhotoStatus.textContent = user.user_metadata?.avatar_path ? '' : 'No photo selected yet.';
+    renderProfilePhoto(user);
     loadProgress(user);
   } else {
     if (signupButton) signupButton.hidden = false;
@@ -241,6 +278,67 @@ function renderUser(user) {
 document.getElementById('dashboard-logout')?.addEventListener('click', async () => {
   const { error } = await supabase.auth.signOut();
   if (error) showMessage(error.message, true);
+});
+
+profilePhotoInput?.addEventListener('change', () => {
+  const file = profilePhotoInput.files?.[0];
+  if (!file) return;
+  if (!['image/jpeg','image/png','image/webp'].includes(file.type)) {
+    profilePhotoInput.value = '';
+    if (profilePhotoStatus) profilePhotoStatus.textContent = 'Please choose a JPG, PNG or WEBP image.';
+    return;
+  }
+  if (file.size > 5 * 1024 * 1024) {
+    profilePhotoInput.value = '';
+    if (profilePhotoStatus) profilePhotoStatus.textContent = 'Please choose an image smaller than 5 MB.';
+    return;
+  }
+  if (profilePhotoStatus) profilePhotoStatus.textContent = file.name + ' selected. Save your profile to upload it.';
+  const previewUrl = URL.createObjectURL(file);
+  if (avatarImage) {
+    avatarImage.src = previewUrl;
+    avatarImage.hidden = false;
+  }
+  if (avatarInitials) avatarInitials.hidden = true;
+});
+
+profileForm?.addEventListener('submit', async event => {
+  event.preventDefault();
+  if (!profileNameInput || !profileNameInput.value.trim()) return;
+  profileSaveButton.disabled = true;
+  if (profileSaveStatus) profileSaveStatus.textContent = 'Saving your profile…';
+  if (profilePhotoStatus && !profilePhotoInput?.files?.length) profilePhotoStatus.textContent = '';
+
+  try {
+    const { data: userData, error: userError } = await supabase.auth.getUser();
+    if (userError || !userData?.user) throw userError || new Error('Please log in again to update your profile.');
+    const user = userData.user;
+    const updates = { full_name: profileNameInput.value.trim() };
+    const file = profilePhotoInput?.files?.[0];
+
+    if (file) {
+      if (!['image/jpeg','image/png','image/webp'].includes(file.type)) throw new Error('Please choose a JPG, PNG or WEBP image.');
+      if (file.size > 5 * 1024 * 1024) throw new Error('Your image must be smaller than 5 MB.');
+      const extension = file.type === 'image/png' ? 'png' : file.type === 'image/webp' ? 'webp' : 'jpg';
+      const path = user.id + '/avatar.' + extension;
+      const { error: uploadError } = await supabase.storage.from('profile-photos').upload(path, file, {
+        upsert: true, contentType: file.type, cacheControl: '3600'
+      });
+      if (uploadError) throw new Error('Profile photo could not be uploaded. Please make sure the profile photo storage setup has been completed.');
+      updates.avatar_path = path;
+    }
+
+    const { data, error } = await supabase.auth.updateUser({ data: updates });
+    if (error) throw error;
+    if (file && profilePhotoInput) profilePhotoInput.value = '';
+    if (profileSaveStatus) profileSaveStatus.textContent = 'Your profile has been saved.';
+    if (profilePhotoStatus && file) profilePhotoStatus.textContent = 'Profile photo updated.';
+    if (data?.user) renderUser(data.user);
+  } catch (error) {
+    if (profileSaveStatus) profileSaveStatus.textContent = error.message || 'Your profile could not be saved. Please try again.';
+  } finally {
+    profileSaveButton.disabled = false;
+  }
 });
 
 const deleteAccountButton = document.getElementById('delete-account-button');
@@ -274,11 +372,15 @@ deleteAccountButton?.addEventListener('click', async () => {
     deleteAccountButton.disabled = false;
   }
 });
-openButton?.addEventListener('click', async e => {
+openButton?.addEventListener('click', e => {
   if (openButton.dataset.loggedIn === 'true') {
+    e.preventDefault();
     e.stopImmediatePropagation();
-    const { error } = await supabase.auth.signOut();
-    if (error) showMessage(error.message, true);
+    const settings = document.getElementById('dashboard-account');
+    if (settings) {
+      settings.open = true;
+      settings.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
   }
 }, true);
 
