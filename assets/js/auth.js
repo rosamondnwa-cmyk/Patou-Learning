@@ -160,7 +160,7 @@ resetButton?.addEventListener('click', async () => {
     emailInput.focus();
     return;
   }
-  if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) {
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     showMessage('Please enter a valid email address.', true);
     emailInput.focus();
     return;
