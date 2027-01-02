@@ -141,7 +141,7 @@
             <h2 id="dashboard-greeting">Welcome back!</h2>
             <p id="dashboard-welcome-note">Your learning journey continues here.</p>
           </div>
-          <div class="learner-avatar" id="dashboard-avatar" aria-hidden="true">PL</div>
+          <div class="learner-avatar" id="dashboard-avatar" aria-hidden="true"><span id="dashboard-avatar-initials">PL</span><img id="dashboard-avatar-image" alt="Your profile photo" hidden></div>
         </div>
         <nav class="dashboard-nav" aria-label="Learner dashboard shortcuts">
           <a href="#dashboard-overview">Overview</a>
@@ -195,23 +195,62 @@
             <a class="button secondary" href="#book" data-lesson="Free 25-minute demo lesson">Request a free demo</a>
           </div>
         </section>
-        <div class="learner-dashboard-grid" id="dashboard-account">
-          <article class="learner-card">
-            <span class="activity-kicker">YOUR ACCOUNT</span>
-            <h3>Account details</h3>
-            <p id="account-greeting"></p>
-            <p class="learner-card-note">Your account keeps your learning progress connected across your devices.</p>
-            <button class="button secondary" id="dashboard-logout" type="button">Log out</button>
-          </article>
-          <article class="learner-card account-privacy-card">
-            <span class="activity-kicker">ACCOUNT SETTINGS</span>
-            <h3>Delete your account</h3>
-            <p>You can permanently delete your Patou Learning account. This action cannot be undone, and you will lose access to your account and saved learning progress.</p>
-            <p class="learner-card-note">If you have an active lesson or need help first, please contact the Patou Learning team before deleting your account.</p>
-            <button class="button secondary" id="delete-account-button" type="button">Permanently delete my account</button>
-            <p class="auth-message" id="delete-account-message" aria-live="polite"></p>
-          </article>
-        </div>
+        <details class="account-settings" id="dashboard-account">
+          <summary>
+            <span class="account-settings-summary-copy">
+              <span class="activity-kicker">YOUR ACCOUNT</span>
+              <strong>Profile &amp; personal settings</strong>
+              <small>Manage your name, profile photo and account access.</small>
+            </span>
+            <span class="account-settings-summary-icon" aria-hidden="true">＋</span>
+          </summary>
+          <div class="account-settings-content">
+            <form class="learner-card profile-settings-card" id="profile-form">
+              <div class="profile-settings-heading">
+                <div class="profile-avatar-preview learner-avatar" aria-hidden="true">
+                  <span id="profile-avatar-initials">PL</span>
+                  <img id="profile-avatar-image" alt="Your profile photo" hidden>
+                </div>
+                <div class="profile-photo-controls">
+                  <strong>Profile photo</strong>
+                  <label class="button secondary profile-photo-button" for="profile-photo-input">Choose a photo</label>
+                  <input id="profile-photo-input" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+                  <small>JPG, PNG or WEBP. Maximum file size: 5 MB.</small>
+                  <span id="profile-photo-status" class="profile-field-status" aria-live="polite"></span>
+                </div>
+              </div>
+              <div class="profile-fields">
+                <label class="profile-field" for="profile-full-name">Full name
+                  <input id="profile-full-name" name="full_name" type="text" maxlength="80" autocomplete="name" required>
+                </label>
+                <label class="profile-field" for="profile-email">Email address
+                  <input id="profile-email" name="email" type="email" readonly aria-readonly="true">
+                </label>
+              </div>
+              <div class="profile-save-row">
+                <button class="button" id="profile-save-button" type="submit">Save profile</button>
+                <p id="profile-save-status" class="profile-field-status" aria-live="polite"></p>
+              </div>
+            </form>
+            <section class="learner-card account-session-card" aria-labelledby="account-access-heading">
+              <span class="activity-kicker">ACCOUNT ACCESS</span>
+              <h3 id="account-access-heading">Sign-in and security</h3>
+              <p id="account-greeting" class="learner-card-note"></p>
+              <p class="learner-card-note">Keep your password private. You can sign out of this device below.</p>
+              <button class="button secondary" id="dashboard-logout" type="button">Log out</button>
+            </section>
+            <details class="account-danger-zone">
+              <summary>Danger zone · Permanently delete account</summary>
+              <div class="account-danger-content">
+                <h3>Delete your Patou Learning account</h3>
+                <p>This permanently deletes your account and saved learning progress. This action cannot be undone.</p>
+                <p class="learner-card-note">If you have an active lesson or need help first, please contact the Patou Learning team before deleting your account.</p>
+                <button class="button danger-button" id="delete-account-button" type="button">Permanently delete my account</button>
+                <p class="auth-message" id="delete-account-message" aria-live="polite"></p>
+              </div>
+            </details>
+          </div>
+        </details>
       </div>
     </section>
     <section class="audiences" id="who-its-for">
