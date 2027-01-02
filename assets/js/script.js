@@ -5,11 +5,14 @@
       menuToggle.setAttribute('aria-expanded', String(isOpen));
       menuToggle.textContent = isOpen ? '×' : '☰';
     });
-    navlinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+    function closeMobileMenu() {
       navlinks.classList.remove('open');
       menuToggle.setAttribute('aria-expanded', 'false');
       menuToggle.textContent = '☰';
-    }));
+    }
+    navlinks.querySelectorAll('a, .nav-actions button').forEach(item => {
+      item.addEventListener('click', closeMobileMenu);
+    });
     document.getElementById('year').textContent = new Date().getFullYear();
 
     const practiceTabs = document.querySelectorAll('.practice-tab');
