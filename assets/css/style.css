@@ -869,3 +869,65 @@ body.dashboard-active .dashboard-nav {
 .topbar .navlinks.open .nav-actions #login-button { width: 100%; max-width: none; font-size: .9rem; }
 @media (max-width: 1279px) { .topbar .navlinks .nav-actions #login-button[data-logged-in="true"] { max-width: none; width: 100%; font-size: .9rem; } }
 @media (max-width: 350px) { .topbar .nav > .nav-cta { padding: 7px 8px; font-size: .74rem; } }
+
+/* Phone and tablet menu: one clean full-screen list with the main actions underneath. */
+@media screen and (max-width: 1279px) {
+  body:has(#navlinks.open) { overflow: hidden; }
+  body:has(#navlinks.open) .ask-patou-widget,
+  body:has(#navlinks.open) .cookie-consent { display: none !important; }
+  .topbar .nav > #navlinks.open {
+    left: calc(50% - 50vw) !important;
+    right: auto !important;
+    width: 100vw !important;
+    height: calc(100dvh - 72px);
+    max-height: calc(100dvh - 72px) !important;
+    gap: 0;
+    padding: 6px max(22px, calc(50vw - 240px)) 28px;
+    border: 0;
+    border-top: 1px solid #e5e9f1;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .topbar .nav > #navlinks.open > a {
+    flex: 0 0 auto;
+    justify-content: space-between;
+    text-align: left;
+    min-height: 50px;
+    padding: 12px 4px;
+    border-bottom: 1px solid #edf0f6;
+    border-radius: 0;
+    background: transparent;
+    color: #102b63;
+    font-size: 1.02rem;
+    font-weight: 650;
+  }
+  .topbar .nav > #navlinks.open > a::after { content: "›"; color: #b98412; font-size: 1.35rem; line-height: 1; }
+  .topbar .navlinks.open .nav-actions {
+    flex: 0 0 auto;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 18px 0 0;
+    padding: 0;
+    border: 0;
+  }
+  .topbar .navlinks.open .nav-actions a.nav-cta { order: -1; grid-column: 1 / -1; min-height: 50px; font-size: 1rem; }
+  .topbar .navlinks.open .nav-actions button.nav-cta {
+    min-height: 46px;
+    background: #fff;
+    color: #102b63;
+    border: 1.5px solid #102b63;
+    font-size: .95rem;
+  }
+  .topbar .navlinks.open .nav-actions #signup-button[hidden] + #login-button { grid-column: 1 / -1; }
+}
+@media screen and (max-width: 1279px) {
+  .topbar .nav > #navlinks.open { height: calc(100vh - 70px) !important; height: calc(100dvh - 70px) !important; min-height: calc(100dvh - 70px); max-height: none !important; }
+  .topbar .navlinks.open .nav-actions button.nav-cta:not([hidden]) { height: 48px; min-height: 48px; margin: 0; padding: 0 10px; font-size: .95rem; }
+}
+/* Page headers on small screens: logo on the left, action button on the right. */
+@media screen and (max-width: 1279px) {
+  .topbar .nav > .nav-actions { margin-left: auto !important; width: auto !important; display: flex !important; }
+  .topbar .nav > .nav-actions > a.nav-cta { display: inline-flex !important; width: auto; padding: 10px 14px; white-space: nowrap; }
+}
+@media (max-width: 800px) { .strip-inner a:nth-of-type(5) { grid-column: 1 / -1; border-left: 0; } }
+.topbar .navlinks.open .nav-actions #signup-button, .topbar .navlinks.open .nav-actions #login-button { font-size: .95rem !important; }

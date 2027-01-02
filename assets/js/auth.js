@@ -394,17 +394,6 @@ deleteAccountButton?.addEventListener('click', async () => {
     deleteAccountButton.disabled = false;
   }
 });
-openButton?.addEventListener('click', e => {
-  if (openButton.dataset.loggedIn === 'true') {
-    e.preventDefault();
-    e.stopImmediatePropagation();
-    const settings = document.getElementById('dashboard-account');
-    if (settings) {
-      settings.open = true;
-      settings.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  }
-}, true);
 
 async function loadProgress(user) {
   const { data, error } = await supabase.from('learner_progress')
