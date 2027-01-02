@@ -33,6 +33,8 @@ const profileAvatarInitials = document.getElementById('profile-avatar-initials')
 const profileAvatarImage = document.getElementById('profile-avatar-image');
 const profileNameInput = document.getElementById('profile-full-name');
 const profileEmailInput = document.getElementById('profile-email');
+const profileCountryInput = document.getElementById('profile-country');
+const profilePhoneInput = document.getElementById('profile-phone');
 const profileForm = document.getElementById('profile-form');
 const profilePhotoInput = document.getElementById('profile-photo-input');
 const profilePhotoStatus = document.getElementById('profile-photo-status');
@@ -289,6 +291,8 @@ function renderUser(user) {
     if (profileAvatarInitials) profileAvatarInitials.textContent = initials;
     if (profileNameInput) profileNameInput.value = fullName;
     if (profileEmailInput) profileEmailInput.value = user.email || '';
+    if (profileCountryInput) profileCountryInput.value = metadata.country || '';
+    if (profilePhoneInput) profilePhoneInput.value = metadata.phone || '';
     if (profilePhotoStatus) profilePhotoStatus.textContent = user.user_metadata?.avatar_path ? '' : 'No photo selected yet.';
     renderProfilePhoto(user);
     loadProgress(user);
@@ -338,7 +342,11 @@ profileForm?.addEventListener('submit', async event => {
     const { data: userData, error: userError } = await supabase.auth.getUser();
     if (userError || !userData?.user) throw userError || new Error('Please log in again to update your profile.');
     const user = userData.user;
-    const updates = { full_name: profileNameInput.value.trim() };
+    const updates = {
+      full_name: profileNameInput.value.trim(),
+      country: profileCountryInput?.value.trim() || '',
+      phone: profilePhoneInput?.value.trim() || ''
+    };
     const file = profilePhotoInput?.files?.[0];
 
     if (file) {
@@ -363,6 +371,37 @@ profileForm?.addEventListener('submit', async event => {
     if (profileSaveStatus) profileSaveStatus.textContent = error.message || 'Your profile could not be saved. Please try again.';
   } finally {
     profileSaveButton.disabled = false;
+  }
+});
+
+const changePasswordForm = document.getElementById('change-password-form');
+changePasswordForm?.addEventListener('submit', async event => {
+  event.preventDefault();
+  const newPassword = document.getElementById('new-account-password');
+  const confirmPassword = document.getElementById('confirm-account-password');
+  const status = document.getElementById('change-password-status');
+  const button = document.getElementById('change-password-button');
+  if (!newPassword || !confirmPassword || !status || !button) return;
+  if (newPassword.value.length < 8) {
+    status.textContent = 'Use at least 8 characters for your new password.';
+    return;
+  }
+  if (newPassword.value !== confirmPassword.value) {
+    status.textContent = 'The passwords do not match.';
+    confirmPassword.focus();
+    return;
+  }
+  button.disabled = true;
+  status.textContent = 'Updating your password…';
+  try {
+    const { error } = await supabase.auth.updateUser({ password: newPassword.value });
+    if (error) throw error;
+    changePasswordForm.reset();
+    status.textContent = 'Your password has been updated.';
+  } catch (error) {
+    status.textContent = error.message || 'Your password could not be updated. Please try again.';
+  } finally {
+    button.disabled = false;
   }
 });
 
