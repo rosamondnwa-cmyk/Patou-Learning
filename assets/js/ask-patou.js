@@ -25,7 +25,10 @@
   function toggle(open) {
     panel.hidden = !open;
     launcher.setAttribute("aria-expanded", String(open));
-    if (open) input.focus();
+    // On phones and touch-first devices, do not open the on-screen keyboard
+    // automatically. Keep the guided help choices visible when the panel opens.
+    const desktopPointer = window.matchMedia("(min-width: 701px) and (hover: hover) and (pointer: fine)").matches;
+    if (open && desktopPointer) input.focus();
   }
   launcher.addEventListener("click", () => toggle(panel.hidden));
   close.addEventListener("click", () => toggle(false));
