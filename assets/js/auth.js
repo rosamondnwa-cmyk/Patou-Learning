@@ -238,6 +238,7 @@ async function renderProfilePhoto(user) {
 }
 
 function renderUser(user) {
+  document.body.classList.toggle('dashboard-active', Boolean(user));
   const button = document.getElementById('login-button');
   const dashboard = document.getElementById('dashboard');
   const greeting = document.getElementById('dashboard-greeting');
@@ -264,7 +265,7 @@ const profileSaveButton = document.getElementById('profile-save-button');
     const firstName = fullName.split(/\s+/)[0];
     const hour = new Date().getHours();
     const timeGreeting = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
-    greeting.textContent = timeGreeting + ', ' + firstName + '!';
+    greeting.textContent = 'Hello, ' + firstName + '! Welcome to Patou Learning.';
     welcomeNote.textContent = 'Welcome to your learning space. Ready to make progress today?';
     accountGreeting.textContent = fullName + ' · ' + user.email;
     const initials = fullName.split(/\s+/).slice(0,2).map(part => part[0]).join('').toUpperCase();
