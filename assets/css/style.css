@@ -982,3 +982,11 @@ body.dashboard-active .dashboard-nav {
   .dashboard-menu-toggle { display: none !important; }
   #dashboard-shortcuts { display: flex !important; }
 }
+
+
+/* Learner account settings: clear, compact personal and password controls. */
+.password-change-form{display:grid;gap:12px;margin:20px 0;padding:16px;border:1px solid #e1e7f1;border-radius:13px;background:#f8faff}
+.password-change-form h4{margin:0;color:#10264f;font-size:1rem}
+.password-change-form .profile-field{max-width:520px}
+.password-change-form .button{justify-self:start}
+@media(max-width:650px){.password-change-form .button{width:100%}}
