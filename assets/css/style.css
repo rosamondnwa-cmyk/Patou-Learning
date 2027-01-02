@@ -534,3 +534,21 @@ section[id], main[id] { scroll-margin-top: 18px; }
   border: 1px solid #f2d1c2;
 }
 .ask-patou-form button:disabled { opacity: .65; cursor: wait; }
+
+
+/* Ask Patou guided help centre */
+.ask-patou-choices,.ask-patou-links{display:grid;grid-template-columns:1fr;gap:7px;width:100%;max-width:100%}
+.ask-patou-choice,.ask-patou-link{display:block;width:100%;padding:10px 12px;border:1px solid #dce4f1;border-radius:11px;background:#fff;color:#102b63;text-align:left;text-decoration:none;font:inherit;font-size:.84rem;font-weight:700;line-height:1.35;cursor:pointer;transition:background .16s,border-color .16s}
+.ask-patou-choice:hover,.ask-patou-link:hover{background:#eef3ff;border-color:#9aadd8}
+.ask-patou-links{padding-left:8px}
+.ask-patou-link{background:#f0f4ff;border-color:#d7e1fb}
+.ask-patou-feedback{grid-template-columns:1fr 1fr}
+.ask-patou-subtopics{margin-top:2px}
+.ask-patou-panel{max-width:calc(100vw - 24px)}
+.ask-patou-messages{overscroll-behavior:contain}
+@media(max-width:480px){
+  .ask-patou-widget{right:10px;bottom:10px}
+  .ask-patou-panel{right:-2px;width:min(390px,calc(100vw - 20px));height:min(620px,calc(100dvh - 90px))}
+  .ask-patou-messages{padding:12px}
+  .ask-patou-choice,.ask-patou-link{font-size:.82rem;padding:10px}
+}
