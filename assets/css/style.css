@@ -721,7 +721,7 @@ section[id], main[id] { scroll-margin-top: 18px; }
 }
 .menu-toggle { display: none !important; }
 
-@media (max-width: 1100px) {
+@media (max-width: 1279px) {
   .nav {
     min-height: 70px;
     padding-top: 9px;
@@ -811,7 +811,7 @@ section[id], main[id] { scroll-margin-top: 18px; }
 
 
 /* Mobile menu safety override: keep navigation completely out of the page until opened. */
-@media screen and (max-width: 1100px) {
+@media screen and (max-width: 1279px) {
   .topbar .nav { position: relative !important; }
   .topbar .nav > #navlinks {
     display: none !important;
@@ -836,7 +836,7 @@ section[id], main[id] { scroll-margin-top: 18px; }
   }
   .topbar .nav > .menu-toggle { display: inline-flex !important; }
 }
-@media screen and (min-width: 1101px) {
+@media screen and (min-width: 1280px) {
   .topbar .nav > #navlinks {
     display: flex !important;
     visibility: visible !important;
@@ -860,3 +860,12 @@ body.dashboard-active .dashboard-nav {
 #dashboard .learner-welcome {
   scroll-margin-top: 16px;
 }
+
+/* The seven menu links need a wide screen; narrower screens use the menu button. */
+@media (min-width: 1280px) { .topbar .container.nav { width: min(1340px, calc(100% - 32px)); } }
+/* Keep "Book with a tutor" readable inside the phone menu. */
+.topbar .navlinks .nav-actions a.nav-cta { background: #102b63 !important; color: #fff !important; justify-content: center; }
+.who img[src$=".svg"] { object-fit: contain; padding: 10px; background: transparent; }
+.topbar .navlinks.open .nav-actions #login-button { width: 100%; max-width: none; font-size: .9rem; }
+@media (max-width: 1279px) { .topbar .navlinks .nav-actions #login-button[data-logged-in="true"] { max-width: none; width: 100%; font-size: .9rem; } }
+@media (max-width: 350px) { .topbar .nav > .nav-cta { padding: 7px 8px; font-size: .74rem; } }

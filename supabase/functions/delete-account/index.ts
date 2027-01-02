@@ -62,6 +62,19 @@ Deno.serve(async (request) => {
     });
   }
 
+  // Remove the learner's profile photo files as well.
+  const photos = adminClient.storage.from("profile-photos");
+  const { data: files, error: listError } = await photos.list(user.id);
+  const { error: removeError } = files?.length
+    ? await photos.remove(files.map((file) => `${user.id}/${file.name}`))
+    : { error: null };
+  if (listError || removeError) {
+    return new Response(JSON.stringify({ error: "We could not remove your profile photo. Please contact support." }), {
+      status: 500,
+      headers: { ...corsHeaders, "Content-Type": "application/json" },
+    });
+  }
+
   const { error: deleteError } = await adminClient.auth.admin.deleteUser(user.id);
   if (deleteError) {
     return new Response(JSON.stringify({ error: "We could not delete your account. Please try again or contact support." }), {

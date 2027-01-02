@@ -80,7 +80,7 @@
       const item = vocabQuestions[vocabIndex]; vocabAnswered = false;
       document.getElementById('vocab-count').textContent = 'Question '+(vocabIndex+1)+' of '+vocabQuestions.length;
       vocabQuestion.textContent = item.q;
-      vocabAnswers.innerHTML = item.a.map((answer,i) => '<button class="answer-option" type="button" data-answer="'+i+'">'+answer+'</button>').join('');
+      vocabAnswers.innerHTML = item.a.map((answer,i) => '<button class="answer-option" type="button" data-answer="'+i+'">'+answer+'</button>').sort(() => Math.random() - 0.5).join('');
       vocabFeedback.textContent = 'Choose an answer to see your feedback.';
       vocabFeedback.className = 'activity-feedback'; vocabNext.disabled = true;
       vocabAnswers.querySelectorAll('button').forEach(button => button.addEventListener('click', () => {
@@ -89,7 +89,7 @@
         recordAnswer(chosen === item.correct);
         if(chosen === item.correct){vocabScore++;vocabFeedback.textContent = 'Correct! '+item.why;vocabFeedback.className = 'activity-feedback good';}
         else {vocabFeedback.textContent = 'Not quite. '+item.why;vocabFeedback.className = 'activity-feedback try-again';}
-        vocabAnswers.querySelectorAll('button').forEach((option,i) => {option.disabled = true;if(i===item.correct) option.classList.add('correct');else if(i===chosen) option.classList.add('incorrect');});
+        vocabAnswers.querySelectorAll('button').forEach((option,i) => {option.disabled = true;const own = Number(option.dataset.answer);if(own===item.correct) option.classList.add('correct');else if(own===chosen) option.classList.add('incorrect');});
         document.getElementById('vocab-score').textContent = 'Score: '+vocabScore;
         vocabNext.disabled = false; vocabNext.textContent = vocabIndex===vocabQuestions.length-1?'Try again':'Next question';
       }));
@@ -103,7 +103,7 @@
     levelSelect.addEventListener('change',()=>{
       currentLevel=levelSelect.value;vocabIndex=0;vocabScore=0;refreshSkillActivities();
       document.getElementById('level-description').textContent=levelDescriptions[currentLevel];
-      document.getElementById('dashboard-level').textContent=levelSelect.options[levelSelect.selectedIndex].text;
+      const levelBadge=document.getElementById('dashboard-level');if(levelBadge)levelBadge.textContent=levelSelect.options[levelSelect.selectedIndex].text;
       document.getElementById('vocab-score').textContent='Score: 0';renderVocab();
     });
 
@@ -164,7 +164,8 @@
       const feedback=document.createElement('p');feedback.className='activity-feedback';feedback.setAttribute('aria-live','polite');feedback.textContent='Listen first, then choose your answer.';
       function speak(){if(!('speechSynthesis' in window)){feedback.textContent='Audio playback is not supported in this browser. Please read the passage: '+item.text;return;}window.speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(item.text);utterance.lang='en-US';utterance.rate=.88;window.speechSynthesis.speak(utterance);}
       play.addEventListener('click',speak);replay.addEventListener('click',speak);
-      item.a.forEach((answer,i)=>{const b=document.createElement('button');b.type='button';b.className='answer-option';b.textContent=answer;b.addEventListener('click',()=>{if(b.disabled)return;[...answers.children].forEach((x,k)=>{x.disabled=true;if(k===item.correct)x.classList.add('correct');});if(i!==item.correct)b.classList.add('incorrect');feedback.textContent=(i===item.correct?'Correct! ':'Not quite. ')+item.why;feedback.className='activity-feedback '+(i===item.correct?'good':'try-again');recordAnswer(i===item.correct);});answers.appendChild(b);});
+      item.a.forEach((answer,i)=>{const b=document.createElement('button');b.type='button';b.className='answer-option';b.textContent=answer;b.addEventListener('click',()=>{if(b.disabled)return;[...answers.children].forEach(x=>{x.disabled=true;if(x.textContent===item.a[item.correct])x.classList.add('correct');});if(i!==item.correct)b.classList.add('incorrect');feedback.textContent=(i===item.correct?'Correct! ':'Not quite. ')+item.why;feedback.className='activity-feedback '+(i===item.correct?'good':'try-again');recordAnswer(i===item.correct);});answers.appendChild(b);});
+      [...answers.children].sort(() => Math.random() - 0.5).forEach(b => answers.appendChild(b));
       host.append(listenText,play,replay,question,answers,feedback);
     }
     // Speaking prompts and optional browser speech recognition. Typed responses remain available everywhere.
