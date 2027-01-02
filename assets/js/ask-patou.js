@@ -102,8 +102,8 @@
         return;
       }
       if (key === "contact") {
-        addMessage("Our live customer-service chat is being set up. For now, please use the Contact us form and include your email address so our team can reply to you. We'll connect this button to live chat when the support service is ready.", "assistant");
-        addChoices([["openContact","Open the contact form"],["home","Back to help topics"]]);
+        addMessage("I'll connect you with the Patou Learning customer support team. Please sign in with your learner account to start a private conversation.", "assistant");
+        window.location.href = "support-chat.html";
         return;
       }
       if (key === "openContact") {
