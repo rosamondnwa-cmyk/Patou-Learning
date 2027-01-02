@@ -34,6 +34,15 @@
     dashboardShortcuts?.querySelectorAll('a').forEach(link => {
       link.addEventListener('click', closeDashboardMenu);
     });
+    // Keep the dashboard menu accessible and dismiss it when focus moves away.
+    document.addEventListener('click', event => {
+      if (!event.target.closest('#dashboard-shortcuts, #dashboardMenuToggle')) {
+        closeDashboardMenu();
+      }
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') closeDashboardMenu();
+    });
     document.getElementById('year').textContent = new Date().getFullYear();
 
     const practiceTabs = document.querySelectorAll('.practice-tab');
