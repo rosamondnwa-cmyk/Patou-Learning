@@ -21,7 +21,7 @@
   function addMessage(text, role, extraClass = "") {
     const node = document.createElement("div");
     node.className = "ask-patou-message " + role + (extraClass ? " " + extraClass : "");
-    node.textContent = String(text).replace(/\\*{1,3}/g, "").replace(/^\\s*[-•]\\s+/gm, "• ");
+    node.textContent = String(text).replace(/\*{1,3}/g, "").replace(/^\s*[-•]\s+/gm, "• ");
     messagesBox.appendChild(node);
     messagesBox.scrollTop = messagesBox.scrollHeight;
     return node;
