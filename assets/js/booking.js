@@ -9,8 +9,9 @@
   const emailButton = form.querySelector('[value="email"]');
   const requestedTutor = new URLSearchParams(window.location.search).get('tutor');
 
-  const number = (window.CONTACT?.whatsapp || '').replace(/\D/g, '');
-  const email = (window.CONTACT?.email || '').trim();
+  const contactDetails = typeof CONTACT !== 'undefined' ? CONTACT : {};
+  const number = (contactDetails.whatsapp || '').replace(/\D/g, '');
+  const email = (contactDetails.email || '').trim();
 
   if (whatsappButton) whatsappButton.disabled = !number;
   if (emailButton) emailButton.disabled = !email;
