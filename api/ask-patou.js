@@ -1,5 +1,7 @@
 // Vercel serverless function for Ask Patou.
 // Set GEMINI_API_KEY in Vercel Project Settings -> Environment Variables.
+// Allow enough time for the model to generate a reply before Vercel ends the request.
+export const config = { maxDuration: 60 };
 export default async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
 
