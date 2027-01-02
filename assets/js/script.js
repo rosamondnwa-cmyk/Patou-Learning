@@ -13,6 +13,12 @@
     navlinks.querySelectorAll('a, .nav-actions button').forEach(item => {
       item.addEventListener('click', closeMobileMenu);
     });
+    document.addEventListener('click', event => {
+      if (!event.target.closest('.topbar .nav')) closeMobileMenu();
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') closeMobileMenu();
+    });
     document.getElementById('year').textContent = new Date().getFullYear();
 
     const practiceTabs = document.querySelectorAll('.practice-tab');
