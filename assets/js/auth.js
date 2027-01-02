@@ -211,24 +211,28 @@ resetButton?.addEventListener('click', async () => {
 });
 
 async function renderProfilePhoto(user) {
-  if (!avatarImage || !avatarInitials) return;
+  const images = [avatarImage, profileAvatarImage].filter(Boolean);
+  const initials = [avatarInitials, profileAvatarInitials].filter(Boolean);
+  if (!images.length || !initials.length) return;
+  const showInitials = () => {
+    images.forEach(image => { image.removeAttribute('src'); image.hidden = true; });
+    initials.forEach(node => { node.hidden = false; });
+  };
+  const showPhoto = url => {
+    images.forEach(image => { image.src = url; image.hidden = false; });
+    initials.forEach(node => { node.hidden = true; });
+  };
   const path = user?.user_metadata?.avatar_path;
   if (!path) {
-    avatarImage.removeAttribute('src');
-    avatarImage.hidden = true;
-    avatarInitials.hidden = false;
+    showInitials();
     return;
   }
   try {
     const { data, error } = await supabase.storage.from('profile-photos').createSignedUrl(path, 3600);
     if (error || !data?.signedUrl) throw error || new Error('Profile photo is unavailable.');
-    avatarImage.src = data.signedUrl;
-    avatarImage.hidden = false;
-    avatarInitials.hidden = true;
+    showPhoto(data.signedUrl);
   } catch (error) {
-    avatarImage.removeAttribute('src');
-    avatarImage.hidden = true;
-    avatarInitials.hidden = false;
+    showInitials();
     if (profilePhotoStatus) profilePhotoStatus.textContent = 'Your photo storage needs to be enabled before this photo can be shown.';
   }
 }
@@ -242,6 +246,8 @@ function renderUser(user) {
   const avatar = document.getElementById('dashboard-avatar');
 const avatarInitials = document.getElementById('dashboard-avatar-initials');
 const avatarImage = document.getElementById('dashboard-avatar-image');
+const profileAvatarInitials = document.getElementById('profile-avatar-initials');
+const profileAvatarImage = document.getElementById('profile-avatar-image');
 const profileNameInput = document.getElementById('profile-full-name');
 const profileEmailInput = document.getElementById('profile-email');
 const profileForm = document.getElementById('profile-form');
@@ -263,6 +269,7 @@ const profileSaveButton = document.getElementById('profile-save-button');
     accountGreeting.textContent = fullName + ' · ' + user.email;
     const initials = fullName.split(/\s+/).slice(0,2).map(part => part[0]).join('').toUpperCase();
     if (avatarInitials) avatarInitials.textContent = initials;
+    if (profileAvatarInitials) profileAvatarInitials.textContent = initials;
     if (profileNameInput) profileNameInput.value = fullName;
     if (profileEmailInput) profileEmailInput.value = user.email || '';
     if (profilePhotoStatus) profilePhotoStatus.textContent = user.user_metadata?.avatar_path ? '' : 'No photo selected yet.';
@@ -295,11 +302,11 @@ profilePhotoInput?.addEventListener('change', () => {
   }
   if (profilePhotoStatus) profilePhotoStatus.textContent = file.name + ' selected. Save your profile to upload it.';
   const previewUrl = URL.createObjectURL(file);
-  if (avatarImage) {
-    avatarImage.src = previewUrl;
-    avatarImage.hidden = false;
-  }
-  if (avatarInitials) avatarInitials.hidden = true;
+  [avatarImage, profileAvatarImage].filter(Boolean).forEach(image => {
+    image.src = previewUrl;
+    image.hidden = false;
+  });
+  [avatarInitials, profileAvatarInitials].filter(Boolean).forEach(node => { node.hidden = true; });
 });
 
 profileForm?.addEventListener('submit', async event => {
