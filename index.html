@@ -146,21 +146,21 @@
         <nav class="dashboard-nav" aria-label="Learner dashboard shortcuts">
           <a href="#dashboard-overview">Overview</a>
           <a href="#dashboard-learning">My learning</a>
-          <a href="#dashboard-tutors">Find a tutor</a>
+          <a href="#dashboard-booking">Book a tutor</a>
           <a href="#dashboard-account">My account</a>
         </nav>
         <section class="dashboard-feature-panel" id="dashboard-overview">
-          <div><span class="activity-kicker">YOUR LEARNING JOURNEY</span><h3>Your learning space, all in one place</h3><p>Track your free practice, choose what to work on next, and find a tutor when you're ready.</p></div>
+          <div><span class="activity-kicker">YOUR LEARNING JOURNEY</span><h3>Practise first. Get tutor support when you're ready.</h3><p>Use the self-study activities to build your skills at your own pace. You can choose a tutor whenever you want extra support.</p></div>
           <div class="dashboard-quick-actions">
-            <a class="button" href="#practice">Continue free practice</a>
-            <a class="button secondary" href="#book" data-lesson="Free 25-minute demo lesson">Request a free demo</a>
+            <a class="button" href="#practice">Continue self-study</a>
+            <a class="button secondary" href="#demo">Explore tutors</a>
           </div>
         </section>
         <section class="dashboard-detail-grid" id="dashboard-learning">
           <article class="learner-card">
             <span class="activity-kicker">YOUR LEARNING PLAN</span>
-            <h3>Choose your current level</h3>
-            <p>Your level selection is used to tailor the free practice activities.</p>
+            <h3>Choose your practice level</h3>
+            <p>Set the level that best matches your English. Your choice helps tailor the self-study activities.</p>
             <label class="dashboard-field" for="dashboard-level-select">Practice level</label>
             <select id="dashboard-level-select" class="dashboard-select">
               <option value="beginner">Beginner · A1–A2</option>
@@ -169,20 +169,26 @@
             </select>
             <p class="dashboard-save-note" id="dashboard-level-status" aria-live="polite">Choose a level to update your practice activities.</p>
           </article>
-          <article class="learner-card">
-            <span class="activity-kicker">LESSONS &amp; BOOKINGS</span>
-            <h3>Your lesson requests</h3>
-            <p>Lesson requests are currently sent to the Patou Learning team for follow-up. They are not automatically confirmed or stored as bookings in this dashboard.</p>
-            <a class="button secondary" href="#book">View booking request form</a>
+          <article class="learner-card learner-progress-card">
+            <span class="activity-kicker">YOUR SELF-STUDY PROGRESS</span>
+            <h3>Keep building your skills</h3>
+            <div class="learner-stats">
+              <div><strong id="dashboard-answered">0</strong><span>Questions answered</span></div>
+              <div><strong id="dashboard-accuracy">0%</strong><span>Accuracy</span></div>
+            </div>
+            <p class="learner-card-note">Your practice progress is saved to your learner account when you are signed in.</p>
+            <a class="button" href="#practice">Continue practising</a>
           </article>
         </section>
-        <section class="dashboard-tutors" id="dashboard-tutors">
-          <div class="dashboard-section-heading"><div><span class="activity-kicker">LEARN WITH SUPPORT</span><h2>Find your tutor</h2><p>Explore the tutor profiles and request a lesson with the person who suits your goals.</p></div><a class="dashboard-view-all" href="#demo">View tutor directory →</a></div>
-          <div class="dashboard-tutor-grid">
-            <article class="dashboard-tutor-card"><img src="assets/images/nora-asah.jpg" alt="Nora Asah" loading="lazy"><div class="dashboard-tutor-copy"><h3>Nora Asah</h3><p>English lessons, exam preparation and support for children.</p><a class="button" href="#book" data-tutor="Nora Asah">Request Nora</a></div></article>
-            <article class="dashboard-tutor-card"><img src="assets/images/natalie-c.jpg" alt="Natalie C." loading="lazy"><div class="dashboard-tutor-copy"><h3>Natalie C.</h3><p>Children's English, IELTS, TOEFL and business communication.</p><a class="button" href="#book" data-tutor="Natalie C.">Request Natalie</a></div></article>
-            <article class="dashboard-tutor-card"><img src="assets/images/rosamond-nwa.jpg" alt="Rosamond Nwa" loading="lazy"><div class="dashboard-tutor-copy"><h3>Rosamond Nwa</h3><p>General, business, travel and exam-focused English lessons.</p><a class="button" href="#book" data-tutor="Rosamond Nwa">Request Rosamond</a></div></article>
-            <article class="dashboard-tutor-card"><img src="assets/images/keria-f.jpg" alt="Keria F." loading="lazy"><div class="dashboard-tutor-copy"><h3>Keria F.</h3><p>conversational English, English for beginners, English for kids, exam preparation, Business English, and English for travel.</p><a class="button secondary" href="keria-f.html">View Keria profile</a><a class="button" href="#book" data-tutor="Keria F.">Request Keria</a></div></article>
+        <section class="dashboard-booking-invite" id="dashboard-booking">
+          <div>
+            <span class="activity-kicker">WHEN YOU FEEL READY</span>
+            <h2>Would you like to practise with a tutor?</h2>
+            <p>Explore tutor profiles, choose a free 25-minute demo or a discounted 50-minute first lesson, and send us your preferred times. We will check the tutor's schedule and confirm with you.</p>
+          </div>
+          <div class="dashboard-booking-actions">
+            <a class="button" href="#demo">Explore tutors</a>
+            <a class="button secondary" href="#book" data-lesson="Free 25-minute demo lesson">Request a free demo</a>
           </div>
         </section>
         <div class="learner-dashboard-grid">
@@ -199,15 +205,7 @@
           <article class="learner-card">
             <span class="activity-kicker">YOUR LEARNING LEVEL</span>
             <h3 id="dashboard-level">Intermediate · B1–B2</h3>
-            <p id="dashboard-level-note">Your selected practice level. Keep practising to build your confidence.</p>
-            <a class="button secondary" href="#practice">Choose a practice activity</a>
-          </article>
-          <article class="learner-card learner-booking-card">
-            <span class="activity-kicker">YOUR NEXT STEP</span>
-            <h3>Try a lesson with a tutor</h3>
-            <p>Your first step is a free 25-minute demo. Afterward, enjoy 50% off your first paid individual lesson before choosing individual lessons or a package.</p>
-            <a class="button" href="#book" data-lesson="Free 25-minute demo lesson">Book your free demo</a>
-          </article>
+            <p id="dashboard-level-note">Your selected practice level. Keep practising to build you        <div class="learner-dashboard-grid" id="dashboard-account">
           <article class="learner-card">
             <span class="activity-kicker">YOUR ACCOUNT</span>
             <h3>Account details</h3>
@@ -261,37 +259,42 @@
         <p class="pricing-note">All prices are displayed in US dollars. Package lessons are individual 50-minute sessions.</p>
       </div>
     </section>
-    <section id="book">
-      <div class="container">
-        <div class="section-head"><span class="eyebrow">YOUR FIRST STEP</span><h2>Request your free demo lesson</h2><p>Start with a free 25-minute introductory session. After the demo, you'll receive 50% off your first paid individual lesson. You can then decide whether to book individual lessons or a package.</p></div>
+    <dialog id="book" class="booking-dialog" aria-labelledby="booking-title">
+      <div class="booking-dialog-inner">
+        <button class="booking-dialog-close" type="button" aria-label="Close booking form">×</button>
+        <span class="eyebrow">BOOK WITH A TUTOR</span>
+        <h2 id="booking-title">Choose your first lesson</h2>
+        <p class="booking-dialog-intro">Select a tutor and lesson option, then tell us when you are usually available. We will check the tutor's schedule and confirm a suitable time with you.</p>
+        <div class="booking-offer-options">
+          <div><strong>25-minute demo · Free</strong><span>Meet your tutor and discuss your learning goals.</span></div>
+          <div><strong>50-minute first lesson · 50% off</strong><span>Start with a full lesson at the introductory discount.</span></div>
+        </div>
         <form class="booking-form" id="booking-form">
-          <label>Your full name<input name="name" autocomplete="name" required></label>
-          <label>Email address<input name="email" type="email" autocomplete="email" required></label>
-          <label>What would you like to learn?<select name="language" required><option value="">Choose a language</option><option>English</option></select></label>
-          <label>Your current level<select name="level" required><option value="">Choose your level</option><option>Complete beginner</option><option>Beginner (A1–A2)</option><option>Intermediate (B1–B2)</option><option>Advanced (C1–C2)</option><option>Not sure yet</option></select></label>
-          <label>Lesson or package<select name="lesson"><option>Free 25-minute demo lesson</option><option>Individual lesson</option><option>3-lesson package</option><option>5-lesson package</option><option>10-lesson package</option><option>Group conversation class</option></select></label>
-          <label>Preferred tutor<select name="tutor"><option>Help me choose a suitable tutor</option><option>No preference</option><option>Nora Asah</option><option>Natalie C.</option><option>Rosamond Nwa</option><option>Keria F.</option></select></label>
-          <fieldset class="booking-goals"><legend>What would you like to improve? (Choose all that apply)</legend>
-            <label><input type="checkbox" name="goals" value="Speaking fluency"> Speaking fluency</label>
-            <label><input type="checkbox" name="goals" value="Confidence"> Confidence</label>
-            <label><input type="checkbox" name="goals" value="Grammar"> Grammar</label>
-            <label><input type="checkbox" name="goals" value="Vocabulary"> Vocabulary</label>
-            <label><input type="checkbox" name="goals" value="Listening"> Listening</label>
-            <label><input type="checkbox" name="goals" value="Pronunciation"> Pronunciation</label>
-            <label><input type="checkbox" name="goals" value="Exam preparation"> Exam preparation</label>
-            <label><input type="checkbox" name="goals" value="Work or business communication"> Work or business communication</label>
-          </fieldset>
-          <label>Tell us about your goals<textarea name="goals_detail" rows="4" placeholder="What would you like to achieve? For example, speak confidently at work, prepare for an exam, or communicate while travelling." required></textarea></label>
-          <label>Preferred days and times, including your country and time zone<textarea name="times" rows="3" placeholder="For example: weekday evenings, Germany (CET)." required></textarea></label>
-          <label>Anything else the tutor should know? (Optional)<textarea name="notes" rows="2"></textarea></label>
-          <div class="hero-actions"><button class="button" type="submit" value="whatsapp" disabled>Send on WhatsApp</button><button class="button secondary" type="submit" value="email" disabled>Send by email</button></div>
-          <p id="booking-note" aria-live="polite">Your lesson request will be sent to Patou Learning for follow-up. A request is not a confirmed booking.</p>
+          <div class="booking-fields">
+            <label>Your full name<input name="name" autocomplete="name" required></label>
+            <label>Email address<input name="email" type="email" autocomplete="email" required></label>
+            <label>Choose a tutor<select name="tutor"><option>Help me choose a suitable tutor</option><option>No preference</option><option>Nora Asah</option><option>Natalie C.</option><option>Rosamond Nwa</option><option>Keria F.</option></select></label>
+            <label>Lesson or package<select name="lesson"><option>Free 25-minute demo lesson</option><option>Discounted 50-minute first lesson</option><option>Individual lesson</option><option>3-lesson package</option><option>5-lesson package</option><option>10-lesson package</option><option>Group conversation class</option></select></label>
+            <label class="booking-field-wide">Your preferred days and times, including your time zone
+              <input name="times" autocomplete="off" placeholder="For example: weekday evenings, Germany (CET)" required>
+            </label>
+            <label class="booking-field-wide">What would you like to improve? (Optional)
+              <textarea name="goals_detail" rows="2" placeholder="For example: speaking more confidently, preparing for IELTS, or English for work."></textarea>
+            </label>
+          </div>
+          <div class="hero-actions booking-submit-actions">
+            <button class="button" type="submit" value="whatsapp" disabled>Send on WhatsApp</button>
+            <button class="button secondary" type="submit" value="email" disabled>Send by email</button>
+          </div>
+          <p id="booking-note" aria-live="polite">Your request is not a confirmed booking. We will check availability with your selected tutor and contact you.</p>
         </form>
       </div>
-    </section>
+    </dialog>
     <section class="contact-section" id="contact">
       <div class="container">
-        <div class="section-head"><span class="eyebrow">WE'RE HERE TO HELP</span><h2>Contact Patou Learning</h2><p>Have a question about the platform, your account, or how lessons work? Send our team a message. Use the booking section above for lesson requests.</p></div>
+        <div class="section-head"><span class="eyebrow">WE'RE HERE TO HELP</span><h2>Contact Patou Learning</h2><p>Have a question about the platform, your account, or free practice? Open the message form below and contact our team.</p></div>
+        <details class="contact-details">
+          <summary>Send a message to Patou Learning</summary>
         <form class="booking-form contact-form" id="contact-form">
           <label>Your name<input name="name" autocomplete="name" required></label>
           <label>Email address<input name="email" type="email" autocomplete="email" required></label>
@@ -300,6 +303,7 @@
           <button class="button" type="submit">Send your message</button>
           <p id="contact-note" aria-live="polite">Your message will open in your email app for you to send.</p>
         </form>
+        </details>
       </div>
     </section>
     <section id="classroom">
