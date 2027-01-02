@@ -268,19 +268,22 @@ async function renderProfilePhoto(user) {
 }
 
 function renderUser(user) {
-  document.body.classList.toggle('dashboard-active', Boolean(user));
+  const viewingHome = new URLSearchParams(window.location.search).get('view') === 'home';
+  document.body.classList.toggle('dashboard-active', Boolean(user) && !viewingHome);
   const button = document.getElementById('login-button');
   const dashboard = document.getElementById('dashboard');
+  const dashboardReturnLink = document.getElementById('dashboard-return-link');
   const greeting = document.getElementById('dashboard-greeting');
   const welcomeNote = document.getElementById('dashboard-welcome-note');
   const accountGreeting = document.getElementById('account-greeting');
 
   if (user) {
     if (signupButton) signupButton.hidden = true;
+    if (dashboardReturnLink) dashboardReturnLink.hidden = !viewingHome;
     button.textContent = 'Log out';
     button.setAttribute('aria-label', 'Log out of your Patou Learning account');
     button.dataset.loggedIn = 'true';
-    dashboard.hidden = false;
+    dashboard.hidden = viewingHome;
     const metadata = user.user_metadata || {};
     const fullName = String(metadata.full_name || metadata.name || metadata.display_name || [metadata.first_name, metadata.last_name].filter(Boolean).join(' ') || user.email?.split('@')[0] || 'Learner').trim();
     greeting.textContent = 'Welcome, ' + fullName + '!';
@@ -298,6 +301,7 @@ function renderUser(user) {
     loadProgress(user);
   } else {
     if (signupButton) signupButton.hidden = false;
+    if (dashboardReturnLink) dashboardReturnLink.hidden = true;
     button.textContent = 'Log in';
     button.setAttribute('aria-label', 'Log in to Patou Learning');
     button.dataset.loggedIn = 'false';
