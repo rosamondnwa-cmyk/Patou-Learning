@@ -12,7 +12,9 @@ const message = document.getElementById('auth-message');
 const nameField = document.getElementById('auth-name-field');
 const nameInput = document.getElementById('auth-name');
 const emailInput = document.getElementById('auth-email');
+const emailLabel = emailInput.closest('label');
 const passwordInput = document.getElementById('auth-password');
+const passwordLabel = passwordInput.closest('label');
 const passwordToggle = document.getElementById('auth-password-toggle');
 const passwordGuidance = document.getElementById('password-guidance');
 const openButton = document.getElementById('login-button');
@@ -58,28 +60,33 @@ function updatePasswordGuidance() {
 function setMode(next) {
   mode = next;
   const signup = mode === 'signup';
-  title.textContent = signup ? 'Create your learner account' : 'Welcome back';
-  if (authDescription) authDescription.textContent = signup ? 'Create an account to save your progress and book a lesson.' : 'Sign in to continue learning and view your saved progress.';
-  submit.textContent = signup ? 'Create account' : 'Log in';
+  const resetting = mode === 'reset';
+  title.textContent = resetting ? 'Choose a new password' : signup ? 'Create your learner account' : 'Welcome back';
+  if (authDescription) authDescription.textContent = resetting ? 'Enter a new password for your Patou Learning account.' : signup ? 'Create an account to save your progress and book a lesson.' : 'Sign in to continue learning and view your saved progress.';
+  submit.textContent = resetting ? 'Save new password' : signup ? 'Create account' : 'Log in';
   nameField.hidden = !signup;
   nameInput.required = signup;
+  emailLabel.hidden = resetting;
+  emailInput.required = !resetting;
+  passwordLabel.firstChild.textContent = resetting ? 'New password' : 'Password';
   passwordInput.type = 'password';
-  passwordInput.autocomplete = signup ? 'new-password' : 'current-password';
+  passwordInput.autocomplete = signup || resetting ? 'new-password' : 'current-password';
   const toggleLabel = passwordToggle?.querySelector('[data-toggle-label]');
   if (toggleLabel) toggleLabel.textContent = 'Show';
   passwordToggle?.setAttribute('aria-label', 'Show password');
   passwordToggle?.setAttribute('aria-pressed', 'false');
-  passwordGuidance.hidden = !signup;
+  passwordGuidance.hidden = !(signup || resetting);
   updatePasswordGuidance();
+  switchButton.hidden = resetting;
   switchButton.textContent = signup ? 'Already have an account? Log in' : 'New to Patou Learning? Create an account';
-  resetButton.hidden = signup;
+  resetButton.hidden = signup || resetting;
   showMessage('');
 }
 function openAuth(next = 'login') {
   setMode(next);
   modal.hidden = false;
   document.body.classList.add('auth-open');
-  (next === 'signup' ? nameInput : emailInput).focus();
+  (next === 'signup' ? nameInput : next === 'reset' ? passwordInput : emailInput).focus();
 }
 function closeAuth() {
   modal.hidden = true;
@@ -121,7 +128,18 @@ form?.addEventListener('submit', async e => {
       passwordInput.focus();
       return;
     }
-    if (mode === 'signup') {
+    if ((mode === 'signup' || mode === 'reset') && password.length < 8) {
+      showMessage('Please use at least 8 characters for your password.', true);
+      passwordInput.focus();
+      return;
+    }
+    if (mode === 'reset') {
+      const { error } = await supabase.auth.updateUser({ password });
+      if (error) throw error;
+      passwordInput.value = '';
+      setMode('login');
+      showMessage('Your password has been updated. You can now log in with your new password.');
+    } else if (mode === 'signup') {
       const { data, error } = await supabase.auth.signUp({
         email, password,
         options: {
@@ -248,7 +266,9 @@ window.addEventListener('patou-progress-updated', event => {
   }, 500);
 });
 supabase.auth.onAuthStateChange((_event, session) => renderUser(session?.user || null));
-const confirmedFromEmail = new URLSearchParams(window.location.search).get('email_confirmed') === 'true';
+const pageParams = new URLSearchParams(window.location.search);
+const confirmedFromEmail = pageParams.get('email_confirmed') === 'true';
+const passwordResetRequested = pageParams.get('password_reset') === 'true';
 const dashboardLevelSelect = document.getElementById('dashboard-level-select');
 if (dashboardLevelSelect) {
   const savedLevel = localStorage.getItem('patouPracticeLevel');
@@ -270,6 +290,11 @@ if (dashboardLevelSelect) {
 }
 const { data: { session } } = await supabase.auth.getSession();
 renderUser(session?.user || null);
+
+if (passwordResetRequested) {
+  openAuth('reset');
+  showMessage('Enter and save your new password below.');
+}
 
 if (confirmedFromEmail) {
   const cleanUrl = new URL(window.location.href);
