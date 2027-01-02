@@ -521,3 +521,6 @@ section[id], main[id] { scroll-margin-top: 18px; }
   .navlinks { grid-template-columns: 1fr 1fr; }
   .nav-actions { grid-template-columns: 1fr 1fr; }
 }
+
+/* Preserve intentional hidden state after a learner signs in. */
+.nav-actions .nav-cta[hidden] { display: none !important; }
