@@ -11,6 +11,8 @@ create table if not exists public.support_staff (
 create table if not exists public.support_conversations (
   id uuid primary key default gen_random_uuid(),
   learner_id uuid not null references auth.users(id) on delete cascade,
+  learner_name text not null default 'Learner',
+  learner_email text not null default '',
   subject text not null default 'Customer support',
   status text not null default 'open' check (status in ('open', 'pending', 'closed')),
   assigned_staff_id uuid references auth.users(id) on delete set null,
