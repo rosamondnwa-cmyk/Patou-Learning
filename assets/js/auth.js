@@ -230,6 +230,38 @@ document.getElementById('dashboard-logout')?.addEventListener('click', async () 
   const { error } = await supabase.auth.signOut();
   if (error) showMessage(error.message, true);
 });
+
+const deleteAccountButton = document.getElementById('delete-account-button');
+const deleteAccountMessage = document.getElementById('delete-account-message');
+deleteAccountButton?.addEventListener('click', async () => {
+  const confirmed = window.confirm(
+    'Are you sure you want to permanently delete your Patou Learning account? This cannot be undone.'
+  );
+  if (!confirmed) return;
+
+  deleteAccountButton.disabled = true;
+  if (deleteAccountMessage) {
+    deleteAccountMessage.textContent = 'Deleting your account…';
+    deleteAccountMessage.className = 'auth-message';
+  }
+  try {
+    const { data, error } = await supabase.functions.invoke('delete-account');
+    if (error) throw error;
+    if (!data?.success) throw new Error(data?.error || 'Account deletion could not be confirmed.');
+    await supabase.auth.signOut();
+    if (deleteAccountMessage) {
+      deleteAccountMessage.textContent = 'Your account has been deleted.';
+      deleteAccountMessage.className = 'auth-message';
+    }
+    renderUser(null);
+  } catch (error) {
+    if (deleteAccountMessage) {
+      deleteAccountMessage.textContent = error.message || 'We could not delete your account. Please try again or contact support.';
+      deleteAccountMessage.className = 'auth-message error';
+    }
+    deleteAccountButton.disabled = false;
+  }
+});
 openButton?.addEventListener('click', async e => {
   if (openButton.dataset.loggedIn === 'true') {
     e.stopImmediatePropagation();
