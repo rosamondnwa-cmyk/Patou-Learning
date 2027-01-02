@@ -937,3 +937,48 @@ body.dashboard-active .dashboard-nav {
 }
 .dashboard-nav { position: static !important; display: flex; flex-wrap: wrap; gap: 8px; }
 .dashboard-nav a { min-height: 40px; display: inline-flex; align-items: center; }
+
+
+/* Dashboard shortcut menu: collapsible on mobile/tablet and in normal document flow. */
+.dashboard-menu-toggle {
+  display: none;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  width: 100%;
+  min-height: 46px;
+  margin: 0 0 14px;
+  padding: 11px 15px;
+  border: 1px solid #dce4f1;
+  border-radius: 10px;
+  background: #fff;
+  color: #102b63;
+  font: inherit;
+  font-weight: 750;
+  cursor: pointer;
+}
+@media screen and (max-width: 1100px) {
+  .dashboard-menu-toggle { display: inline-flex; }
+  #dashboard-shortcuts {
+    display: none !important;
+    position: static !important;
+    width: 100%;
+    margin: 0 0 18px;
+    padding: 10px;
+    border: 1px solid #e3e8f2;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: none;
+  }
+  #dashboard-shortcuts.open { display: flex !important; }
+  #dashboard-shortcuts a {
+    min-height: 44px;
+    flex: 1 1 145px;
+    justify-content: center;
+    text-align: center;
+  }
+}
+@media screen and (min-width: 1101px) {
+  .dashboard-menu-toggle { display: none !important; }
+  #dashboard-shortcuts { display: flex !important; }
+}
