@@ -26,6 +26,19 @@ const switchButton = document.getElementById('auth-switch');
 const resetButton = document.getElementById('auth-reset');
 let mode = 'login';
 
+const avatar = document.getElementById('dashboard-avatar');
+const avatarInitials = document.getElementById('dashboard-avatar-initials');
+const avatarImage = document.getElementById('dashboard-avatar-image');
+const profileAvatarInitials = document.getElementById('profile-avatar-initials');
+const profileAvatarImage = document.getElementById('profile-avatar-image');
+const profileNameInput = document.getElementById('profile-full-name');
+const profileEmailInput = document.getElementById('profile-email');
+const profileForm = document.getElementById('profile-form');
+const profilePhotoInput = document.getElementById('profile-photo-input');
+const profilePhotoStatus = document.getElementById('profile-photo-status');
+const profileSaveStatus = document.getElementById('profile-save-status');
+const profileSaveButton = document.getElementById('profile-save-button');
+
 function showMessage(text, error = false) {
   message.textContent = text;
   message.className = error ? 'auth-message error' : 'auth-message';
@@ -259,18 +272,7 @@ function renderUser(user) {
   const greeting = document.getElementById('dashboard-greeting');
   const welcomeNote = document.getElementById('dashboard-welcome-note');
   const accountGreeting = document.getElementById('account-greeting');
-  const avatar = document.getElementById('dashboard-avatar');
-const avatarInitials = document.getElementById('dashboard-avatar-initials');
-const avatarImage = document.getElementById('dashboard-avatar-image');
-const profileAvatarInitials = document.getElementById('profile-avatar-initials');
-const profileAvatarImage = document.getElementById('profile-avatar-image');
-const profileNameInput = document.getElementById('profile-full-name');
-const profileEmailInput = document.getElementById('profile-email');
-const profileForm = document.getElementById('profile-form');
-const profilePhotoInput = document.getElementById('profile-photo-input');
-const profilePhotoStatus = document.getElementById('profile-photo-status');
-const profileSaveStatus = document.getElementById('profile-save-status');
-const profileSaveButton = document.getElementById('profile-save-button');
+
   if (user) {
     if (signupButton) signupButton.hidden = true;
     button.textContent = 'Log out';
