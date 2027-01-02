@@ -30,36 +30,65 @@
   form.addEventListener("submit", async event => {
     event.preventDefault();
     const question = input.value.trim();
-    if (!question) return;
+    if (!question || input.disabled) return;
+
     addMessage(question, "user");
     history.push({ role: "user", text: question });
     input.value = "";
     input.disabled = true;
+
     const send = form.querySelector("button");
     send.disabled = true;
+    const originalSendLabel = send.textContent;
+    send.textContent = "…";
     const pending = addMessage("Patou is thinking…", "assistant", "pending");
+    const controller = new AbortController();
+    let slowNotice;
+
+    // Give the server enough time to answer, but never leave the chat locked indefinitely.
+    const requestTimeout = window.setTimeout(() => controller.abort(), 50000);
+    const slowNoticeTimer = window.setTimeout(() => {
+      pending.textContent = "Patou is taking a little longer than usual…";
+    }, 12000);
 
     try {
       const response = await fetch("/api/ask-patou", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({ messages: history.slice(-12) })
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ messages: history.slice(-12) }),
+        signal: controller.signal
       });
-      const data = await response.json();
-      if (!response.ok) throw new Error(data.error || "Patou couldn't answer just now.");
+
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        throw new Error(data.error || "Patou couldn't answer just now. Please try again.");
+      }
+      if (!data.reply || typeof data.reply !== "string") {
+        throw new Error("Patou didn't receive an answer. Please try again.");
+      }
+
       pending.textContent = data.reply;
       pending.classList.remove("pending");
       history.push({ role: "assistant", text: data.reply });
     } catch (error) {
-      pending.textContent = error.message || "Sorry, Patou is unavailable. Please try again.";
+      // Do not keep an unanswered message in the conversation history.
+      if (history[history.length - 1]?.role === "user" && history[history.length - 1]?.text === question) {
+        history.pop();
+      }
+
+      pending.textContent = error.name === "AbortError"
+        ? "Patou is taking too long to respond. Please check your connection and try sending your message again."
+        : (error.message || "Sorry, Patou is unavailable. Please try again.");
       pending.classList.remove("pending");
+      pending.classList.add("error");
     } finally {
+      window.clearTimeout(requestTimeout);
+      window.clearTimeout(slowNoticeTimer);
       input.disabled = false;
       send.disabled = false;
+      send.textContent = originalSendLabel || "➤";
       input.focus();
       messagesBox.scrollTop = messagesBox.scrollHeight;
     }
-  });
+  });;
 })();
