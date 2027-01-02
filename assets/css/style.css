@@ -359,3 +359,29 @@ html{scroll-behavior:smooth;scroll-padding-top:88px}
 .library-complete-note{min-height:20px;margin:16px 0 0;color:#18764f;font-size:.88rem;font-weight:750}
 @media(max-width:900px){.library-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){.practice-library{margin-top:34px;padding-top:28px}.library-grid{grid-template-columns:1fr}.library-card{min-height:0}.library-summary{align-items:flex-start}.library-path-progress{width:100%}.library-workspace{padding:18px}.library-choices{grid-template-columns:1fr}.crossword-clues{grid-template-columns:1fr}.library-filters{justify-content:flex-start}.library-filter{padding:8px 11px;font-size:.8rem}.match-board{gap:8px}.match-option{font-size:.82rem;padding:10px}.crossword-square,.crossword-blank{width:29px;height:29px}.crossword-grid{grid-template-columns:repeat(var(--crossword-columns),29px)}}
+
+/* Responsive header corrections */
+@media (max-width: 1350px) {
+  .navlinks { display:none; position:absolute; top:76px; left:0; right:0; background:#fff; padding:18px 22px 24px; border-bottom:1px solid var(--line); flex-direction:column; align-items:flex-start; gap:17px; max-height:calc(100vh - 76px); overflow-y:auto; }
+  .navlinks.open { display:flex; }
+  .menu-toggle { display:block; flex:0 0 auto; }
+}
+@media (min-width:801px) and (max-width:1350px) {
+  .nav-actions { display:flex; align-items:center; gap:8px; margin-left:auto; }
+  .nav-actions a { display:inline-flex; }
+}
+@media (max-width:800px) {
+  .nav-actions { display:flex; align-items:center; gap:6px; margin-left:auto; }
+  .nav-actions a { display:none; }
+  .nav-actions #login-button { display:inline-flex; }
+  .menu-toggle { display:block; }
+}
+@media (max-width:380px) {
+  .nav { gap:6px; }
+  .logo { font-size:.96rem; }
+  .logo-mark { width:25px; }
+  .nav-actions #login-button { padding:8px 10px; font-size:.78rem; }
+  .menu-toggle { padding:4px; font-size:1.35rem; }
+}
+.auth-privacy-note { margin:4px 0 0; color:var(--muted); font-size:.82rem; text-align:center; }
+.auth-privacy-note a { color:var(--brand); font-weight:700; }
